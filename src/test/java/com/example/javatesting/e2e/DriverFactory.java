@@ -73,23 +73,36 @@ public final class DriverFactory {
 
 	private static ChromeOptions opcionesChrome() {
 		ChromeOptions opciones = new ChromeOptions();
-		opciones.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage",
-				"--window-size=1280,900");
+		opciones.addArguments("--no-sandbox", "--disable-dev-shm-usage", "--window-size=1280,900",
+				"--no-first-run", "--disable-search-engine-choice-screen");
+		if (esHeadless()) {
+			opciones.addArguments("--headless=new");
+		}
 		return opciones;
 	}
 
 	private static EdgeOptions opcionesEdge() {
 		EdgeOptions opciones = new EdgeOptions();
-		opciones.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage",
-				"--window-size=1280,900");
+		opciones.addArguments("--no-sandbox", "--disable-dev-shm-usage", "--window-size=1280,900",
+				"--no-first-run", "--disable-search-engine-choice-screen");
+		if (esHeadless()) {
+			opciones.addArguments("--headless=new");
+		}
 		return opciones;
 	}
 
 	private static FirefoxOptions opcionesFirefox() {
 		FirefoxOptions opciones = new FirefoxOptions();
-		opciones.addArguments("-headless", "--width=1280", "--height=900");
+		opciones.addArguments("--width=1280", "--height=900");
+		if (esHeadless()) {
+			opciones.addArguments("-headless");
+		}
 		buscarFirefox().ifPresent(opciones::setBinary);
 		return opciones;
+	}
+
+	private static boolean esHeadless() {
+		return Boolean.parseBoolean(System.getProperty("headless.e2e", "false"));
 	}
 
 	private static Optional<Path> buscarFirefox() {

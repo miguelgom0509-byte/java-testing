@@ -18,10 +18,16 @@ Todas las pruebas sin navegador (48 pruebas):
 .\mvnw.cmd test
 ```
 
-Todas, incluidas las 15 E2E de Selenium (63 en total, con Chrome, Edge y Firefox en modo headless):
+Todas, incluidas las 15 E2E de Selenium (63 en total). Las E2E abren Chrome, Edge y Firefox de forma visible para que puedas ver el recorrido:
 
 ```powershell
 .\mvnw.cmd clean verify -Pe2e
+```
+
+Para ejecutarlas sin ventanas (por ejemplo, en integración continua):
+
+```powershell
+.\mvnw.cmd clean verify -Pe2e -Dheadless.e2e=true
 ```
 
 Las pruebas E2E usan los drivers incluidos en la carpeta `driver/`. Para forzar un navegador concreto en las suites de navegación:
@@ -144,5 +150,5 @@ driver
 - Java 21
 - Spring Boot 4.2 (Web MVC + Thymeleaf)
 - JUnit 5, Mockito, AssertJ
-- Selenium 4.54 con Chrome, Edge y Firefox headless
+- Selenium 4.54 con Chrome, Edge y Firefox (visibles por defecto, headless opcional)
 - Maven (wrapper incluido)
