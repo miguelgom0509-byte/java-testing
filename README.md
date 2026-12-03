@@ -10,7 +10,7 @@ La aplicación incluye un catálogo de cursos con filtros, páginas de detalle, 
 |---|---|---|---|
 | Unitarias | JUnit 5 + Mockito | `TareaService`, `CursoService` y `ContactoService` de forma aislada | `.\mvnw.cmd test -Dtest='*ServiceTest'` |
 | Integración | Spring Boot + `HttpClient` | Controladores, servicios, repositorio y vistas por HTTP real | `.\mvnw.cmd test -Dtest='*IntegracionTest'` |
-| E2E | Selenium + Chrome | Recorridos completos de usuario en el navegador | `.\mvnw.cmd verify -Pe2e` |
+| E2E | Selenium + Chrome / Edge / Firefox | Recorridos completos de usuario en el navegador | `.\mvnw.cmd verify -Pe2e` |
 
 Todas las pruebas sin navegador (48 pruebas):
 
@@ -18,17 +18,35 @@ Todas las pruebas sin navegador (48 pruebas):
 .\mvnw.cmd test
 ```
 
-Todas, incluidas las E2E de Selenium (Chrome en modo headless, driver descargado automáticamente por Selenium Manager):
+Todas, incluidas las 15 E2E de Selenium (63 en total, con Chrome, Edge y Firefox en modo headless):
 
 ```powershell
 .\mvnw.cmd clean verify -Pe2e
 ```
 
+Las pruebas E2E usan los drivers incluidos en la carpeta `driver/`. Para forzar un navegador concreto en las suites de navegación:
+
+```powershell
+.\mvnw.cmd verify -Pe2e -Dnavegador.e2e=edge
+```
+
 ## Requisitos
 
 - JDK 21 o superior
-- Google Chrome (solo para las pruebas E2E)
+- Google Chrome, Microsoft Edge o Mozilla Firefox (las E2E se omiten si el navegador no está disponible)
 - Maven Wrapper incluido (`mvnw` / `mvnw.cmd`)
+
+## Drivers
+
+La carpeta `driver/` contiene los WebDriver locales:
+
+| Navegador | Archivo |
+|---|---|
+| Chrome | `driver/chromedriver.exe` |
+| Edge | `driver/msedgedriver.exe` |
+| Firefox | `driver/geckodriver.exe` |
+
+`DriverFactory` configura automáticamente las propiedades de Selenium para usarlos. Si falta un driver, Selenium Manager lo descarga. Más detalles en `driver/README.md`.
 
 ## Cómo ejecutar la aplicación
 
@@ -101,20 +119,30 @@ src/test/java/com/example/javatesting
 │   ├── TareaServiceTest.java           # unitarias
 │   └── TareaIntegracionTest.java       # integración
 └── e2e
-    ├── TareasE2EIT.java                # E2E (perfil e2e)
-    └── CatalogoE2EIT.java              # E2E (perfil e2e)
+    ├── DriverFactory.java              # crea Chrome, Edge y Firefox
+    ├── E2EBase.java                    # setup y diagnóstico común
+    ├── TareasE2EIT.java                # flujo del gestor de tareas
+    ├── CatalogoE2EIT.java              # catálogo, ruta, acerca y contacto
+    ├── NavegacionE2EIT.java            # 404, pie de página y navegación activa
+    └── CrossBrowserE2EIT.java          # mismas pruebas en Chrome, Edge y Firefox
+driver
+├── chromedriver.exe
+├── msedgedriver.exe
+├── geckodriver.exe
+└── README.md
 ```
 
 ## Cobertura de pruebas
 
 - **Unitarias:** validación y normalización de títulos, búsqueda y filtrado de cursos, validación del formulario de contacto y generación de identificadores.
 - **Integración:** navegación y contenido de todas las páginas, filtros del catálogo, detalle de curso, 404 personalizado, envío de contacto con errores y persistencia de tareas.
-- **E2E:** recorrido del catálogo con filtro y detalle, navegación por ruta y acerca, envío del formulario de contacto y flujo completo de crear, completar y eliminar tareas.
+- **E2E:** recorrido del catálogo con filtro y detalle, navegación por ruta y acerca, envío del formulario de contacto, validación de errores, página 404, enlaces del pie, sección activa y flujo completo de crear, completar y eliminar tareas.
+- **Multiplataforma:** el recorrido del catálogo y el formulario de contacto se repiten con Chrome, Edge y Firefox usando sus drivers locales.
 
 ## Tecnologías
 
 - Java 21
 - Spring Boot 4.2 (Web MVC + Thymeleaf)
 - JUnit 5, Mockito, AssertJ
-- Selenium 4.54 con Chrome headless
+- Selenium 4.54 con Chrome, Edge y Firefox headless
 - Maven (wrapper incluido)

@@ -4,51 +4,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.time.Duration;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.server.LocalServerPort;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class CatalogoE2EIT {
-
-	@LocalServerPort
-	private int puerto;
-
-	private WebDriver driver;
-
-	private WebDriverWait espera;
-
-	@BeforeEach
-	void abrirChrome() {
-		ChromeOptions opciones = new ChromeOptions();
-		opciones.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage",
-				"--window-size=1280,900");
-		driver = new ChromeDriver(opciones);
-		espera = new WebDriverWait(driver, Duration.ofSeconds(15));
-	}
-
-	@AfterEach
-	void cerrarChrome() {
-		if (driver != null) {
-			driver.quit();
-		}
-	}
+class CatalogoE2EIT extends E2EBase {
 
 	@Test
 	void navegaPorElCatalogoFiltraYAbreUnCurso() {
@@ -117,25 +80,6 @@ class CatalogoE2EIT {
 		catch (RuntimeException ex) {
 			guardarDiagnostico("contacto");
 			throw ex;
-		}
-	}
-
-	private String url(String ruta) {
-		return "http://localhost:" + puerto + ruta;
-	}
-
-	private void guardarDiagnostico(String nombre) {
-		try {
-			Path carpeta = Path.of("target", "e2e-debug");
-			Files.createDirectories(carpeta);
-			if (driver != null) {
-				Files.writeString(carpeta.resolve(nombre + ".html"), driver.getPageSource());
-				Files.write(carpeta.resolve(nombre + ".png"),
-						((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
-			}
-		}
-		catch (IOException ignored) {
-			// El diagnóstico no debe ocultar el error original.
 		}
 	}
 
