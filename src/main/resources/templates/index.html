@@ -8,97 +8,256 @@
 </head>
 <body>
 
-<header class="hero">
-	<p class="etiqueta">Java 21 · Spring Boot 4.2</p>
-	<h1>Laboratorio de Pruebas</h1>
-	<p class="subtitulo">
-		Una página real para practicar pruebas unitarias, de integración y E2E
-		con <strong>JUnit</strong> y <strong>Selenium</strong>.
-	</p>
-	<a class="enlace-repo" href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener">
-		Ver repositorio en GitHub →
-	</a>
-</header>
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
-<main>
+<header class="cabecera">
+	<div class="cabecera-interna">
+		<a class="marca" th:href="@{/}" aria-label="Laboratorio de Pruebas, inicio">
+			<span class="marca-icono" aria-hidden="true">L</span>
+			<span class="marca-texto">laboratorio<strong>testing</strong></span>
+		</a>
 
-	<section class="niveles" aria-label="Niveles de prueba">
-		<article class="nivel unitarias">
-			<span class="icono" aria-hidden="true">🧪</span>
-			<h2>Unitarias</h2>
-			<p>JUnit 5 y Mockito sobre el servicio, sin levantar el contexto de Spring.</p>
-			<code>.\mvnw.cmd test -Dtest=TareaServiceTest</code>
-		</article>
-
-		<article class="nivel integracion">
-			<span class="icono" aria-hidden="true">🔗</span>
-			<h2>Integración</h2>
-			<p>Spring Boot completo: controlador, servicio, repositorio y vistas Thymeleaf por HTTP real.</p>
-			<code>.\mvnw.cmd test -Dtest=TareaIntegracionTest</code>
-		</article>
-
-		<article class="nivel e2e">
-			<span class="icono" aria-hidden="true">🌐</span>
-			<h2>E2E</h2>
-			<p>Selenium abre Chrome, crea una tarea, la completa y la elimina como un usuario real.</p>
-			<code>.\mvnw.cmd verify -Pe2e</code>
-		</article>
-	</section>
-
-	<section class="demo" aria-labelledby="titulo-demo">
-		<div class="demo-cabecera">
-			<div>
-				<h2 id="titulo-demo">Gestor de tareas</h2>
-				<p>Esta es la funcionalidad que ponen a prueba las tres capas.</p>
-			</div>
-			<span class="insignia">demo</span>
+		<div class="buscador" role="search">
+			<span class="buscador-icono" aria-hidden="true">⌕</span>
+			<input type="search" placeholder="Busca cursos de testing..." aria-label="Buscar cursos de testing">
 		</div>
 
-		<div th:if="${mensaje}" class="alerta exito" id="mensaje" role="status" th:text="${mensaje}"></div>
-		<div th:if="${error}" class="alerta error" id="mensaje-error" role="alert" th:text="${error}"></div>
+		<nav class="nav-principal" aria-label="Navegación principal">
+			<a href="#niveles">Categorías</a>
+			<a href="#demo">Demo</a>
+			<a href="#como-ejecutar">Cómo ejecutar</a>
+			<a href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener">GitHub</a>
+		</nav>
 
-		<form class="formulario" method="post" th:action="@{/tareas}" id="form-tarea">
-			<label class="sr-only" for="titulo">Nueva tarea</label>
-			<input id="titulo" name="titulo" type="text" maxlength="100"
-				placeholder="Escribe una tarea y pulsa Añadir" autocomplete="off">
-			<button id="btn-crear" type="submit">Añadir</button>
-		</form>
+		<div class="acciones-cabecera">
+			<a class="btn btn-fantasma" href="#demo">Iniciar sesión</a>
+			<a class="btn btn-oscuro" href="#niveles">Empezar gratis</a>
+		</div>
+	</div>
+</header>
 
-		<p class="contador" th:if="${!#lists.isEmpty(tareas)}">
-			<span th:text="${#lists.size(tareas)}">0</span> tarea(s) en total
-		</p>
+<main id="contenido">
 
-		<p class="vacio" id="lista-vacia" th:if="${#lists.isEmpty(tareas)}">
-			Todavía no hay tareas. ¡Crea la primera!
-		</p>
+	<section class="hero" aria-labelledby="titulo-hero">
+		<div class="hero-interna">
+			<div class="hero-texto">
+				<p class="hero-etiqueta">Java 21 · Spring Boot 4.2</p>
+				<h1 id="titulo-hero">Aprende probando.<br><em>Prueba aprendiendo.</em></h1>
+				<p class="hero-subtitulo">
+					Un laboratorio real para dominar pruebas unitarias, de integración y E2E
+					con <strong>JUnit</strong> y <strong>Selenium</strong>.
+				</p>
+				<div class="hero-acciones">
+					<a class="btn btn-primario btn-grande" href="#niveles">Explorar niveles</a>
+					<a class="btn btn-claro btn-grande" href="https://github.com/miguelgom0509-byte/java-testing"
+						target="_blank" rel="noopener">Ver repositorio</a>
+				</div>
+				<ul class="hero-metricas" aria-label="Resumen del laboratorio">
+					<li><strong>15</strong><span>pruebas</span></li>
+					<li><strong>3</strong><span>niveles</span></li>
+					<li><strong>1</strong><span>flujo E2E</span></li>
+				</ul>
+			</div>
 
-		<ul id="lista-tareas" class="lista-tareas" th:if="${!#lists.isEmpty(tareas)}">
-			<li class="tarea" th:each="tarea : ${tareas}"
-				th:classappend="${tarea.completada} ? 'completada'"
-				th:attr="data-id=${tarea.id}">
-				<span class="tarea-titulo" th:text="${tarea.titulo}">Tarea</span>
-				<span class="estado" th:text="${tarea.completada} ? 'Completada' : 'Pendiente'">Pendiente</span>
-				<form method="post" th:action="@{/tareas/{id}/completar(id=${tarea.id})}">
-					<button type="submit" class="btn-completar"
-						th:text="${tarea.completada} ? 'Reabrir' : 'Completar'">Completar</button>
-				</form>
-				<form method="post" th:action="@{/tareas/{id}/eliminar(id=${tarea.id})}">
-					<button type="submit" class="btn-eliminar">Eliminar</button>
-				</form>
-			</li>
-		</ul>
+			<aside class="hero-tarjeta" aria-label="Vista previa del curso">
+				<span class="hero-tarjeta-badge">Curso destacado</span>
+				<div class="hero-miniatura">
+					<span class="miniatura-codigo" aria-hidden="true">&lt;/&gt;</span>
+					<span class="miniatura-chip">JUnit 5</span>
+					<span class="miniatura-chip">Selenium</span>
+				</div>
+				<h2>Testing de aplicaciones Java</h2>
+				<p class="hero-tarjeta-meta">De la unidad al navegador</p>
+				<div class="hero-tarjeta-rating">
+					<span class="estrellas" aria-hidden="true">★★★★★</span>
+					<strong>4,9</strong>
+					<span>(15 pruebas)</span>
+				</div>
+				<p class="hero-tarjeta-precio">Incluido <span>· Demo gratuita</span></p>
+			</aside>
+		</div>
 	</section>
 
-	<section class="nota">
-		<h2>¿Cómo se ejecutan todas?</h2>
-		<p><code>.\mvnw.cmd test</code> ejecuta las unitarias y las de integración.</p>
-		<p><code>.\mvnw.cmd verify -Pe2e</code> ejecuta además la E2E (Selenium descarga el driver automáticamente y usa Chrome en modo headless).</p>
+	<section class="niveles" id="niveles" aria-labelledby="titulo-niveles">
+		<div class="seccion-cabecera">
+			<div>
+				<p class="seccion-etiqueta">Ruta de aprendizaje</p>
+				<h2 id="titulo-niveles">Elige tu nivel de prueba</h2>
+				<p class="seccion-subtitulo">Tres capas, un mismo objetivo: que el código haga lo que promete.</p>
+			</div>
+			<a class="enlace-ver" href="#como-ejecutar">Ver comandos →</a>
+		</div>
+
+		<div class="grid-cursos">
+			<article class="curso-card">
+				<div class="curso-miniatura miniatura-unitarias">
+					<span class="curso-icono" aria-hidden="true">🧪</span>
+					<span class="curso-nivel">Nivel 1</span>
+				</div>
+				<div class="curso-cuerpo">
+					<h3>Pruebas unitarias</h3>
+					<p>JUnit 5 y Mockito sobre el servicio, sin levantar el contexto de Spring.</p>
+					<div class="curso-rating">
+						<span class="estrellas" aria-hidden="true">★★★★★</span>
+						<strong>4,9</strong>
+						<span>(6 pruebas)</span>
+					</div>
+					<div class="curso-meta"><span>⏱ 45 min</span><span>·</span><span>Principiante</span></div>
+					<code class="curso-comando">.\mvnw.cmd test -Dtest=TareaServiceTest</code>
+					<a class="curso-enlace" href="#demo">Practicar ahora →</a>
+				</div>
+			</article>
+
+			<article class="curso-card">
+				<div class="curso-miniatura miniatura-integracion">
+					<span class="curso-icono" aria-hidden="true">🔗</span>
+					<span class="curso-nivel">Nivel 2</span>
+				</div>
+				<div class="curso-cuerpo">
+					<h3>Pruebas de integración</h3>
+					<p>Spring Boot completo: controlador, servicio, repositorio y vistas Thymeleaf por HTTP real.</p>
+					<div class="curso-rating">
+						<span class="estrellas" aria-hidden="true">★★★★★</span>
+						<strong>4,8</strong>
+						<span>(5 pruebas)</span>
+					</div>
+					<div class="curso-meta"><span>⏱ 1 h</span><span>·</span><span>Intermedio</span></div>
+					<code class="curso-comando">.\mvnw.cmd test -Dtest=TareaIntegracionTest</code>
+					<a class="curso-enlace" href="#demo">Practicar ahora →</a>
+				</div>
+			</article>
+
+			<article class="curso-card">
+				<div class="curso-miniatura miniatura-e2e">
+					<span class="curso-icono" aria-hidden="true">🌐</span>
+					<span class="curso-nivel">Nivel 3</span>
+				</div>
+				<div class="curso-cuerpo">
+					<h3>Pruebas E2E</h3>
+					<p>Selenium abre Chrome, crea una tarea, la completa y la elimina como un usuario real.</p>
+					<div class="curso-rating">
+						<span class="estrellas" aria-hidden="true">★★★★★</span>
+						<strong>5,0</strong>
+						<span>(1 prueba)</span>
+					</div>
+					<div class="curso-meta"><span>⏱ 30 min</span><span>·</span><span>Avanzado</span></div>
+					<code class="curso-comando">.\mvnw.cmd verify -Pe2e</code>
+					<a class="curso-enlace" href="#demo">Practicar ahora →</a>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="demo" id="demo" aria-labelledby="titulo-demo">
+		<div class="demo-interna">
+			<div class="demo-principal">
+				<div class="demo-cabecera">
+					<div>
+						<p class="seccion-etiqueta">Laboratorio práctico</p>
+						<h2 id="titulo-demo">Gestor de tareas</h2>
+						<p>Esta es la funcionalidad que ponen a prueba las tres capas.</p>
+					</div>
+					<span class="insignia">demo</span>
+				</div>
+
+				<div th:if="${mensaje}" class="alerta exito" id="mensaje" role="status" th:text="${mensaje}"></div>
+				<div th:if="${error}" class="alerta error" id="mensaje-error" role="alert" th:text="${error}"></div>
+
+				<form class="formulario" method="post" th:action="@{/tareas}" id="form-tarea">
+					<label class="sr-only" for="titulo">Nueva tarea</label>
+					<input id="titulo" name="titulo" type="text" maxlength="100"
+						placeholder="Escribe una tarea y pulsa Añadir" autocomplete="off">
+					<button id="btn-crear" type="submit">Añadir tarea</button>
+				</form>
+
+				<div class="lista-cabecera">
+					<p class="contador" th:if="${!#lists.isEmpty(tareas)}">
+						<span th:text="${#lists.size(tareas)}">0</span> tarea(s) en total
+					</p>
+					<span class="lista-pista">Se guardan en memoria</span>
+				</div>
+
+				<p class="vacio" id="lista-vacia" th:if="${#lists.isEmpty(tareas)}">
+					Todavía no hay tareas. ¡Crea la primera!
+				</p>
+
+				<ul id="lista-tareas" class="lista-tareas" th:if="${!#lists.isEmpty(tareas)}">
+					<li class="tarea" th:each="tarea : ${tareas}"
+						th:classappend="${tarea.completada} ? 'completada'"
+						th:attr="data-id=${tarea.id}">
+						<span class="tarea-titulo" th:text="${tarea.titulo}">Tarea</span>
+						<span class="estado" th:text="${tarea.completada} ? 'Completada' : 'Pendiente'">Pendiente</span>
+						<form method="post" th:action="@{/tareas/{id}/completar(id=${tarea.id})}">
+							<button type="submit" class="btn-completar"
+								th:text="${tarea.completada} ? 'Reabrir' : 'Completar'">Completar</button>
+						</form>
+						<form method="post" th:action="@{/tareas/{id}/eliminar(id=${tarea.id})}">
+							<button type="submit" class="btn-eliminar">Eliminar</button>
+						</form>
+					</li>
+				</ul>
+			</div>
+
+			<aside class="demo-lateral" aria-label="Detalles del laboratorio">
+				<div class="lateral-card">
+					<h3>Lo que practicarás</h3>
+					<ul class="checklist">
+						<li>Aislar la lógica con Mockito</li>
+						<li>Probar el contexto completo de Spring</li>
+						<li>Automatizar Chrome con Selenium</li>
+						<li>Validar entradas y mensajes flash</li>
+					</ul>
+				</div>
+				<div class="lateral-card lateral-oscura">
+					<p class="lateral-etiqueta">Comando rápido</p>
+					<code>.\mvnw.cmd verify -Pe2e</code>
+					<p>Ejecuta las 15 pruebas, incluida la E2E en Chrome headless.</p>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="como-ejecutar" id="como-ejecutar" aria-labelledby="titulo-ejecutar">
+		<div class="ejecutar-card">
+			<div class="ejecutar-texto">
+				<p class="seccion-etiqueta">Ponte en marcha</p>
+				<h2 id="titulo-ejecutar">¿Cómo se ejecutan todas?</h2>
+				<p>Dos comandos y el laboratorio completo en marcha.</p>
+			</div>
+			<div class="ejecutar-pasos">
+				<div class="paso">
+					<span class="paso-numero">1</span>
+					<div>
+						<strong>Unitarias + integración</strong>
+						<code>.\mvnw.cmd test</code>
+					</div>
+				</div>
+				<div class="paso">
+					<span class="paso-numero">2</span>
+					<div>
+						<strong>Todo, incluida la E2E</strong>
+						<code>.\mvnw.cmd verify -Pe2e</code>
+					</div>
+				</div>
+			</div>
+		</div>
 	</section>
 
 </main>
 
-<footer>
-	<p>Proyecto <strong>java-testing</strong> · Spring Boot 4.2 · JUnit 5 · Selenium 4</p>
+<footer class="pie">
+	<div class="pie-interna">
+		<div class="pie-marca">
+			<span class="marca-icono" aria-hidden="true">L</span>
+			<span>laboratorio<strong>testing</strong></span>
+		</div>
+		<p>Proyecto <strong>java-testing</strong> · Spring Boot 4.2 · JUnit 5 · Selenium 4</p>
+		<nav aria-label="Enlaces del pie">
+			<a href="#niveles">Niveles</a>
+			<a href="#demo">Demo</a>
+			<a href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener">GitHub</a>
+		</nav>
+	</div>
 </footer>
 
 </body>
