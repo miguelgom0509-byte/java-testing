@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Laboratorio de Pruebas · JUnit + Selenium</title>
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header class="hero">
+	<p class="etiqueta">Java 21 · Spring Boot 4.2</p>
+	<h1>Laboratorio de Pruebas</h1>
+	<p class="subtitulo">
+		Una página real para practicar pruebas unitarias, de integración y E2E
+		con <strong>JUnit</strong> y <strong>Selenium</strong>.
+	</p>
+	<a class="enlace-repo" href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener">
+		Ver repositorio en GitHub →
+	</a>
+</header>
+
+<main>
+
+	<section class="niveles" aria-label="Niveles de prueba">
+		<article class="nivel unitarias">
+			<span class="icono" aria-hidden="true">🧪</span>
+			<h2>Unitarias</h2>
+			<p>JUnit 5 y Mockito sobre el servicio, sin levantar el contexto de Spring.</p>
+			<code>.\mvnw.cmd test -Dtest=TareaServiceTest</code>
+		</article>
+
+		<article class="nivel integracion">
+			<span class="icono" aria-hidden="true">🔗</span>
+			<h2>Integración</h2>
+			<p>Spring Boot completo: controlador, servicio, repositorio y vistas Thymeleaf por HTTP real.</p>
+			<code>.\mvnw.cmd test -Dtest=TareaIntegracionTest</code>
+		</article>
+
+		<article class="nivel e2e">
+			<span class="icono" aria-hidden="true">🌐</span>
+			<h2>E2E</h2>
+			<p>Selenium abre Chrome, crea una tarea, la completa y la elimina como un usuario real.</p>
+			<code>.\mvnw.cmd verify -Pe2e</code>
+		</article>
+	</section>
+
+	<section class="demo" aria-labelledby="titulo-demo">
+		<div class="demo-cabecera">
+			<div>
+				<h2 id="titulo-demo">Gestor de tareas</h2>
+				<p>Esta es la funcionalidad que ponen a prueba las tres capas.</p>
+			</div>
+			<span class="insignia">demo</span>
+		</div>
+
+		<div th:if="${mensaje}" class="alerta exito" id="mensaje" role="status" th:text="${mensaje}"></div>
+		<div th:if="${error}" class="alerta error" id="mensaje-error" role="alert" th:text="${error}"></div>
+
+		<form class="formulario" method="post" th:action="@{/tareas}" id="form-tarea">
+			<label class="sr-only" for="titulo">Nueva tarea</label>
+			<input id="titulo" name="titulo" type="text" maxlength="100"
+				placeholder="Escribe una tarea y pulsa Añadir" autocomplete="off">
+			<button id="btn-crear" type="submit">Añadir</button>
+		</form>
+
+		<p class="contador" th:if="${!#lists.isEmpty(tareas)}">
+			<span th:text="${#lists.size(tareas)}">0</span> tarea(s) en total
+		</p>
+
+		<p class="vacio" id="lista-vacia" th:if="${#lists.isEmpty(tareas)}">
+			Todavía no hay tareas. ¡Crea la primera!
+		</p>
+
+		<ul id="lista-tareas" class="lista-tareas" th:if="${!#lists.isEmpty(tareas)}">
+			<li class="tarea" th:each="tarea : ${tareas}"
+				th:classappend="${tarea.completada} ? 'completada'"
+				th:attr="data-id=${tarea.id}">
+				<span class="tarea-titulo" th:text="${tarea.titulo}">Tarea</span>
+				<span class="estado" th:text="${tarea.completada} ? 'Completada' : 'Pendiente'">Pendiente</span>
+				<form method="post" th:action="@{/tareas/{id}/completar(id=${tarea.id})}">
+					<button type="submit" class="btn-completar"
+						th:text="${tarea.completada} ? 'Reabrir' : 'Completar'">Completar</button>
+				</form>
+				<form method="post" th:action="@{/tareas/{id}/eliminar(id=${tarea.id})}">
+					<button type="submit" class="btn-eliminar">Eliminar</button>
+				</form>
+			</li>
+		</ul>
+	</section>
+
+	<section class="nota">
+		<h2>¿Cómo se ejecutan todas?</h2>
+		<p><code>.\mvnw.cmd test</code> ejecuta las unitarias y las de integración.</p>
+		<p><code>.\mvnw.cmd verify -Pe2e</code> ejecuta además la E2E (Selenium descarga el driver automáticamente y usa Chrome en modo headless).</p>
+	</section>
+
+</main>
+
+<footer>
+	<p>Proyecto <strong>java-testing</strong> · Spring Boot 4.2 · JUnit 5 · Selenium 4</p>
+</footer>
+
+</body>
+</html>
