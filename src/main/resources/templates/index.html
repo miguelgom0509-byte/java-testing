@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Laboratorio de Pruebas · JUnit + Selenium</title>
+	<title>CodeLab · Cursos de Programación</title>
 	<link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
@@ -12,26 +12,26 @@
 
 <header class="cabecera">
 	<div class="cabecera-interna">
-		<a class="marca" th:href="@{/}" aria-label="Laboratorio de Pruebas, inicio">
-			<span class="marca-icono" aria-hidden="true">L</span>
-			<span class="marca-texto">laboratorio<strong>testing</strong></span>
+		<a class="marca" th:href="@{/}" aria-label="CodeLab, inicio">
+			<span class="marca-icono" aria-hidden="true">C</span>
+			<span class="marca-texto">code<strong>lab</strong></span>
 		</a>
 
 		<div class="buscador" role="search">
 			<span class="buscador-icono" aria-hidden="true">⌕</span>
-			<input type="search" placeholder="Busca cursos de testing..." aria-label="Buscar cursos de testing">
+			<input type="search" placeholder="Busca cursos de programación..." aria-label="Buscar cursos de programación">
 		</div>
 
 		<nav class="nav-principal" aria-label="Navegación principal">
-			<a href="#niveles">Categorías</a>
-			<a href="#demo">Demo</a>
-			<a href="#como-ejecutar">Cómo ejecutar</a>
+			<a href="#cursos">Cursos</a>
+			<a href="#ruta">Ruta</a>
+			<a href="#proyecto">Proyecto</a>
 			<a href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener">GitHub</a>
 		</nav>
 
 		<div class="acciones-cabecera">
-			<a class="btn btn-fantasma" href="#demo">Iniciar sesión</a>
-			<a class="btn btn-oscuro" href="#niveles">Empezar gratis</a>
+			<a class="btn btn-fantasma" href="#proyecto">Iniciar sesión</a>
+			<a class="btn btn-oscuro" href="#cursos">Empezar gratis</a>
 		</div>
 	</div>
 </header>
@@ -41,121 +41,127 @@
 	<section class="hero" aria-labelledby="titulo-hero">
 		<div class="hero-interna">
 			<div class="hero-texto">
-				<p class="hero-etiqueta">Java 21 · Spring Boot 4.2</p>
-				<h1 id="titulo-hero">Aprende probando.<br><em>Prueba aprendiendo.</em></h1>
+				<p class="hero-etiqueta">Java · Python · Desarrollo Web</p>
+				<h1 id="titulo-hero">Aprende a programar.<br><em>Crea lo que imagines.</em></h1>
 				<p class="hero-subtitulo">
-					Un laboratorio real para dominar pruebas unitarias, de integración y E2E
-					con <strong>JUnit</strong> y <strong>Selenium</strong>.
+					Cursos prácticos para pasar de cero a tu primer proyecto real,
+					con <strong>Java</strong>, <strong>Python</strong> y <strong>desarrollo web</strong>.
 				</p>
 				<div class="hero-acciones">
-					<a class="btn btn-primario btn-grande" href="#niveles">Explorar niveles</a>
+					<a class="btn btn-primario btn-grande" href="#cursos">Ver cursos</a>
 					<a class="btn btn-claro btn-grande" href="https://github.com/miguelgom0509-byte/java-testing"
 						target="_blank" rel="noopener">Ver repositorio</a>
 				</div>
-				<ul class="hero-metricas" aria-label="Resumen del laboratorio">
-					<li><strong>15</strong><span>pruebas</span></li>
-					<li><strong>3</strong><span>niveles</span></li>
-					<li><strong>1</strong><span>flujo E2E</span></li>
+				<ul class="hero-metricas" aria-label="Resumen de la academia">
+					<li><strong>6</strong><span>cursos</span></li>
+					<li><strong>3</strong><span>rutas</span></li>
+					<li><strong>100%</strong><span>práctico</span></li>
 				</ul>
 			</div>
 
-			<aside class="hero-tarjeta" aria-label="Vista previa del curso">
+			<aside class="hero-tarjeta" aria-label="Curso destacado">
 				<span class="hero-tarjeta-badge">Curso destacado</span>
 				<div class="hero-miniatura">
 					<span class="miniatura-codigo" aria-hidden="true">&lt;/&gt;</span>
-					<span class="miniatura-chip">JUnit 5</span>
-					<span class="miniatura-chip">Selenium</span>
+					<span class="miniatura-chip">Java</span>
+					<span class="miniatura-chip">Spring Boot</span>
 				</div>
-				<h2>Testing de aplicaciones Java</h2>
-				<p class="hero-tarjeta-meta">De la unidad al navegador</p>
+				<h2>Java desde cero</h2>
+				<p class="hero-tarjeta-meta">De la sintaxis a tu primer proyecto</p>
 				<div class="hero-tarjeta-rating">
 					<span class="estrellas" aria-hidden="true">★★★★★</span>
 					<strong>4,9</strong>
-					<span>(15 pruebas)</span>
+					<span>(6 módulos)</span>
 				</div>
-				<p class="hero-tarjeta-precio">Incluido <span>· Demo gratuita</span></p>
+				<p class="hero-tarjeta-precio">Incluido <span>· Acceso gratuito</span></p>
 			</aside>
 		</div>
 	</section>
 
-	<section class="niveles" id="niveles" aria-labelledby="titulo-niveles">
+	<section class="niveles" id="cursos" aria-labelledby="titulo-cursos">
 		<div class="seccion-cabecera">
 			<div>
-				<p class="seccion-etiqueta">Ruta de aprendizaje</p>
-				<h2 id="titulo-niveles">Elige tu nivel de prueba</h2>
-				<p class="seccion-subtitulo">Tres capas, un mismo objetivo: que el código haga lo que promete.</p>
+				<p class="seccion-etiqueta">Catálogo</p>
+				<h2 id="titulo-cursos">Cursos de programación</h2>
+				<p class="seccion-subtitulo">Elige un lenguaje, sigue una ruta y termina con un proyecto real.</p>
 			</div>
-			<a class="enlace-ver" href="#como-ejecutar">Ver comandos →</a>
+			<a class="enlace-ver" href="#ruta">Ver ruta sugerida →</a>
 		</div>
 
 		<div class="grid-cursos">
 			<article class="curso-card">
 				<div class="curso-miniatura miniatura-unitarias">
-					<span class="curso-icono" aria-hidden="true">🧪</span>
-					<span class="curso-nivel">Nivel 1</span>
+					<span class="curso-icono" aria-hidden="true">☕</span>
+					<span class="curso-nivel">Curso 1</span>
 				</div>
 				<div class="curso-cuerpo">
-					<h3>Pruebas unitarias</h3>
-					<p>JUnit 5 y Mockito sobre el servicio, sin levantar el contexto de Spring.</p>
+					<h3>Java desde cero</h3>
+					<p>Variables, POO, colecciones y tu primer proyecto con Spring Boot.</p>
 					<div class="curso-rating">
 						<span class="estrellas" aria-hidden="true">★★★★★</span>
 						<strong>4,9</strong>
-						<span>(6 pruebas)</span>
+						<span>(6 módulos)</span>
 					</div>
-					<div class="curso-meta"><span>⏱ 45 min</span><span>·</span><span>Principiante</span></div>
-					<code class="curso-comando">.\mvnw.cmd test -Dtest=TareaServiceTest</code>
-					<a class="curso-enlace" href="#demo">Practicar ahora →</a>
+					<div class="curso-meta"><span>⏱ 8 h</span><span>·</span><span>Principiante</span></div>
+					<div class="curso-temas">
+						<span>POO</span><span>Colecciones</span><span>Spring Boot</span>
+					</div>
+					<a class="curso-enlace" href="#proyecto">Ver curso →</a>
 				</div>
 			</article>
 
 			<article class="curso-card">
 				<div class="curso-miniatura miniatura-integracion">
-					<span class="curso-icono" aria-hidden="true">🔗</span>
-					<span class="curso-nivel">Nivel 2</span>
+					<span class="curso-icono" aria-hidden="true">🐍</span>
+					<span class="curso-nivel">Curso 2</span>
 				</div>
 				<div class="curso-cuerpo">
-					<h3>Pruebas de integración</h3>
-					<p>Spring Boot completo: controlador, servicio, repositorio y vistas Thymeleaf por HTTP real.</p>
+					<h3>Python para datos</h3>
+					<p>Automatiza tareas, analiza datos y crea tus primeros scripts útiles.</p>
 					<div class="curso-rating">
 						<span class="estrellas" aria-hidden="true">★★★★★</span>
 						<strong>4,8</strong>
-						<span>(5 pruebas)</span>
+						<span>(5 módulos)</span>
 					</div>
-					<div class="curso-meta"><span>⏱ 1 h</span><span>·</span><span>Intermedio</span></div>
-					<code class="curso-comando">.\mvnw.cmd test -Dtest=TareaIntegracionTest</code>
-					<a class="curso-enlace" href="#demo">Practicar ahora →</a>
+					<div class="curso-meta"><span>⏱ 10 h</span><span>·</span><span>Intermedio</span></div>
+					<div class="curso-temas">
+						<span>Python</span><span>Pandas</span><span>Automatización</span>
+					</div>
+					<a class="curso-enlace" href="#proyecto">Ver curso →</a>
 				</div>
 			</article>
 
 			<article class="curso-card">
 				<div class="curso-miniatura miniatura-e2e">
 					<span class="curso-icono" aria-hidden="true">🌐</span>
-					<span class="curso-nivel">Nivel 3</span>
+					<span class="curso-nivel">Curso 3</span>
 				</div>
 				<div class="curso-cuerpo">
-					<h3>Pruebas E2E</h3>
-					<p>Selenium abre Chrome, crea una tarea, la completa y la elimina como un usuario real.</p>
+					<h3>Desarrollo Web Full Stack</h3>
+					<p>HTML, CSS, JavaScript, APIs y despliegue de una aplicación completa.</p>
 					<div class="curso-rating">
 						<span class="estrellas" aria-hidden="true">★★★★★</span>
 						<strong>5,0</strong>
-						<span>(1 prueba)</span>
+						<span>(8 módulos)</span>
 					</div>
-					<div class="curso-meta"><span>⏱ 30 min</span><span>·</span><span>Avanzado</span></div>
-					<code class="curso-comando">.\mvnw.cmd verify -Pe2e</code>
-					<a class="curso-enlace" href="#demo">Practicar ahora →</a>
+					<div class="curso-meta"><span>⏱ 12 h</span><span>·</span><span>Avanzado</span></div>
+					<div class="curso-temas">
+						<span>HTML/CSS</span><span>JavaScript</span><span>APIs</span>
+					</div>
+					<a class="curso-enlace" href="#proyecto">Ver curso →</a>
 				</div>
 			</article>
 		</div>
 	</section>
 
-	<section class="demo" id="demo" aria-labelledby="titulo-demo">
+	<section class="demo" id="proyecto" aria-labelledby="titulo-proyecto">
 		<div class="demo-interna">
 			<div class="demo-principal">
 				<div class="demo-cabecera">
 					<div>
-						<p class="seccion-etiqueta">Laboratorio práctico</p>
-						<h2 id="titulo-demo">Gestor de tareas</h2>
-						<p>Esta es la funcionalidad que ponen a prueba las tres capas.</p>
+						<p class="seccion-etiqueta">Proyecto práctico</p>
+						<h2 id="titulo-proyecto">Gestor de tareas</h2>
+						<p>La aplicación que construyes paso a paso en el curso de Java.</p>
 					</div>
 					<span class="insignia">demo</span>
 				</div>
@@ -198,45 +204,52 @@
 				</ul>
 			</div>
 
-			<aside class="demo-lateral" aria-label="Detalles del laboratorio">
+			<aside class="demo-lateral" aria-label="Contenido del curso">
 				<div class="lateral-card">
-					<h3>Lo que practicarás</h3>
+					<h3>Lo que aprenderás</h3>
 					<ul class="checklist">
-						<li>Aislar la lógica con Mockito</li>
-						<li>Probar el contexto completo de Spring</li>
-						<li>Automatizar Chrome con Selenium</li>
-						<li>Validar entradas y mensajes flash</li>
+						<li>Programación orientada a objetos</li>
+						<li>Spring Boot y Thymeleaf</li>
+						<li>Pruebas con JUnit y Selenium</li>
+						<li>Despliegue de tu aplicación</li>
 					</ul>
 				</div>
 				<div class="lateral-card lateral-oscura">
-					<p class="lateral-etiqueta">Comando rápido</p>
+					<p class="lateral-etiqueta">Proyecto real</p>
 					<code>.\mvnw.cmd verify -Pe2e</code>
-					<p>Ejecuta las 15 pruebas, incluida la E2E en Chrome headless.</p>
+					<p>14 pruebas automatizadas protegen este proyecto.</p>
 				</div>
 			</aside>
 		</div>
 	</section>
 
-	<section class="como-ejecutar" id="como-ejecutar" aria-labelledby="titulo-ejecutar">
+	<section class="como-ejecutar" id="ruta" aria-labelledby="titulo-ruta">
 		<div class="ejecutar-card">
 			<div class="ejecutar-texto">
-				<p class="seccion-etiqueta">Ponte en marcha</p>
-				<h2 id="titulo-ejecutar">¿Cómo se ejecutan todas?</h2>
-				<p>Dos comandos y el laboratorio completo en marcha.</p>
+				<p class="seccion-etiqueta">Ruta sugerida</p>
+				<h2 id="titulo-ruta">De cero a tu primer proyecto</h2>
+				<p>Tres pasos para aprender programando de verdad.</p>
 			</div>
 			<div class="ejecutar-pasos">
 				<div class="paso">
 					<span class="paso-numero">1</span>
 					<div>
-						<strong>Unitarias + integración</strong>
-						<code>.\mvnw.cmd test</code>
+						<strong>Bases de programación</strong>
+						<p>Lógica, variables, estructuras y buenas prácticas.</p>
 					</div>
 				</div>
 				<div class="paso">
 					<span class="paso-numero">2</span>
 					<div>
-						<strong>Todo, incluida la E2E</strong>
-						<code>.\mvnw.cmd verify -Pe2e</code>
+						<strong>Proyecto práctico</strong>
+						<p>Construye el gestor de tareas con Java y Spring Boot.</p>
+					</div>
+				</div>
+				<div class="paso">
+					<span class="paso-numero">3</span>
+					<div>
+						<strong>Testing y despliegue</strong>
+						<p>Automatiza con JUnit y Selenium, y publica tu app.</p>
 					</div>
 				</div>
 			</div>
@@ -248,13 +261,13 @@
 <footer class="pie">
 	<div class="pie-interna">
 		<div class="pie-marca">
-			<span class="marca-icono" aria-hidden="true">L</span>
-			<span>laboratorio<strong>testing</strong></span>
+			<span class="marca-icono" aria-hidden="true">C</span>
+			<span>code<strong>lab</strong></span>
 		</div>
-		<p>Proyecto <strong>java-testing</strong> · Spring Boot 4.2 · JUnit 5 · Selenium 4</p>
+		<p>CodeLab · Cursos de programación · Java · Python · Web</p>
 		<nav aria-label="Enlaces del pie">
-			<a href="#niveles">Niveles</a>
-			<a href="#demo">Demo</a>
+			<a href="#cursos">Cursos</a>
+			<a href="#proyecto">Proyecto</a>
 			<a href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener">GitHub</a>
 		</nav>
 	</div>

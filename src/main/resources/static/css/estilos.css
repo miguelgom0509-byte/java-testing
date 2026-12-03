@@ -578,6 +578,23 @@ main section {
 	margin-bottom: 0.75rem;
 }
 
+.curso-temas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin-bottom: 1rem;
+}
+
+.curso-temas span {
+	background: var(--fondo-suave);
+	border: 1px solid var(--borde);
+	border-radius: 999px;
+	padding: 0.15rem 0.55rem;
+	color: var(--tinta-suave);
+	font-size: 0.72rem;
+	font-weight: 600;
+}
+
 .curso-comando {
 	display: block;
 	margin-bottom: 0.9rem;
@@ -989,7 +1006,13 @@ button:active {
 .paso strong {
 	display: block;
 	font-size: 0.85rem;
-	margin-bottom: 0.25rem;
+	margin-bottom: 0.1rem;
+}
+
+.paso p {
+	margin: 0;
+	color: var(--gris);
+	font-size: 0.8rem;
 }
 
 .paso code {

@@ -1,8 +1,8 @@
 # Java Testing
 
-Laboratorio web para practicar los tres niveles de prueba con **Java 21**, **Spring Boot 4.2**, **JUnit 5** y **Selenium 4**.
+Academia web de cursos de programación con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**, pensada para practicar los tres niveles de prueba con **JUnit 5** y **Selenium 4**.
 
-La página principal incluye un **gestor de tareas** real que sirve como objeto de prueba: crear tareas, completarlas y eliminarlas.
+La página principal muestra un catálogo de cursos de programación y un **gestor de tareas** real que sirve como proyecto práctico y objeto de prueba: crear tareas, completarlas y eliminarlas.
 
 ## Niveles de prueba
 
@@ -40,7 +40,7 @@ Abre `http://localhost:8080`.
 
 ### Endpoints
 
-- `GET /` — página del laboratorio y gestor de tareas.
+- `GET /` — página de la academia con cursos y gestor de tareas.
 - `POST /tareas` — crea una tarea (formulario `titulo`).
 - `POST /tareas/{id}/completar` — alterna el estado de una tarea.
 - `POST /tareas/{id}/eliminar` — elimina una tarea.

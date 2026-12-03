@@ -52,7 +52,7 @@ class TareasE2EIT {
 	void flujoCompletoCrearCompletarYEliminar() {
 		try {
 			driver.get("http://localhost:" + puerto + "/");
-			assertTrue(driver.getTitle().contains("Laboratorio de Pruebas"));
+			assertTrue(driver.getTitle().contains("CodeLab"));
 
 			String titulo = "Tarea E2E " + System.currentTimeMillis();
 			WebElement campo = espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("titulo")));
