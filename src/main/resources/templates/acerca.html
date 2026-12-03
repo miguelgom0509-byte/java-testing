@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Acerca de CodeLab')}"></head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('acerca')}"></header>
+
+<main id="contenido">
+
+	<section class="pagina-hero" aria-labelledby="titulo-acerca">
+		<div class="pagina-hero-interna">
+			<p class="seccion-etiqueta">Quiénes somos</p>
+			<h1 id="titulo-acerca">Acerca de CodeLab</h1>
+			<p class="pagina-hero-texto">
+				Una academia pequeña con una idea grande: aprender programación
+				construyendo cosas reales desde el primer día.
+			</p>
+		</div>
+	</section>
+
+	<section class="acerca" aria-labelledby="titulo-mision">
+		<div class="acerca-interna">
+			<div class="acerca-texto">
+				<p class="seccion-etiqueta">Nuestra misión</p>
+				<h2 id="titulo-mision">Menos teoría suelta, más proyectos terminados</h2>
+				<p>
+					CodeLab nace de la práctica: cada curso termina con una aplicación que
+					funciona, se prueba y se puede publicar. Creemos que se aprende mejor
+					cuando el código resuelve un problema concreto.
+				</p>
+				<p>
+					Este sitio es además un laboratorio de pruebas: el gestor de tareas está
+					cubierto con pruebas unitarias, de integración y E2E para que veas cómo
+					se protege una aplicación de verdad.
+				</p>
+				<a class="btn btn-primario" th:href="@{/cursos}">Ver los cursos</a>
+			</div>
+
+			<aside class="acerca-datos" aria-label="Datos de CodeLab">
+				<div class="dato">
+					<strong>6</strong>
+					<span>cursos prácticos</span>
+				</div>
+				<div class="dato">
+					<strong>30+</strong>
+					<span>pruebas automatizadas</span>
+				</div>
+				<div class="dato">
+					<strong>3</strong>
+					<span>niveles de aprendizaje</span>
+				</div>
+				<div class="dato">
+					<strong>100%</strong>
+					<span>gratuito</span>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="valores" aria-labelledby="titulo-valores">
+		<div class="valores-interna">
+			<div class="seccion-cabecera">
+				<div>
+					<p class="seccion-etiqueta">Cómo enseñamos</p>
+					<h2 id="titulo-valores">Tres principios</h2>
+				</div>
+			</div>
+			<div class="valores-grid">
+				<article class="valor-card">
+					<span class="valor-icono" aria-hidden="true">⌨️</span>
+					<h3>Práctica primero</h3>
+					<p>Cada concepto se aplica en el editor. Menos diapositivas, más commits.</p>
+				</article>
+				<article class="valor-card">
+					<span class="valor-icono" aria-hidden="true">🧪</span>
+					<h3>Calidad desde el inicio</h3>
+					<p>Las pruebas no son un extra: forman parte de cada proyecto del curso.</p>
+				</article>
+				<article class="valor-card">
+					<span class="valor-icono" aria-hidden="true">🚀</span>
+					<h3>Proyectos publicables</h3>
+					<p>Terminas con aplicaciones que puedes mostrar en tu portafolio.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="stack" aria-labelledby="titulo-stack">
+		<div class="stack-interna">
+			<div>
+				<p class="seccion-etiqueta">Tecnologías</p>
+				<h2 id="titulo-stack">Con las que vas a trabajar</h2>
+			</div>
+			<div class="stack-chips">
+				<span>Java 21</span>
+				<span>Spring Boot 4</span>
+				<span>Thymeleaf</span>
+				<span>Python</span>
+				<span>JavaScript</span>
+				<span>SQL</span>
+				<span>JUnit</span>
+				<span>Selenium</span>
+				<span>Git</span>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

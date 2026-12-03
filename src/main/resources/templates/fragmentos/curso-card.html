@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<article class="curso-card" th:fragment="tarjeta(curso)">
+	<div class="curso-miniatura" th:classappend="|miniatura-${curso.estilo}|">
+		<span class="curso-icono" aria-hidden="true" th:text="${curso.icono}">💻</span>
+		<span class="curso-nivel" th:text="${curso.nivel}">Nivel</span>
+	</div>
+	<div class="curso-cuerpo">
+		<h3 th:text="${curso.titulo}">Curso</h3>
+		<p th:text="${curso.descripcion}">Descripción del curso.</p>
+		<div class="curso-rating">
+			<span class="estrellas" aria-hidden="true">★★★★★</span>
+			<strong th:text="${#numbers.formatDecimal(curso.rating, 1, 1)}">4,9</strong>
+			<span th:text="|(${curso.modulos} módulos)|">(6 módulos)</span>
+		</div>
+		<div class="curso-meta">
+			<span th:text="|⏱ ${curso.horas} h|">⏱ 8 h</span>
+			<span>·</span>
+			<span th:text="${curso.nivel}">Principiante</span>
+		</div>
+		<div class="curso-temas">
+			<span th:each="tema : ${curso.temas}" th:text="${tema}">Tema</span>
+		</div>
+		<a class="curso-enlace" th:href="@{/cursos/{slug}(slug=${curso.slug})}"
+			th:id="|curso-${curso.slug}|">Ver curso →</a>
+	</div>
+</article>
+
+</body>
+</html>

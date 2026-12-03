@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Contacto · CodeLab')}"></head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('contacto')}"></header>
+
+<main id="contenido">
+
+	<section class="pagina-hero" aria-labelledby="titulo-contacto">
+		<div class="pagina-hero-interna">
+			<p class="seccion-etiqueta">Contacto</p>
+			<h1 id="titulo-contacto">Hablemos</h1>
+			<p class="pagina-hero-texto">
+				¿Dudas sobre un curso, una ruta o el proyecto? Escríbenos y te respondemos.
+			</p>
+		</div>
+	</section>
+
+	<section class="contacto" aria-labelledby="titulo-formulario">
+		<div class="contacto-interna">
+			<div class="contacto-principal">
+				<h2 id="titulo-formulario">Envíanos un mensaje</h2>
+				<p class="contacto-intro">Cuéntanos qué quieres aprender y te orientamos.</p>
+
+				<div class="alerta exito" id="mensaje-exito" role="status"
+					th:if="${mensaje}" th:text="${mensaje}"></div>
+
+				<div class="alerta error" id="mensaje-error" role="alert"
+					th:if="${!#lists.isEmpty(errores)}">
+					<strong>Revisa el formulario:</strong>
+					<ul class="errores-lista">
+						<li th:each="error : ${errores}" th:text="${error}">Error</li>
+					</ul>
+				</div>
+
+				<form class="contacto-form" method="post" th:action="@{/contacto}" id="form-contacto">
+					<div class="campo">
+						<label for="nombre">Nombre</label>
+						<input id="nombre" name="nombre" type="text" maxlength="80" required
+							placeholder="Tu nombre" autocomplete="name" th:value="${nombre}">
+					</div>
+
+					<div class="campo">
+						<label for="email">Correo electrónico</label>
+						<input id="email" name="email" type="email" maxlength="120" required
+							placeholder="tu@correo.com" autocomplete="email" th:value="${email}">
+					</div>
+
+					<div class="campo">
+						<label for="mensaje">Mensaje</label>
+						<textarea id="mensaje" name="mensaje" rows="6" maxlength="1000" required
+							placeholder="¿Qué te gustaría aprender?" th:text="${mensaje}"></textarea>
+					</div>
+
+					<button id="btn-enviar" type="submit" class="btn btn-primario btn-grande">
+						Enviar mensaje
+					</button>
+				</form>
+			</div>
+
+			<aside class="contacto-lateral" aria-label="Información de contacto">
+				<div class="lateral-card">
+					<h3>Datos de contacto</h3>
+					<ul class="contacto-datos">
+						<li>
+							<span aria-hidden="true">✉️</span>
+							<a href="mailto:hola@codelab.dev">hola@codelab.dev</a>
+						</li>
+						<li>
+							<span aria-hidden="true">🕘</span>
+							<span>Lunes a viernes, 9:00–18:00</span>
+						</li>
+						<li>
+							<span aria-hidden="true">🌎</span>
+							<span>Respuesta en menos de 24 h</span>
+						</li>
+					</ul>
+				</div>
+
+				<div class="lateral-card lateral-oscura">
+					<p class="lateral-etiqueta">¿Prefieres explorar?</p>
+					<p>Consulta el catálogo completo y empieza por el curso que más te motive.</p>
+					<a class="btn btn-claro btn-bloque" th:href="@{/cursos}">Ver cursos</a>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

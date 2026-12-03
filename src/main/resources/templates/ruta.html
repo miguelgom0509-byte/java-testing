@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Ruta de aprendizaje · CodeLab')}"></head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('ruta')}"></header>
+
+<main id="contenido">
+
+	<section class="pagina-hero" aria-labelledby="titulo-ruta">
+		<div class="pagina-hero-interna">
+			<p class="seccion-etiqueta">Aprende con orden</p>
+			<h1 id="titulo-ruta">Tu ruta de aprendizaje</h1>
+			<p class="pagina-hero-texto">
+				No necesitas saber por dónde empezar. Sigue estas tres fases y termina
+				con un proyecto completo que puedas mostrar.
+			</p>
+		</div>
+	</section>
+
+	<section class="ruta" aria-label="Fases de la ruta">
+		<div class="ruta-interna">
+			<ol class="ruta-fases">
+				<li class="fase">
+					<div class="fase-cabecera">
+						<span class="fase-numero">1</span>
+						<div>
+							<p class="seccion-etiqueta">Fase 1 · Fundamentos</p>
+							<h2>Bases de programación</h2>
+						</div>
+					</div>
+					<p>
+						Aprende lógica, variables, condicionales, bucles y funciones.
+						Es la base de cualquier lenguaje y de cualquier proyecto.
+					</p>
+					<div class="curso-temas fase-temas">
+						<span>Lógica</span><span>Variables</span><span>Funciones</span>
+					</div>
+					<a class="curso-enlace" th:href="@{/cursos/java-desde-cero}">Empezar con Java →</a>
+				</li>
+
+				<li class="fase">
+					<div class="fase-cabecera">
+						<span class="fase-numero">2</span>
+						<div>
+							<p class="seccion-etiqueta">Fase 2 · Especialización</p>
+							<h2>Elige tu camino</h2>
+						</div>
+					</div>
+					<p>
+						Profundiza en datos con Python, construye interfaces con desarrollo web
+						o domina bases de datos y testing automatizado.
+					</p>
+					<div class="curso-temas fase-temas">
+						<span>Python</span><span>Web</span><span>SQL</span><span>Testing</span>
+					</div>
+					<a class="curso-enlace" th:href="@{/cursos}">Ver cursos →</a>
+				</li>
+
+				<li class="fase">
+					<div class="fase-cabecera">
+						<span class="fase-numero">3</span>
+						<div>
+							<p class="seccion-etiqueta">Fase 3 · Proyecto</p>
+							<h2>Construye y publica</h2>
+						</div>
+					</div>
+					<p>
+						Une todo en el gestor de tareas: Spring Boot, Thymeleaf, pruebas con
+						JUnit y Selenium, y despliegue final.
+					</p>
+					<div class="curso-temas fase-temas">
+						<span>Spring Boot</span><span>JUnit</span><span>Selenium</span>
+					</div>
+					<a class="curso-enlace" th:href="@{/} + '#proyecto'">Ver el proyecto →</a>
+				</li>
+			</ol>
+
+			<aside class="ruta-cta">
+				<p class="seccion-etiqueta">¿Listo?</p>
+				<h2>Empieza hoy mismo</h2>
+				<p>Todos los cursos son gratuitos y puedes avanzar a tu ritmo.</p>
+				<a class="btn btn-primario btn-grande btn-bloque" th:href="@{/cursos}">Explorar cursos</a>
+				<a class="btn btn-fantasma btn-grande btn-bloque" th:href="@{/contacto}">Hablar con el equipo</a>
+			</aside>
+		</div>
+	</section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

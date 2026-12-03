@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head(${curso.titulo + ' · CodeLab'})}"></head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
+
+<main id="contenido">
+
+	<section class="detalle-hero" aria-labelledby="titulo-curso">
+		<div class="detalle-hero-interna">
+			<nav class="migas" aria-label="Ruta de navegación">
+				<a th:href="@{/}">Inicio</a>
+				<span aria-hidden="true">/</span>
+				<a th:href="@{/cursos}">Cursos</a>
+				<span aria-hidden="true">/</span>
+				<span th:text="${curso.titulo}">Curso</span>
+			</nav>
+
+			<div class="detalle-cabecera">
+				<div class="detalle-icono" th:classappend="|miniatura-${curso.estilo}|">
+					<span aria-hidden="true" th:text="${curso.icono}">💻</span>
+				</div>
+				<div class="detalle-texto">
+					<p class="seccion-etiqueta" th:text="${curso.nivel}">Nivel</p>
+					<h1 id="titulo-curso" th:text="${curso.titulo}">Curso</h1>
+					<p class="detalle-descripcion" th:text="${curso.descripcion}">Descripción del curso.</p>
+					<div class="detalle-meta">
+						<div class="curso-rating">
+							<span class="estrellas" aria-hidden="true">★★★★★</span>
+							<strong th:text="${#numbers.formatDecimal(curso.rating, 1, 1)}">4,9</strong>
+							<span th:text="|(${curso.modulos} módulos)|">(6 módulos)</span>
+						</div>
+						<span class="detalle-separador" aria-hidden="true">·</span>
+						<span th:text="|⏱ ${curso.horas} horas|">⏱ 8 horas</span>
+						<span class="detalle-separador" aria-hidden="true">·</span>
+						<span th:text="|Nivel ${curso.nivel}|">Nivel Principiante</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="detalle-cuerpo">
+		<div class="detalle-grid">
+			<div class="detalle-contenido">
+				<section aria-labelledby="titulo-aprender">
+					<h2 id="titulo-aprender">Lo que aprenderás</h2>
+					<ul class="checklist checklist-doble">
+						<li th:each="aprendizaje : ${curso.aprendizajes}" th:text="${aprendizaje}">Aprendizaje</li>
+					</ul>
+				</section>
+
+				<section aria-labelledby="titulo-temario">
+					<h2 id="titulo-temario">Temario</h2>
+					<ol class="temario">
+						<li th:each="tema, estado : ${curso.temas}">
+							<span class="temario-numero" th:text="${estado.count}">1</span>
+							<div>
+								<strong th:text="${tema}">Tema</strong>
+								<p th:text="|Módulo ${estado.count} de ${curso.modulos}|">Módulo 1</p>
+							</div>
+						</li>
+					</ol>
+				</section>
+
+				<section class="instructor" aria-labelledby="titulo-instructor">
+					<h2 id="titulo-instructor">Tu instructor</h2>
+					<div class="instructor-ficha">
+						<span class="instructor-avatar" aria-hidden="true"
+							th:text="${#strings.substring(curso.instructor, 0, 1)}">M</span>
+						<div>
+							<strong th:text="${curso.instructor}">Miguel Gómez</strong>
+							<p>Instructor de CodeLab · Proyectos reales, código claro y pruebas desde el primer día.</p>
+						</div>
+					</div>
+				</section>
+			</div>
+
+			<aside class="detalle-inscripcion" aria-label="Inscripción al curso">
+				<p class="inscripcion-etiqueta">Acceso completo</p>
+				<p class="inscripcion-precio">Gratis</p>
+				<p class="inscripcion-texto">Incluye vídeos, ejercicios, proyecto guiado y certificado de finalización.</p>
+				<a class="btn btn-primario btn-grande btn-bloque" th:href="@{/contacto}">Empezar ahora</a>
+				<a class="btn btn-fantasma btn-grande btn-bloque" th:href="@{/cursos}">Volver al catálogo</a>
+				<ul class="checklist inscripcion-lista">
+					<li>Acceso permanente</li>
+					<li>Proyecto real incluido</li>
+					<li>Pruebas automatizadas</li>
+					<li>Comunidad de soporte</li>
+				</ul>
+			</aside>
+		</div>
+	</section>
+
+	<section class="relacionados" th:if="${!#lists.isEmpty(relacionados)}" aria-labelledby="titulo-relacionados">
+		<div class="relacionados-interna">
+			<div class="seccion-cabecera">
+				<div>
+					<p class="seccion-etiqueta">Sigue aprendiendo</p>
+					<h2 id="titulo-relacionados">También te puede interesar</h2>
+				</div>
+				<a class="enlace-ver" th:href="@{/cursos}">Ver todo el catálogo →</a>
+			</div>
+			<div class="grid-cursos grid-cursos-dos">
+				<th:block th:each="otro : ${relacionados}">
+					<article th:replace="~{fragmentos/curso-card :: tarjeta(${otro})}"></article>
+				</th:block>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title th:text="${titulo}">CodeLab</title>
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header th:fragment="cabecera(seccion)" class="cabecera">
+	<div class="cabecera-interna">
+		<a class="marca" th:href="@{/}" aria-label="CodeLab, inicio">
+			<span class="marca-icono" aria-hidden="true">C</span>
+			<span class="marca-texto">code<strong>lab</strong></span>
+		</a>
+
+		<div class="buscador" role="search">
+			<span class="buscador-icono" aria-hidden="true">⌕</span>
+			<input type="search" placeholder="Busca cursos de programación..." aria-label="Buscar cursos de programación">
+		</div>
+
+		<nav class="nav-principal" aria-label="Navegación principal">
+			<a id="nav-cursos" th:href="@{/cursos}" th:classappend="${seccion == 'cursos'} ? 'activo'">Cursos</a>
+			<a id="nav-ruta" th:href="@{/ruta}" th:classappend="${seccion == 'ruta'} ? 'activo'">Ruta</a>
+			<a id="nav-proyecto" th:href="@{/} + '#proyecto'">Proyecto</a>
+			<a id="nav-contacto" th:href="@{/contacto}" th:classappend="${seccion == 'contacto'} ? 'activo'">Contacto</a>
+			<a id="nav-acerca" th:href="@{/acerca}" th:classappend="${seccion == 'acerca'} ? 'activo'">Acerca</a>
+		</nav>
+
+		<div class="acciones-cabecera">
+			<a class="btn btn-fantasma" th:href="@{/contacto}">Hablemos</a>
+			<a class="btn btn-oscuro" th:href="@{/cursos}">Empezar gratis</a>
+		</div>
+	</div>
+</header>
+
+<footer th:fragment="pie" class="pie">
+	<div class="pie-interna">
+		<div class="pie-marca">
+			<span class="marca-icono" aria-hidden="true">C</span>
+			<span>code<strong>lab</strong></span>
+		</div>
+		<p>CodeLab · Cursos de programación · Java · Python · Web</p>
+		<nav aria-label="Enlaces del pie">
+			<a th:href="@{/cursos}">Cursos</a>
+			<a th:href="@{/ruta}">Ruta</a>
+			<a th:href="@{/contacto}">Contacto</a>
+			<a href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener">GitHub</a>
+		</nav>
+	</div>
+</footer>
+
+</body>
+</html>

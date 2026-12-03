@@ -1,40 +1,11 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>CodeLab · Cursos de Programación</title>
-	<link rel="stylesheet" th:href="@{/css/estilos.css}">
-</head>
+<head th:replace="~{fragmentos/layout :: head('Inicio · CodeLab')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
-<header class="cabecera">
-	<div class="cabecera-interna">
-		<a class="marca" th:href="@{/}" aria-label="CodeLab, inicio">
-			<span class="marca-icono" aria-hidden="true">C</span>
-			<span class="marca-texto">code<strong>lab</strong></span>
-		</a>
-
-		<div class="buscador" role="search">
-			<span class="buscador-icono" aria-hidden="true">⌕</span>
-			<input type="search" placeholder="Busca cursos de programación..." aria-label="Buscar cursos de programación">
-		</div>
-
-		<nav class="nav-principal" aria-label="Navegación principal">
-			<a href="#cursos">Cursos</a>
-			<a href="#ruta">Ruta</a>
-			<a href="#proyecto">Proyecto</a>
-			<a href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener">GitHub</a>
-		</nav>
-
-		<div class="acciones-cabecera">
-			<a class="btn btn-fantasma" href="#proyecto">Iniciar sesión</a>
-			<a class="btn btn-oscuro" href="#cursos">Empezar gratis</a>
-		</div>
-	</div>
-</header>
+<header th:replace="~{fragmentos/layout :: cabecera('inicio')}"></header>
 
 <main id="contenido">
 
@@ -48,7 +19,7 @@
 					con <strong>Java</strong>, <strong>Python</strong> y <strong>desarrollo web</strong>.
 				</p>
 				<div class="hero-acciones">
-					<a class="btn btn-primario btn-grande" href="#cursos">Ver cursos</a>
+					<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Ver cursos</a>
 					<a class="btn btn-claro btn-grande" href="https://github.com/miguelgom0509-byte/java-testing"
 						target="_blank" rel="noopener">Ver repositorio</a>
 				</div>
@@ -85,72 +56,13 @@
 				<h2 id="titulo-cursos">Cursos de programación</h2>
 				<p class="seccion-subtitulo">Elige un lenguaje, sigue una ruta y termina con un proyecto real.</p>
 			</div>
-			<a class="enlace-ver" href="#ruta">Ver ruta sugerida →</a>
+			<a class="enlace-ver" th:href="@{/cursos}">Ver catálogo completo →</a>
 		</div>
 
 		<div class="grid-cursos">
-			<article class="curso-card">
-				<div class="curso-miniatura miniatura-unitarias">
-					<span class="curso-icono" aria-hidden="true">☕</span>
-					<span class="curso-nivel">Curso 1</span>
-				</div>
-				<div class="curso-cuerpo">
-					<h3>Java desde cero</h3>
-					<p>Variables, POO, colecciones y tu primer proyecto con Spring Boot.</p>
-					<div class="curso-rating">
-						<span class="estrellas" aria-hidden="true">★★★★★</span>
-						<strong>4,9</strong>
-						<span>(6 módulos)</span>
-					</div>
-					<div class="curso-meta"><span>⏱ 8 h</span><span>·</span><span>Principiante</span></div>
-					<div class="curso-temas">
-						<span>POO</span><span>Colecciones</span><span>Spring Boot</span>
-					</div>
-					<a class="curso-enlace" href="#proyecto">Ver curso →</a>
-				</div>
-			</article>
-
-			<article class="curso-card">
-				<div class="curso-miniatura miniatura-integracion">
-					<span class="curso-icono" aria-hidden="true">🐍</span>
-					<span class="curso-nivel">Curso 2</span>
-				</div>
-				<div class="curso-cuerpo">
-					<h3>Python para datos</h3>
-					<p>Automatiza tareas, analiza datos y crea tus primeros scripts útiles.</p>
-					<div class="curso-rating">
-						<span class="estrellas" aria-hidden="true">★★★★★</span>
-						<strong>4,8</strong>
-						<span>(5 módulos)</span>
-					</div>
-					<div class="curso-meta"><span>⏱ 10 h</span><span>·</span><span>Intermedio</span></div>
-					<div class="curso-temas">
-						<span>Python</span><span>Pandas</span><span>Automatización</span>
-					</div>
-					<a class="curso-enlace" href="#proyecto">Ver curso →</a>
-				</div>
-			</article>
-
-			<article class="curso-card">
-				<div class="curso-miniatura miniatura-e2e">
-					<span class="curso-icono" aria-hidden="true">🌐</span>
-					<span class="curso-nivel">Curso 3</span>
-				</div>
-				<div class="curso-cuerpo">
-					<h3>Desarrollo Web Full Stack</h3>
-					<p>HTML, CSS, JavaScript, APIs y despliegue de una aplicación completa.</p>
-					<div class="curso-rating">
-						<span class="estrellas" aria-hidden="true">★★★★★</span>
-						<strong>5,0</strong>
-						<span>(8 módulos)</span>
-					</div>
-					<div class="curso-meta"><span>⏱ 12 h</span><span>·</span><span>Avanzado</span></div>
-					<div class="curso-temas">
-						<span>HTML/CSS</span><span>JavaScript</span><span>APIs</span>
-					</div>
-					<a class="curso-enlace" href="#proyecto">Ver curso →</a>
-				</div>
-			</article>
+			<th:block th:each="curso : ${cursos}">
+				<article th:replace="~{fragmentos/curso-card :: tarjeta(${curso})}"></article>
+			</th:block>
 		</div>
 	</section>
 
@@ -217,7 +129,7 @@
 				<div class="lateral-card lateral-oscura">
 					<p class="lateral-etiqueta">Proyecto real</p>
 					<code>.\mvnw.cmd verify -Pe2e</code>
-					<p>14 pruebas automatizadas protegen este proyecto.</p>
+					<p>Más de 30 pruebas automatizadas protegen este proyecto.</p>
 				</div>
 			</aside>
 		</div>
@@ -229,6 +141,7 @@
 				<p class="seccion-etiqueta">Ruta sugerida</p>
 				<h2 id="titulo-ruta">De cero a tu primer proyecto</h2>
 				<p>Tres pasos para aprender programando de verdad.</p>
+				<a class="btn btn-primario" th:href="@{/ruta}">Ver ruta completa</a>
 			</div>
 			<div class="ejecutar-pasos">
 				<div class="paso">
@@ -258,20 +171,7 @@
 
 </main>
 
-<footer class="pie">
-	<div class="pie-interna">
-		<div class="pie-marca">
-			<span class="marca-icono" aria-hidden="true">C</span>
-			<span>code<strong>lab</strong></span>
-		</div>
-		<p>CodeLab · Cursos de programación · Java · Python · Web</p>
-		<nav aria-label="Enlaces del pie">
-			<a href="#cursos">Cursos</a>
-			<a href="#proyecto">Proyecto</a>
-			<a href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener">GitHub</a>
-		</nav>
-	</div>
-</footer>
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
 
 </body>
 </html>

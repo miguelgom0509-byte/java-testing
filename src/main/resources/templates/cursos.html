@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Cursos de programación · CodeLab')}"></head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
+
+<main id="contenido">
+
+	<section class="pagina-hero" aria-labelledby="titulo-catalogo">
+		<div class="pagina-hero-interna">
+			<p class="seccion-etiqueta">Catálogo completo</p>
+			<h1 id="titulo-catalogo">Cursos de programación</h1>
+			<p class="pagina-hero-texto">
+				Seis cursos, tres niveles y un objetivo: que termines escribiendo código real.
+				Filtra por nivel y empieza por donde estés.
+			</p>
+			<ul class="hero-metricas pagina-metricas" aria-label="Resumen del catálogo">
+				<li><strong th:text="${#lists.size(cursos)}">6</strong><span>cursos</span></li>
+				<li><strong>3</strong><span>niveles</span></li>
+				<li><strong>100%</strong><span>práctico</span></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="catalogo" aria-labelledby="titulo-resultados">
+		<div class="catalogo-interna">
+			<div class="filtros" role="group" aria-label="Filtrar cursos por nivel">
+				<a class="filtro" th:href="@{/cursos}"
+					th:classappend="${#strings.isEmpty(nivelActivo)} ? 'activo'">Todos</a>
+				<a class="filtro" th:each="nivel : ${niveles}" th:href="@{/cursos(nivel=${nivel})}"
+					th:classappend="${nivel == nivelActivo} ? 'activo'" th:text="${nivel}">Principiante</a>
+			</div>
+
+			<div class="catalogo-cabecera">
+				<h2 id="titulo-resultados" class="sr-only">Resultados</h2>
+				<p class="resultado" th:text="|${#lists.size(cursos)} curso(s) encontrados|">6 cursos encontrados</p>
+				<a class="enlace-ver" th:href="@{/ruta}">Ver ruta sugerida →</a>
+			</div>
+
+			<div class="grid-cursos" th:if="${!#lists.isEmpty(cursos)}">
+				<th:block th:each="curso : ${cursos}">
+					<article th:replace="~{fragmentos/curso-card :: tarjeta(${curso})}"></article>
+				</th:block>
+			</div>
+
+			<div class="vacio catalogo-vacio" id="sin-resultados" th:if="${#lists.isEmpty(cursos)}">
+				<p>No hay cursos para este nivel.</p>
+				<a class="btn btn-primario" th:href="@{/cursos}">Ver todos los cursos</a>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

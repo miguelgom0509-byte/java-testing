@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -64,7 +65,14 @@ class TareasE2EIT {
 			assertTrue(tarea.findElement(By.className("estado")).getText().equalsIgnoreCase("Pendiente"));
 
 			tarea.findElement(By.className("btn-completar")).click();
-			espera.until(ExpectedConditions.attributeContains(fila, "class", "completada"));
+			espera.until(d -> {
+				try {
+					return d.findElement(fila).getAttribute("class").contains("completada");
+				}
+				catch (StaleElementReferenceException ex) {
+					return false;
+				}
+			});
 			assertTrue(driver.findElement(fila)
 				.findElement(By.className("estado"))
 				.getText()
@@ -72,6 +80,21 @@ class TareasE2EIT {
 
 			driver.findElement(fila).findElement(By.className("btn-eliminar")).click();
 			espera.until(ExpectedConditions.invisibilityOfElementLocated(fila));
+		}
+		catch (RuntimeException ex) {
+			guardarDiagnostico();
+			throw ex;
+		}
+	}
+
+	@Test
+	void muestraUnErrorAlCrearUnaTareaSinTitulo() {
+		try {
+			driver.get("http://localhost:" + puerto + "/");
+			driver.findElement(By.id("btn-crear")).click();
+
+			WebElement error = espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("mensaje-error")));
+			assertTrue(error.getText().contains("El título es obligatorio"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico();
