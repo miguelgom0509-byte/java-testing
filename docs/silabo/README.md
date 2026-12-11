@@ -20,7 +20,7 @@ Este documento relaciona las 18 semanas del sílabo con las ramas y versiones de
 | 12 | N° 11 | Sincronización y esperas | `version/03-selenium` | `WebDriverWait` y `ExpectedConditions` |
 | 13 | N° 12 | Manejo de excepciones | `version/03-selenium` | Diagnóstico con captura y HTML en `E2EBase` |
 | 14 | N° 13 | Patrón Page Object Model | `version/04-pom` | `src/test/java/**/e2e/pages/` |
-| 15 | N° 14 | TestNG y DataProvider | `version/05-testng` | `src/test/testng/` y perfil Maven `testng` |
+| 15 | N° 14 | TestNG y DataProvider | `version/05-testng` | `src/test/testng/java/` y perfil Maven `testng` |
 | 16 | N° 15 | Pruebas automatizadas con base de datos | `version/06-bd` | `BaseDatosTest` con H2 |
 | 17 | N° 16 | Proyecto final | `version/07-proyecto-final` y `main` | Suite completa y aplicación integrada |
 | 18 | Cierre | Ingreso de notas | `main` | Checklist de entrega |
