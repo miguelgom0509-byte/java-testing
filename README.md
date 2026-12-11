@@ -1,7 +1,7 @@
 # Java Testing · CodeLab
 
-> **Versión 01 — Fundamentos y pruebas unitarias (semanas 1-4).**
-> Esta rama conserva la aplicación completa con la interfaz profesional y la suite de pruebas unitarias con JUnit 5 y Mockito. Las pruebas de integración y las E2E se incorporan en `version/02-integracion` y `version/03-selenium`.
+> **Versión 02 — Integración y Postman/Newman (semanas 1-6).**
+> Esta rama conserva la interfaz profesional y añade pruebas de integración HTTP y la colección de Postman/Newman a la suite unitaria. Las pruebas E2E se incorporan en `version/03-selenium`.
 
 CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración y E2E.
 
@@ -12,19 +12,29 @@ La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con t
 | Nivel | Tecnología | Qué cubre | Comando |
 |---|---|---|---|
 | Unitarias | JUnit 5 + Mockito | `CursoService`, `TareaService` y `ContactoService` de forma aislada | `.\mvnw.cmd test` |
+| Integración | Spring Boot + `HttpClient` | Controladores, servicios, repositorio y vistas por HTTP real | `.\mvnw.cmd test` |
+| API | Postman + Newman | Búsqueda, filtros, detalle y formulario por HTTP | `.\postman\run-newman.ps1` |
 
-La suite suma **33 pruebas** entre unitarias y de arranque. Ejecútala con:
+La suite JUnit suma **57 pruebas** (33 unitarias/de arranque y 24 de integración). Ejecútala con:
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-Las pruebas de integración y las E2E se añaden en las versiones posteriores. Consulta `docs/versions/01-fundamentos.md` para ver el alcance y la relación con el sílabo.
+La colección de Postman se ejecuta con la aplicación en marcha:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+.\postman\run-newman.ps1
+```
+
+Consulta `docs/versions/02-integracion.md` para ver el alcance y la relación con el sílabo.
 
 ## Requisitos
 
 - JDK 21 o superior
 - Maven Wrapper incluido (`mvnw` / `mvnw.cmd`)
+- Node.js y Newman para automatizar la colección de Postman
 
 ## Cómo ejecutar la aplicación
 
@@ -93,31 +103,37 @@ src/test/java/com/example/javatesting
 ├── JavaTestingApplicationTests.java
 ├── HelloControllerTests.java
 ├── curso
-│   └── CursoServiceTest.java
+│   ├── CursoServiceTest.java           # unitarias
+│   └── CatalogoIntegracionTest.java    # integración
 ├── contacto
-│   └── ContactoServiceTest.java
+│   ├── ContactoServiceTest.java        # unitarias
+│   └── ContactoIntegracionTest.java    # integración
 └── tarea
-    └── TareaServiceTest.java
-driver
-├── chromedriver.exe
-├── msedgedriver.exe
-├── geckodriver.exe
+    ├── TareaServiceTest.java           # unitarias
+    └── TareaIntegracionTest.java       # integración
+postman
+├── CodeLab.postman_collection.json
+├── run-newman.ps1
 └── README.md
 ```
 
 ## Cobertura de pruebas
 
 - **Unitarias:** validación y normalización de títulos, búsqueda combinada de cursos, filtros por nivel, estadísticas del catálogo, validación del formulario de contacto y generación de identificadores.
-- **Arranque:** el contexto de Spring Boot carga correctamente y el endpoint de ejemplo responde.
+- **Integración:** navegación y contenido de todas las páginas, búsqueda y filtros combinados, detalle de curso con temario, 404 personalizado, envío de contacto con errores y persistencia de tareas.
+- **API con Postman:** inicio, catálogo, filtro por nivel, detalle y contacto válido/inválido.
+- **Newman:** ejecuta la colección y genera `target/newman-report.json`.
 
 ## Documentación
 
 - `docs/silabo/README.md` — relación entre las 18 semanas del sílabo y las ramas.
-- `docs/versions/01-fundamentos.md` — alcance, comandos y checklist de esta versión.
+- `docs/versions/02-integracion.md` — alcance, comandos y checklist de esta versión.
+- `postman/README.md` — cómo importar y ejecutar la colección.
 
 ## Tecnologías
 
 - Java 21
 - Spring Boot 4.2 (Web MVC + Thymeleaf)
 - JUnit 5, Mockito y AssertJ
+- Postman + Newman
 - Maven (wrapper incluido)
