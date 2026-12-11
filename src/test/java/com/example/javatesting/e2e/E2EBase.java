@@ -48,6 +48,10 @@ abstract class E2EBase {
 		return "http://localhost:" + puerto + ruta;
 	}
 
+	protected String baseUrl() {
+		return "http://localhost:" + puerto;
+	}
+
 	/**
 	 * Hace clic con JavaScript para que la prueba no dependa de la posición
 	 * exacta del elemento ni de animaciones de desplazamiento.

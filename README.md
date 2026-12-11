@@ -1,7 +1,7 @@
 # Java Testing · CodeLab
 
-> **Versión 03 — Pruebas funcionales con Selenium WebDriver (semanas 1-13).**
-> Esta rama conserva la interfaz profesional, las pruebas unitarias y de integración, y añade las pruebas E2E con Selenium WebDriver, el proyecto de Selenium IDE y la ejecución cross browser. El patrón Page Object Model se incorpora en `version/04-pom`.
+> **Versión 04 — Patrón Page Object Model (semanas 1-14).**
+> Esta rama conserva la interfaz profesional, la suite unitaria y de integración, y reorganiza las pruebas E2E con Page Objects. Las pruebas E2E cubren catálogo, búsqueda, detalle, contacto, navegación, tareas y cross browser.
 
 CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración y E2E.
 
@@ -136,7 +136,17 @@ src/test/java/com/example/javatesting
     ├── CatalogoE2EIT.java              # catálogo, búsqueda, detalle, ruta, acerca y contacto
     ├── NavegacionE2EIT.java            # 404, pie, menú móvil y navegación activa
     ├── TareasE2EIT.java                # flujo del gestor de tareas
-    └── CrossBrowserE2EIT.java          # mismas pruebas en Chrome, Edge y Firefox
+    ├── CrossBrowserE2EIT.java          # mismas pruebas en Chrome, Edge y Firefox
+    └── pages                           # Page Object Model
+        ├── PaginaBase.java
+        ├── InicioPage.java
+        ├── CatalogoPage.java
+        ├── CursoDetallePage.java
+        ├── ContactoPage.java
+        ├── RutaPage.java
+        ├── AcercaPage.java
+        ├── Pagina404Page.java
+        └── TareasPage.java
 postman
 ├── CodeLab.postman_collection.json
 ├── run-newman.ps1
@@ -162,7 +172,7 @@ driver
 ## Documentación
 
 - `docs/silabo/README.md` — relación entre las 18 semanas del sílabo y las ramas.
-- `docs/versions/03-selenium.md` — alcance, comandos y checklist de esta versión.
+- `docs/versions/04-pom.md` — alcance, comandos y checklist de esta versión.
 - `postman/README.md` — cómo importar y ejecutar la colección.
 - `selenium-ide/README.md` — cómo abrir el proyecto `.side`.
 
