@@ -30,7 +30,7 @@ CodeLab es una academia web de cursos de programación construida con **Java 21*
 | `main` | 16 | Final | Entrega integrada |
 | `interface` | — | — | Trabajo de rediseño profesional de la interfaz |
 
-Cada rama es acumulativa y conserva su propio `README.md` y `docs/versions/XX-*.md`. El mapa completo está en `docs/silabo/README.md`.
+Cada rama es acumulativa y conserva su propio `README.md` y `docs/versions/XX-*.md`. La columna **Semanas** indica el bloque que incorpora cada versión; los bloques suman las 16 semanas del sílabo. El mapa completo está en `docs/silabo/README.md`.
 
 ## Niveles de prueba
 
