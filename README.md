@@ -275,3 +275,4 @@ Verificado el 11 de diciembre de 2026:
 - `.\mvnw.cmd test` → **63 pruebas OK**.
 - `.\mvnw.cmd test -Ptestng` → **13 pruebas OK**.
 - `.\mvnw.cmd clean verify -Pe2e` → **82 pruebas OK** (`BUILD SUCCESS`).
+- `.\postman\run-newman.ps1` → **8 peticiones y 22 aserciones OK** (reporte en `target/newman-report.json`).
