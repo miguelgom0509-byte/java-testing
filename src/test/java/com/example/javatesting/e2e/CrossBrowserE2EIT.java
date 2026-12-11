@@ -5,11 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Duration;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -37,11 +37,11 @@ class CrossBrowserE2EIT {
 			driver.get(url("/"));
 			assertTrue(driver.getTitle().contains("CodeLab"));
 
-			driver.findElement(By.id("nav-cursos")).click();
+			click(driver, driver.findElement(By.id("nav-cursos")));
 			espera.until(ExpectedConditions.urlContains("/cursos"));
 			assertEquals("Cursos de programación", driver.findElement(By.tagName("h1")).getText());
 
-			driver.findElement(By.id("curso-java-desde-cero")).click();
+			click(driver, driver.findElement(By.id("curso-java-desde-cero")));
 			espera.until(ExpectedConditions.urlContains("/cursos/java-desde-cero"));
 			assertEquals("Java desde cero", driver.findElement(By.tagName("h1")).getText());
 			assertTrue(driver.getPageSource().contains("Temario"));
@@ -64,7 +64,7 @@ class CrossBrowserE2EIT {
 			driver.findElement(By.id("nombre")).sendKeys("Prueba " + navegador);
 			driver.findElement(By.id("email")).sendKeys(navegador + ".e2e@example.com");
 			driver.findElement(By.id("mensaje")).sendKeys("Mensaje de prueba desde " + navegador + ".");
-			driver.findElement(By.id("btn-enviar")).click();
+			click(driver, driver.findElement(By.id("btn-enviar")));
 
 			WebElement exito = espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("mensaje-exito")));
 			assertTrue(exito.getText().contains("Mensaje enviado correctamente."));
@@ -76,6 +76,10 @@ class CrossBrowserE2EIT {
 
 	static Stream<String> navegadores() {
 		return DriverFactory.NAVEGADORES.stream();
+	}
+
+	private static void click(WebDriver driver, WebElement elemento) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", elemento);
 	}
 
 	private String url(String ruta) {

@@ -12,13 +12,13 @@ La aplicación incluye un catálogo de cursos con filtros, páginas de detalle, 
 | Integración | Spring Boot + `HttpClient` | Controladores, servicios, repositorio y vistas por HTTP real | `.\mvnw.cmd test -Dtest='*IntegracionTest'` |
 | E2E | Selenium + Chrome / Edge / Firefox | Recorridos completos de usuario en el navegador | `.\mvnw.cmd verify -Pe2e` |
 
-Todas las pruebas sin navegador (48 pruebas):
+Todas las pruebas sin navegador (57 pruebas):
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-Todas, incluidas las 15 E2E de Selenium (63 en total). Las E2E abren Chrome, Edge y Firefox de forma visible para que puedas ver el recorrido:
+Todas, incluidas las 18 E2E de Selenium (75 en total). Las E2E abren Chrome, Edge y Firefox de forma visible para que puedas ver el recorrido:
 
 ```powershell
 .\mvnw.cmd clean verify -Pe2e
@@ -64,12 +64,12 @@ Abre `http://localhost:8080`.
 
 ### Endpoints
 
-- `GET /` — página de inicio con cursos destacados y gestor de tareas.
-- `GET /cursos` — catálogo completo; admite el filtro `?nivel=Principiante`.
-- `GET /cursos/{slug}` — detalle de un curso, temario, instructor y cursos relacionados.
+- `GET /` — página de inicio con estadísticas, cursos destacados, ruta y gestor de tareas.
+- `GET /cursos` — catálogo completo; admite búsqueda `?q=java` y filtro por nivel `?nivel=Principiante`.
+- `GET /cursos/{slug}` — detalle de un curso con temario desplegable, instructor, requisitos, proyecto y cursos relacionados.
 - `GET /ruta` — ruta de aprendizaje en tres fases.
-- `GET /acerca` — información de la academia y su stack tecnológico.
-- `GET /contacto` — formulario de contacto.
+- `GET /acerca` — información de la academia, su misión y su stack tecnológico.
+- `GET /contacto` — formulario de contacto con validación en servidor.
 - `POST /contacto` — valida y registra un mensaje (`nombre`, `email`, `mensaje`).
 - `POST /tareas` — crea una tarea (formulario `titulo`).
 - `POST /tareas/{id}/completar` — alterna el estado de una tarea.
@@ -87,6 +87,8 @@ src/main/java/com/example/javatesting
 │   ├── Curso.java
 │   ├── CursoService.java
 │   ├── CursoController.java
+│   ├── Modulo.java
+│   ├── Estadisticas.java
 │   └── CursoNoEncontradoException.java
 ├── contacto
 │   ├── MensajeContacto.java
@@ -111,7 +113,10 @@ src/main/resources
 │   │   └── curso-card.html
 │   └── error
 │       └── 404.html
-└── static/css/estilos.css
+└── static
+    ├── css/estilos.css
+    ├── js/app.js
+    └── favicon.svg
 src/test/java/com/example/javatesting
 ├── JavaTestingApplicationTests.java
 ├── HelloControllerTests.java
@@ -141,9 +146,10 @@ driver
 ## Cobertura de pruebas
 
 - **Unitarias:** validación y normalización de títulos, búsqueda y filtrado de cursos, validación del formulario de contacto y generación de identificadores.
-- **Integración:** navegación y contenido de todas las páginas, filtros del catálogo, detalle de curso, 404 personalizado, envío de contacto con errores y persistencia de tareas.
-- **E2E:** recorrido del catálogo con filtro y detalle, navegación por ruta y acerca, envío del formulario de contacto, validación de errores, página 404, enlaces del pie, sección activa y flujo completo de crear, completar y eliminar tareas.
+- **Integración:** navegación y contenido de todas las páginas, búsqueda combinada con filtros, detalle de curso, 404 personalizado, envío de contacto con errores y persistencia de tareas.
+- **E2E:** recorrido del catálogo con búsqueda y filtro, temario desplegable, navegación por ruta y acerca, envío del formulario de contacto, validación de errores, página 404, enlaces del pie, menú móvil, sección activa y flujo completo de crear, completar y eliminar tareas.
 - **Multiplataforma:** el recorrido del catálogo y el formulario de contacto se repiten con Chrome, Edge y Firefox usando sus drivers locales.
+- **Interfaz:** diseño responsive, menú móvil accesible, búsqueda global, filtros combinados, estadísticas, tarjetas de curso, temario desplegable y botón para compartir.
 
 ## Tecnologías
 

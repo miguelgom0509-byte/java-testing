@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Acerca de CodeLab')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Acerca de CodeLab', 'CodeLab es una academia práctica de programación: cursos gratuitos de Java, Python, web, SQL y testing con proyectos reales y pruebas automatizadas.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -11,6 +11,11 @@
 
 	<section class="pagina-hero" aria-labelledby="titulo-acerca">
 		<div class="pagina-hero-interna">
+			<nav class="migas migas-claras" aria-label="Ruta de navegación">
+				<a th:href="@{/}">Inicio</a>
+				<span aria-hidden="true">/</span>
+				<span>Acerca</span>
+			</nav>
 			<p class="seccion-etiqueta">Quiénes somos</p>
 			<h1 id="titulo-acerca">Acerca de CodeLab</h1>
 			<p class="pagina-hero-texto">
@@ -35,21 +40,24 @@
 					cubierto con pruebas unitarias, de integración y E2E para que veas cómo
 					se protege una aplicación de verdad.
 				</p>
-				<a class="btn btn-primario" th:href="@{/cursos}">Ver los cursos</a>
+				<div class="acerca-enlaces">
+					<a class="btn btn-primario" th:href="@{/cursos}">Ver los cursos</a>
+					<a class="btn btn-fantasma" th:href="@{/ruta}">Conocer la ruta</a>
+				</div>
 			</div>
 
 			<aside class="acerca-datos" aria-label="Datos de CodeLab">
 				<div class="dato">
-					<strong>6</strong>
+					<strong th:text="${estadisticas.cursos}">6</strong>
 					<span>cursos prácticos</span>
 				</div>
 				<div class="dato">
-					<strong>30+</strong>
-					<span>pruebas automatizadas</span>
+					<strong th:text="${estadisticas.estudiantes}">3490</strong>
+					<span>estudiantes</span>
 				</div>
 				<div class="dato">
-					<strong>3</strong>
-					<span>niveles de aprendizaje</span>
+					<strong th:text="${estadisticas.horas}">47</strong>
+					<span>horas de contenido</span>
 				</div>
 				<div class="dato">
 					<strong>100%</strong>
@@ -65,6 +73,7 @@
 				<div>
 					<p class="seccion-etiqueta">Cómo enseñamos</p>
 					<h2 id="titulo-valores">Tres principios</h2>
+					<p class="seccion-subtitulo">La misma filosofía en cada curso, sin excepciones.</p>
 				</div>
 			</div>
 			<div class="valores-grid">
@@ -87,11 +96,45 @@
 		</div>
 	</section>
 
+	<section class="historia" aria-labelledby="titulo-historia">
+		<div class="historia-interna">
+			<div>
+				<p class="seccion-etiqueta">Cómo trabajamos</p>
+				<h2 id="titulo-historia">Un método, tres momentos</h2>
+				<p class="historia-texto">No vendemos humo: cada curso se construye, se prueba y se explica como si fuera código de producción.</p>
+			</div>
+			<ol class="historia-pasos">
+				<li>
+					<span class="historia-numero">01</span>
+					<div>
+						<strong>Construimos el proyecto</strong>
+						<p>Primero escribimos la aplicación. Después decidimos qué merece enseñarse.</p>
+					</div>
+				</li>
+				<li>
+					<span class="historia-numero">02</span>
+					<div>
+						<strong>Lo cubrimos con pruebas</strong>
+						<p>Cada curso incluye una suite que demuestra que el código sigue funcionando.</p>
+					</div>
+				</li>
+				<li>
+					<span class="historia-numero">03</span>
+					<div>
+						<strong>Lo explicamos sin atajos</strong>
+						<p>Decisiones, errores y alternativas. Queremos que entiendas el porqué.</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
 	<section class="stack" aria-labelledby="titulo-stack">
 		<div class="stack-interna">
 			<div>
 				<p class="seccion-etiqueta">Tecnologías</p>
 				<h2 id="titulo-stack">Con las que vas a trabajar</h2>
+				<p class="seccion-subtitulo">Herramientas actuales, explicadas desde lo esencial.</p>
 			</div>
 			<div class="stack-chips">
 				<span>Java 21</span>
@@ -103,6 +146,21 @@
 				<span>JUnit</span>
 				<span>Selenium</span>
 				<span>Git</span>
+				<span>Maven</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="cta-final" aria-labelledby="titulo-cta-acerca">
+		<div class="cta-final-interna">
+			<div>
+				<p class="seccion-etiqueta">Siguiente paso</p>
+				<h2 id="titulo-cta-acerca">Aprende con un proyecto entre manos</h2>
+				<p>Elige un curso y comprueba el método desde la primera lección.</p>
+			</div>
+			<div class="cta-final-acciones">
+				<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Explorar cursos</a>
+				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Hablar con el equipo</a>
 			</div>
 		</div>
 	</section>

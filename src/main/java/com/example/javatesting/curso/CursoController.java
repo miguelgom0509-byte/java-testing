@@ -18,10 +18,16 @@ public class CursoController {
 	}
 
 	@GetMapping
-	public String catalogo(@RequestParam(name = "nivel", required = false) String nivel, Model model) {
-		model.addAttribute("cursos", service.listarPorNivel(nivel));
+	public String catalogo(@RequestParam(name = "nivel", required = false) String nivel,
+			@RequestParam(name = "q", required = false) String q, Model model) {
+		String nivelActivo = (nivel == null) ? "" : nivel.trim();
+		String busqueda = (q == null || q.isBlank()) ? null : q.trim();
+		model.addAttribute("cursos", service.buscar(nivelActivo, busqueda));
 		model.addAttribute("niveles", service.niveles());
-		model.addAttribute("nivelActivo", (nivel == null) ? "" : nivel);
+		model.addAttribute("nivelActivo", nivelActivo);
+		model.addAttribute("busqueda", busqueda);
+		model.addAttribute("hayFiltros", busqueda != null || !nivelActivo.isEmpty());
+		model.addAttribute("estadisticas", service.estadisticas());
 		return "cursos";
 	}
 

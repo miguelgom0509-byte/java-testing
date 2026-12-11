@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Ruta de aprendizaje · CodeLab')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Ruta de aprendizaje · CodeLab', 'Ruta de aprendizaje en tres fases: fundamentos de programación, especialización y proyecto final con Java, Python, web, SQL y testing.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -11,80 +11,136 @@
 
 	<section class="pagina-hero" aria-labelledby="titulo-ruta">
 		<div class="pagina-hero-interna">
+			<nav class="migas migas-claras" aria-label="Ruta de navegación">
+				<a th:href="@{/}">Inicio</a>
+				<span aria-hidden="true">/</span>
+				<span>Ruta</span>
+			</nav>
 			<p class="seccion-etiqueta">Aprende con orden</p>
 			<h1 id="titulo-ruta">Tu ruta de aprendizaje</h1>
 			<p class="pagina-hero-texto">
-				No necesitas saber por dónde empezar. Sigue estas tres fases y termina
-				con un proyecto completo que puedas mostrar.
+				No necesitas saber por dónde empezar. Sigue estas tres fases, practica con
+				código real y termina con un proyecto completo que puedas mostrar.
 			</p>
+			<ul class="hero-metricas pagina-metricas" aria-label="Resumen de la ruta">
+				<li><strong>3</strong><span>fases</span></li>
+				<li><strong th:text="${estadisticas.cursos}">6</strong><span>cursos</span></li>
+				<li><strong>1</strong><span>proyecto final</span></li>
+			</ul>
 		</div>
 	</section>
 
-	<section class="ruta" aria-label="Fases de la ruta">
+	<section class="ruta" aria-labelledby="titulo-fases">
 		<div class="ruta-interna">
-			<ol class="ruta-fases">
-				<li class="fase">
-					<div class="fase-cabecera">
-						<span class="fase-numero">1</span>
-						<div>
-							<p class="seccion-etiqueta">Fase 1 · Fundamentos</p>
-							<h2>Bases de programación</h2>
+			<div>
+				<div class="ruta-intro">
+					<p class="seccion-etiqueta">El camino completo</p>
+					<h2 id="titulo-fases">De cero a tu primer proyecto</h2>
+					<p>Empieza por los fundamentos, elige una especialidad y termina construyendo una aplicación que puedes publicar.</p>
+				</div>
+				<ol class="ruta-fases">
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">1</span>
+							<div>
+								<p class="seccion-etiqueta">Fase 1 · Fundamentos</p>
+								<h2>Bases de programación</h2>
+							</div>
 						</div>
-					</div>
-					<p>
-						Aprende lógica, variables, condicionales, bucles y funciones.
-						Es la base de cualquier lenguaje y de cualquier proyecto.
-					</p>
-					<div class="curso-temas fase-temas">
-						<span>Lógica</span><span>Variables</span><span>Funciones</span>
-					</div>
-					<a class="curso-enlace" th:href="@{/cursos/java-desde-cero}">Empezar con Java →</a>
-				</li>
-
-				<li class="fase">
-					<div class="fase-cabecera">
-						<span class="fase-numero">2</span>
-						<div>
-							<p class="seccion-etiqueta">Fase 2 · Especialización</p>
-							<h2>Elige tu camino</h2>
+						<p>
+							Aprende lógica, variables, condicionales, bucles y funciones.
+							Es la base de cualquier lenguaje y de cualquier proyecto.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Lógica</span><span>Variables</span><span>Funciones</span><span>POO</span>
 						</div>
-					</div>
-					<p>
-						Profundiza en datos con Python, construye interfaces con desarrollo web
-						o domina bases de datos y testing automatizado.
-					</p>
-					<div class="curso-temas fase-temas">
-						<span>Python</span><span>Web</span><span>SQL</span><span>Testing</span>
-					</div>
-					<a class="curso-enlace" th:href="@{/cursos}">Ver cursos →</a>
-				</li>
-
-				<li class="fase">
-					<div class="fase-cabecera">
-						<span class="fase-numero">3</span>
-						<div>
-							<p class="seccion-etiqueta">Fase 3 · Proyecto</p>
-							<h2>Construye y publica</h2>
+						<div class="fase-pie">
+							<span class="fase-duracion">Sugerido: 4–6 semanas</span>
+							<a class="curso-enlace" th:href="@{/cursos/java-desde-cero}">Empezar con Java →</a>
 						</div>
-					</div>
-					<p>
-						Une todo en el gestor de tareas: Spring Boot, Thymeleaf, pruebas con
-						JUnit y Selenium, y despliegue final.
-					</p>
-					<div class="curso-temas fase-temas">
-						<span>Spring Boot</span><span>JUnit</span><span>Selenium</span>
-					</div>
-					<a class="curso-enlace" th:href="@{/} + '#proyecto'">Ver el proyecto →</a>
-				</li>
-			</ol>
+					</li>
 
-			<aside class="ruta-cta">
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">2</span>
+							<div>
+								<p class="seccion-etiqueta">Fase 2 · Especialización</p>
+								<h2>Elige tu camino</h2>
+							</div>
+						</div>
+						<p>
+							Profundiza en datos con Python, construye interfaces con desarrollo web
+							o domina bases de datos y testing automatizado.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Python</span><span>Web</span><span>SQL</span><span>Testing</span>
+						</div>
+						<div class="fase-pie">
+							<span class="fase-duracion">Sugerido: 6–8 semanas</span>
+							<a class="curso-enlace" th:href="@{/cursos}">Ver cursos →</a>
+						</div>
+					</li>
+
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">3</span>
+							<div>
+								<p class="seccion-etiqueta">Fase 3 · Proyecto</p>
+								<h2>Construye y publica</h2>
+							</div>
+						</div>
+						<p>
+							Une todo en el gestor de tareas: Spring Boot, Thymeleaf, pruebas con
+							JUnit y Selenium, y despliegue final.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Spring Boot</span><span>JUnit</span><span>Selenium</span>
+						</div>
+						<div class="fase-pie">
+							<span class="fase-duracion">Sugerido: 3–4 semanas</span>
+							<a class="curso-enlace" th:href="@{/} + '#proyecto'">Ver el proyecto →</a>
+						</div>
+					</li>
+				</ol>
+			</div>
+
+			<aside class="ruta-cta" aria-label="Recomendaciones de la ruta">
 				<p class="seccion-etiqueta">¿Listo?</p>
 				<h2>Empieza hoy mismo</h2>
-				<p>Todos los cursos son gratuitos y puedes avanzar a tu ritmo.</p>
+				<p>Todos los cursos son gratuitos y puedes avanzar a tu ritmo. La constancia importa más que la velocidad.</p>
 				<a class="btn btn-primario btn-grande btn-bloque" th:href="@{/cursos}">Explorar cursos</a>
 				<a class="btn btn-fantasma btn-grande btn-bloque" th:href="@{/contacto}">Hablar con el equipo</a>
+				<div class="ruta-cta-nota">
+					<strong>Consejo</strong>
+					<p>No saltes de curso en curso. Termina uno, publica el proyecto y después amplía.</p>
+				</div>
 			</aside>
+		</div>
+	</section>
+
+	<section class="ruta-resultados" aria-labelledby="titulo-resultados-ruta">
+		<div class="ruta-resultados-interna">
+			<div>
+				<p class="seccion-etiqueta">Al terminar</p>
+				<h2 id="titulo-resultados-ruta">Qué vas a poder demostrar</h2>
+			</div>
+			<div class="ruta-resultados-grid">
+				<div class="resultado-item">
+					<span aria-hidden="true">⌨️</span>
+					<strong>Escribir código con criterio</strong>
+					<p>Estructuras claras, nombres legibles y decisiones explicadas.</p>
+				</div>
+				<div class="resultado-item">
+					<span aria-hidden="true">🧪</span>
+					<strong>Probar lo que construyes</strong>
+					<p>Pruebas unitarias, de integración y E2E dentro del build.</p>
+				</div>
+				<div class="resultado-item">
+					<span aria-hidden="true">🌍</span>
+					<strong>Publicar una aplicación</strong>
+					<p>Un proyecto real desplegado y listo para tu portafolio.</p>
+				</div>
+			</div>
 		</div>
 	</section>
 

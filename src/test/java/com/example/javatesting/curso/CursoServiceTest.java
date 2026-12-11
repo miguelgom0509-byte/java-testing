@@ -1,6 +1,7 @@
 package com.example.javatesting.curso;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -25,6 +26,7 @@ class CursoServiceTest {
 
 		assertEquals("Java desde cero", curso.titulo());
 		assertEquals("Principiante", curso.nivel());
+		assertEquals("Miguel Gómez", curso.instructor());
 	}
 
 	@Test
@@ -72,10 +74,52 @@ class CursoServiceTest {
 	}
 
 	@Test
-	void todosLosCursosTienenTemasYAprendizajes() {
+	void todosLosCursosTienenTemasAprendizajesYProyecto() {
 		assertTrue(service.listar()
 			.stream()
-			.allMatch(curso -> !curso.temas().isEmpty() && !curso.aprendizajes().isEmpty()));
+			.allMatch(curso -> !curso.temas().isEmpty() && !curso.aprendizajes().isEmpty()
+					&& !curso.requisitos().isEmpty() && !curso.dirigidoA().isEmpty()
+					&& !curso.temario().isEmpty() && !curso.proyecto().isBlank()));
+	}
+
+	@Test
+	void buscaPorTituloSinImportarAcentosNiMayusculas() {
+		List<Curso> cursos = service.buscar(null, "PROGRAMACION");
+
+		assertFalse(cursos.isEmpty());
+		assertTrue(cursos.stream().anyMatch(curso -> curso.slug().equals("java-desde-cero")));
+	}
+
+	@Test
+	void buscaPorTecnologiaInstructorYModulo() {
+		assertEquals(1, service.buscar(null, "pandas").size());
+		assertEquals(2, service.buscar(null, "Miguel Gomez").size());
+		assertEquals(1, service.buscar(null, "GitHub Actions").size());
+	}
+
+	@Test
+	void combinaNivelYTextoDeBusqueda() {
+		List<Curso> cursos = service.buscar("Intermedio", "datos");
+
+		assertEquals(2, cursos.size());
+		assertTrue(cursos.stream().allMatch(curso -> curso.nivel().equals("Intermedio")));
+	}
+
+	@Test
+	void calculaLasEstadisticasDelCatalogo() {
+		Estadisticas estadisticas = service.estadisticas();
+
+		assertEquals(6, estadisticas.cursos());
+		assertEquals(service.listar().stream().mapToInt(Curso::estudiantes).sum(), estadisticas.estudiantes());
+		assertEquals(service.listar().stream().mapToInt(Curso::horas).sum(), estadisticas.horas());
+		assertTrue(estadisticas.rating() >= 4.7 && estadisticas.rating() <= 5.0);
+	}
+
+	@Test
+	void elTemarioEsCoherenteConLosModulosYLecciones() {
+		assertTrue(service.listar().stream().allMatch(curso -> curso.modulos() == curso.temario().size()
+				&& curso.lecciones() == curso.temario().stream().mapToInt(Modulo::totalLecciones).sum()
+				&& curso.lecciones() >= curso.modulos()));
 	}
 
 }

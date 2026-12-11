@@ -7,9 +7,13 @@ import java.time.Duration;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
@@ -42,6 +46,18 @@ abstract class E2EBase {
 
 	protected String url(String ruta) {
 		return "http://localhost:" + puerto + ruta;
+	}
+
+	/**
+	 * Hace clic con JavaScript para que la prueba no dependa de la posición
+	 * exacta del elemento ni de animaciones de desplazamiento.
+	 */
+	protected void click(WebElement elemento) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", elemento);
+	}
+
+	protected void click(By localizador) {
+		click(espera.until(ExpectedConditions.elementToBeClickable(localizador)));
 	}
 
 	protected void guardarDiagnostico(String nombre) {

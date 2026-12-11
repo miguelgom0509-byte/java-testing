@@ -23,16 +23,19 @@ public class PaginaController {
 	public String inicio(Model model) {
 		model.addAttribute("tareas", tareaService.listar());
 		model.addAttribute("cursos", cursoService.destacados());
+		model.addAttribute("estadisticas", cursoService.estadisticas());
 		return "index";
 	}
 
 	@GetMapping("/ruta")
-	public String ruta() {
+	public String ruta(Model model) {
+		model.addAttribute("estadisticas", cursoService.estadisticas());
 		return "ruta";
 	}
 
 	@GetMapping("/acerca")
-	public String acerca() {
+	public String acerca(Model model) {
+		model.addAttribute("estadisticas", cursoService.estadisticas());
 		return "acerca";
 	}
 
