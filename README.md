@@ -18,17 +18,17 @@ CodeLab es una academia web de cursos de programación construida con **Java 21*
 
 ## Ramas por versión
 
-| Rama | Semanas | Contenido |
-|---|---|---|
-| `main` | 17-18 | Entrega final integrada |
-| `version/07-proyecto-final` | 17-18 | Proyecto final y prueba de aceptación |
-| `version/06-bd` | 16 | Pruebas con base de datos H2 |
-| `version/05-testng` | 15 | TestNG y DataProvider |
-| `version/04-pom` | 14 | Page Object Model |
-| `version/03-selenium` | 7-13 | Selenium IDE, WebDriver, esperas y cross browser |
-| `version/02-integracion` | 5-6 | Integración HTTP, Postman y Newman |
-| `version/01-fundamentos` | 1-4 | Aplicación base y pruebas unitarias |
-| `interface` | — | Trabajo de rediseño profesional de la interfaz |
+| Rama | Semanas | Nivel | Contenido |
+|---|---|---|---|
+| `version/01-fundamentos` | 1-4 | Básico | Aplicación base y pruebas unitarias |
+| `version/02-integracion` | 5-6 | Básico | Integración HTTP, Postman y Newman |
+| `version/03-selenium` | 7-13 | Intermedio | Selenium IDE, WebDriver, esperas y cross browser |
+| `version/04-pom` | 14 | Intermedio | Page Object Model |
+| `version/05-testng` | 15 | Avanzado | TestNG y DataProvider |
+| `version/06-bd` | 16 | Avanzado | Pruebas con base de datos H2 |
+| `version/07-proyecto-final` | 17-18 | Avanzado | Proyecto final y prueba de aceptación |
+| `main` | 17-18 | Final | Entrega integrada |
+| `interface` | — | — | Trabajo de rediseño profesional de la interfaz |
 
 Cada rama es acumulativa y conserva su propio `README.md` y `docs/versions/XX-*.md`. El mapa completo está en `docs/silabo/README.md`.
 
