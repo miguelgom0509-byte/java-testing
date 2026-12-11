@@ -1,9 +1,9 @@
 # Java Testing · CodeLab
 
-> **Versión 05 — TestNG y DataProvider (semanas 1-15).**
-> Esta rama conserva la interfaz profesional, la suite JUnit y las E2E con Page Objects, y añade pruebas parametrizadas con TestNG y `DataProvider`. La base de datos se incorpora en `version/06-bd`.
+> **Versión 06 — Pruebas con base de datos (semanas 1-16).**
+> Esta rama conserva la interfaz profesional, la suite JUnit/TestNG y las E2E con Page Objects, y añade pruebas automatizadas contra una base de datos H2. El proyecto final se cierra en `version/07-proyecto-final`.
 
-CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración y E2E.
+CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración, de base de datos y E2E.
 
 La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
 
@@ -14,10 +14,11 @@ La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con t
 | Unitarias | JUnit 5 + Mockito | `CursoService`, `TareaService` y `ContactoService` de forma aislada | `.\mvnw.cmd test` |
 | Integración | Spring Boot + `HttpClient` | Controladores, servicios, repositorio y vistas por HTTP real | `.\mvnw.cmd test` |
 | API | Postman + Newman | Búsqueda, filtros, detalle y formulario por HTTP | `.\postman\run-newman.ps1` |
+| Base de datos | H2 + `JdbcTemplate` | Esquema, CRUD, restricciones y consultas SQL | `.\mvnw.cmd test` |
 | E2E | Selenium + Chrome / Edge / Firefox | Recorridos completos de usuario en el navegador | `.\mvnw.cmd clean verify -Pe2e` |
 | Datos | TestNG 7 + `DataProvider` | Catálogo y búsquedas parametrizadas por filas de datos | `.\mvnw.cmd test -Ptestng` |
 
-La suite JUnit suma **57 pruebas**; con las **18 E2E** el total es de **75 pruebas**. El perfil TestNG añade **13 ejecuciones** parametrizadas. Ejecuta todo con navegadores visibles:
+La suite JUnit suma **63 pruebas** (incluye 6 de base de datos); con las **18 E2E** el total es de **81 pruebas**. El perfil TestNG añade **13 ejecuciones** parametrizadas. Ejecuta todo con navegadores visibles:
 
 ```powershell
 .\mvnw.cmd clean verify -Pe2e
@@ -41,7 +42,7 @@ Para forzar un navegador en las suites de navegación:
 .\mvnw.cmd verify -Pe2e -Dnavegador.e2e=edge
 ```
 
-Consulta `docs/versions/05-testng.md` para ver el alcance y la relación con el sílabo.
+Consulta `docs/versions/06-bd.md` para ver el alcance y la relación con el sílabo.
 
 ## Requisitos
 
@@ -137,6 +138,8 @@ src/test/java/com/example/javatesting
 ├── tarea
 │   ├── TareaServiceTest.java           # unitarias
 │   └── TareaIntegracionTest.java       # integración
+├── bd
+│   └── BaseDatosTest.java              # H2 + JdbcTemplate
 └── e2e
     ├── DriverFactory.java              # crea Chrome, Edge y Firefox
     ├── E2EBase.java                    # setup, clics JS y diagnóstico
@@ -178,12 +181,13 @@ driver
 - **API con Postman:** inicio, catálogo, filtro por nivel, búsqueda, búsqueda combinada, detalle y contacto válido/inválido.
 - **E2E:** catálogo con búsqueda y filtro, temario desplegable, compartir, ruta, acerca, contacto válido y con errores, 404, pie de página, menú móvil, sección activa, tareas y cross browser.
 - **TestNG:** recuperación de los seis cursos y búsquedas combinadas mediante `DataProvider`.
+- **Base de datos:** creación del esquema, inserción, actualización, borrado, restricción de título nulo, conteo y consultas ordenadas sobre H2.
 - **Diagnóstico:** los fallos E2E generan captura y HTML en `target/e2e-debug/`.
 
 ## Documentación
 
 - `docs/silabo/README.md` — relación entre las 18 semanas del sílabo y las ramas.
-- `docs/versions/05-testng.md` — alcance, comandos y checklist de esta versión.
+- `docs/versions/06-bd.md` — alcance, comandos y checklist de esta versión.
 - `postman/README.md` — cómo importar y ejecutar la colección.
 - `selenium-ide/README.md` — cómo abrir el proyecto `.side`.
 
@@ -193,6 +197,7 @@ driver
 - Spring Boot 4.2 (Web MVC + Thymeleaf)
 - JUnit 5, Mockito y AssertJ
 - TestNG 7 con DataProvider
+- H2 + Spring JDBC (`JdbcTemplate`)
 - Selenium 4.54 con Chrome, Edge y Firefox (visibles por defecto, headless opcional)
 - Postman + Newman
 - Maven (wrapper incluido)
