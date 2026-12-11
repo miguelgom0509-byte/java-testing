@@ -1,6 +1,6 @@
 # Java Testing · CodeLab
 
-> **Versión 07 — Proyecto final (semanas 1-18).**
+> **Versión 07 — Proyecto final (semanas 1-16).**
 > Entrega integrada con interfaz profesional, catálogo de cursos, pruebas unitarias, de integración, de base de datos, E2E cross browser, Page Object Model, TestNG y documentación del sílabo.
 
 CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. La aplicación es el objeto de prueba del curso: cada funcionalidad real se cubre con pruebas automatizadas en distintos niveles.
@@ -20,14 +20,14 @@ CodeLab es una academia web de cursos de programación construida con **Java 21*
 
 | Rama | Semanas | Nivel | Contenido |
 |---|---|---|---|
-| `version/01-fundamentos` | 1-4 | Básico | Aplicación base y pruebas unitarias |
-| `version/02-integracion` | 5-6 | Básico | Integración HTTP, Postman y Newman |
-| `version/03-selenium` | 7-13 | Intermedio | Selenium IDE, WebDriver, esperas y cross browser |
-| `version/04-pom` | 14 | Intermedio | Page Object Model |
-| `version/05-testng` | 15 | Avanzado | TestNG y DataProvider |
-| `version/06-bd` | 16 | Avanzado | Pruebas con base de datos H2 |
-| `version/07-proyecto-final` | 17-18 | Avanzado | Proyecto final y prueba de aceptación |
-| `main` | 17-18 | Final | Entrega integrada |
+| `version/01-fundamentos` | 1-3 | Básico | Aplicación base y pruebas unitarias |
+| `version/02-integracion` | 4-5 | Básico | Integración HTTP, Postman y Newman |
+| `version/03-selenium` | 6-12 | Intermedio | Selenium IDE, WebDriver, esperas y cross browser |
+| `version/04-pom` | 13 | Intermedio | Page Object Model |
+| `version/05-testng` | 14 | Avanzado | TestNG y DataProvider |
+| `version/06-bd` | 15 | Avanzado | Pruebas con base de datos H2 |
+| `version/07-proyecto-final` | 16 | Avanzado | Proyecto final y prueba de aceptación |
+| `main` | 16 | Final | Entrega integrada |
 | `interface` | — | — | Trabajo de rediseño profesional de la interfaz |
 
 Cada rama es acumulativa y conserva su propio `README.md` y `docs/versions/XX-*.md`. El mapa completo está en `docs/silabo/README.md`.
@@ -252,7 +252,7 @@ driver
 
 ## Documentación
 
-- `docs/silabo/README.md` — relación entre las 18 semanas del sílabo y las ramas.
+- `docs/silabo/README.md` — relación entre las 16 semanas del sílabo y las ramas.
 - `docs/versions/01-fundamentos.md` a `docs/versions/07-proyecto-final.md` — alcance, comandos y checklist de cada versión.
 - `postman/README.md` — cómo importar y ejecutar la colección.
 - `selenium-ide/README.md` — cómo abrir el proyecto `.side`.

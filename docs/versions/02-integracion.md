@@ -1,6 +1,6 @@
 # Versión 02 — Integración y automatización con Newman
 
-**Semanas:** 5 y 6
+**Semanas:** 4 y 5
 **Sesiones:** N° 4 y N° 5
 **Rama:** `version/02-integracion`
 

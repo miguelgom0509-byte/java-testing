@@ -24,5 +24,5 @@ Este proyecto de Selenium IDE reproduce un recorrido funcional básico sobre Cod
 
 ## Relación con el sílabo
 
-- Semana 7 · Sesión N° 6: introducción a las pruebas funcionales, Selenium IDE y creación de scripts.
+- Semana 6 · Sesión N° 6: introducción a las pruebas funcionales, Selenium IDE y creación de scripts.
 - La misma lógica se implementa con Selenium WebDriver en la suite `e2e` de esta rama.

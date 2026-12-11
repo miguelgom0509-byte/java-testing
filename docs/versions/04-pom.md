@@ -1,6 +1,6 @@
 # Versión 04 — Patrón Page Object Model
 
-**Semana:** 14
+**Semana:** 13
 **Sesión:** N° 13
 **Rama:** `version/04-pom`
 

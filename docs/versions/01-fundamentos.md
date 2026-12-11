@@ -1,7 +1,7 @@
 # Versión 01 — Fundamentos y pruebas unitarias
 
-**Semanas:** 1 a 4
-**Sesiones:** Socialización, N° 1, N° 2 y N° 3
+**Semanas:** 1 a 3
+**Sesiones:** N° 1 a N° 3
 **Rama:** `version/01-fundamentos`
 
 ## Objetivo

@@ -1,6 +1,6 @@
 # Pruebas de integración con Postman y Newman
 
-Esta carpeta contiene la colección de integración de la versión 02 (semanas 5 y 6 del sílabo).
+Esta carpeta contiene la colección de integración de la versión 02 (semanas 4 y 5 del sílabo).
 
 ## Requisitos
 
@@ -29,7 +29,7 @@ Con la aplicación en marcha:
 O directamente:
 
 ```powershell
-newman run postman\CodeLab.postman_collection.json --reporters cli,json --reporter-json-export target\newman-report.json
+newman run postman\CodeLab.postman_collection.json --reporters "cli,json" --reporter-json-export target\newman-report.json
 ```
 
 ## Cobertura

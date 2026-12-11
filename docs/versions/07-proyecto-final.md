@@ -1,7 +1,7 @@
 # Versión 07 — Proyecto final
 
-**Semanas:** 17 y 18
-**Sesiones:** N° 16 y cierre
+**Semana:** 16
+**Sesión:** N° 16
 **Rama:** `version/07-proyecto-final`
 **Integración final:** `main`
 
@@ -58,7 +58,7 @@ Cerrar el proyecto con todas las suites integradas, una prueba de aceptación de
 - [x] `.\mvnw.cmd clean verify -Pe2e` termina con **82 pruebas** en verde.
 - [x] Chrome, Edge y Firefox ejecutan las pruebas cross browser.
 - [x] La prueba de aceptación recorre búsqueda, detalle, contacto y tareas.
-- [x] La documentación incluye el mapa de las 18 semanas y las ramas.
+- [x] La documentación incluye el mapa de las 16 semanas y las ramas.
 
 ## Cierre
 

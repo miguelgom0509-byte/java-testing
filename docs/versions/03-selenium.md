@@ -1,6 +1,6 @@
 # Versión 03 — Pruebas funcionales con Selenium WebDriver
 
-**Semanas:** 7 a 13
+**Semanas:** 6 a 12
 **Sesiones:** N° 6 a N° 12
 **Rama:** `version/03-selenium`
 
