@@ -13,9 +13,10 @@ if (-not (Test-Path (Join-Path $raiz "target"))) {
 }
 
 Write-Host "Ejecutando la colección de integración con Newman..." -ForegroundColor Cyan
-newman run $coleccion --reporters cli,json --reporter-json-export $reporte
-if ($LASTEXITCODE -ne 0) {
-    Write-Error "La colección de Newman falló."
+newman run $coleccion --reporters "cli,json" --reporter-json-export $reporte
+$codigo = $LASTEXITCODE
+if ($codigo -ne 0) {
+    Write-Error "La colección de Newman falló con código $codigo."
 }
 
 Write-Host "Reporte generado en $reporte" -ForegroundColor Green
