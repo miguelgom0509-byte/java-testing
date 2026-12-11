@@ -1,7 +1,7 @@
 # Java Testing · CodeLab
 
-> **Versión 02 — Integración y Postman/Newman (semanas 1-6).**
-> Esta rama conserva la interfaz profesional y añade pruebas de integración HTTP y la colección de Postman/Newman a la suite unitaria. Las pruebas E2E se incorporan en `version/03-selenium`.
+> **Versión 03 — Pruebas funcionales con Selenium WebDriver (semanas 1-13).**
+> Esta rama conserva la interfaz profesional, las pruebas unitarias y de integración, y añade las pruebas E2E con Selenium WebDriver, el proyecto de Selenium IDE y la ejecución cross browser. El patrón Page Object Model se incorpora en `version/04-pom`.
 
 CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración y E2E.
 
@@ -14,27 +14,46 @@ La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con t
 | Unitarias | JUnit 5 + Mockito | `CursoService`, `TareaService` y `ContactoService` de forma aislada | `.\mvnw.cmd test` |
 | Integración | Spring Boot + `HttpClient` | Controladores, servicios, repositorio y vistas por HTTP real | `.\mvnw.cmd test` |
 | API | Postman + Newman | Búsqueda, filtros, detalle y formulario por HTTP | `.\postman\run-newman.ps1` |
+| E2E | Selenium + Chrome / Edge / Firefox | Recorridos completos de usuario en el navegador | `.\mvnw.cmd clean verify -Pe2e` |
 
-La suite JUnit suma **57 pruebas** (33 unitarias/de arranque y 24 de integración). Ejecútala con:
-
-```powershell
-.\mvnw.cmd test
-```
-
-La colección de Postman se ejecuta con la aplicación en marcha:
+La suite JUnit suma **57 pruebas**; con las **18 E2E** el total es de **75 pruebas**. Ejecuta todo con navegadores visibles:
 
 ```powershell
-.\mvnw.cmd spring-boot:run
-.\postman\run-newman.ps1
+.\mvnw.cmd clean verify -Pe2e
 ```
 
-Consulta `docs/versions/02-integracion.md` para ver el alcance y la relación con el sílabo.
+Para ejecutar sin ventanas (integración continua):
+
+```powershell
+.\mvnw.cmd clean verify -Pe2e -Dheadless.e2e=true
+```
+
+Para forzar un navegador en las suites de navegación:
+
+```powershell
+.\mvnw.cmd verify -Pe2e -Dnavegador.e2e=edge
+```
+
+Consulta `docs/versions/03-selenium.md` para ver el alcance y la relación con el sílabo.
 
 ## Requisitos
 
 - JDK 21 o superior
+- Google Chrome, Microsoft Edge y Mozilla Firefox para la suite cross browser
 - Maven Wrapper incluido (`mvnw` / `mvnw.cmd`)
 - Node.js y Newman para automatizar la colección de Postman
+
+## Drivers
+
+La carpeta `driver/` contiene los WebDriver locales:
+
+| Navegador | Archivo |
+|---|---|
+| Chrome | `driver/chromedriver.exe` |
+| Edge | `driver/msedgedriver.exe` |
+| Firefox | `driver/geckodriver.exe` |
+
+`DriverFactory` usa primero el driver local y, si falta, recurre a Selenium Manager. Más detalles en `driver/README.md`.
 
 ## Cómo ejecutar la aplicación
 
@@ -108,12 +127,27 @@ src/test/java/com/example/javatesting
 ├── contacto
 │   ├── ContactoServiceTest.java        # unitarias
 │   └── ContactoIntegracionTest.java    # integración
-└── tarea
-    ├── TareaServiceTest.java           # unitarias
-    └── TareaIntegracionTest.java       # integración
+├── tarea
+│   ├── TareaServiceTest.java           # unitarias
+│   └── TareaIntegracionTest.java       # integración
+└── e2e
+    ├── DriverFactory.java              # crea Chrome, Edge y Firefox
+    ├── E2EBase.java                    # setup, clics JS y diagnóstico
+    ├── CatalogoE2EIT.java              # catálogo, búsqueda, detalle, ruta, acerca y contacto
+    ├── NavegacionE2EIT.java            # 404, pie, menú móvil y navegación activa
+    ├── TareasE2EIT.java                # flujo del gestor de tareas
+    └── CrossBrowserE2EIT.java          # mismas pruebas en Chrome, Edge y Firefox
 postman
 ├── CodeLab.postman_collection.json
 ├── run-newman.ps1
+└── README.md
+selenium-ide
+├── codelab.side
+└── README.md
+driver
+├── chromedriver.exe
+├── msedgedriver.exe
+├── geckodriver.exe
 └── README.md
 ```
 
@@ -121,19 +155,22 @@ postman
 
 - **Unitarias:** validación y normalización de títulos, búsqueda combinada de cursos, filtros por nivel, estadísticas del catálogo, validación del formulario de contacto y generación de identificadores.
 - **Integración:** navegación y contenido de todas las páginas, búsqueda y filtros combinados, detalle de curso con temario, 404 personalizado, envío de contacto con errores y persistencia de tareas.
-- **API con Postman:** inicio, catálogo, filtro por nivel, detalle y contacto válido/inválido.
-- **Newman:** ejecuta la colección y genera `target/newman-report.json`.
+- **API con Postman:** inicio, catálogo, filtro por nivel, búsqueda, búsqueda combinada, detalle y contacto válido/inválido.
+- **E2E:** catálogo con búsqueda y filtro, temario desplegable, compartir, ruta, acerca, contacto válido y con errores, 404, pie de página, menú móvil, sección activa, tareas y cross browser.
+- **Diagnóstico:** los fallos E2E generan captura y HTML en `target/e2e-debug/`.
 
 ## Documentación
 
 - `docs/silabo/README.md` — relación entre las 18 semanas del sílabo y las ramas.
-- `docs/versions/02-integracion.md` — alcance, comandos y checklist de esta versión.
+- `docs/versions/03-selenium.md` — alcance, comandos y checklist de esta versión.
 - `postman/README.md` — cómo importar y ejecutar la colección.
+- `selenium-ide/README.md` — cómo abrir el proyecto `.side`.
 
 ## Tecnologías
 
 - Java 21
 - Spring Boot 4.2 (Web MVC + Thymeleaf)
 - JUnit 5, Mockito y AssertJ
+- Selenium 4.54 con Chrome, Edge y Firefox (visibles por defecto, headless opcional)
 - Postman + Newman
 - Maven (wrapper incluido)
