@@ -1,55 +1,111 @@
 # Java Testing · CodeLab
 
-> **Versión 06 — Pruebas con base de datos (semanas 1-16).**
-> Esta rama conserva la interfaz profesional, la suite JUnit/TestNG y las E2E con Page Objects, y añade pruebas automatizadas contra una base de datos H2. El proyecto final se cierra en `version/07-proyecto-final`.
+> **Versión 07 — Proyecto final (semanas 1-18).**
+> Entrega integrada con interfaz profesional, catálogo de cursos, pruebas unitarias, de integración, de base de datos, E2E cross browser, Page Object Model, TestNG y documentación del sílabo.
 
-CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración, de base de datos y E2E.
+CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. La aplicación es el objeto de prueba del curso: cada funcionalidad real se cubre con pruebas automatizadas en distintos niveles.
 
-La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
+## Funcionalidades de la aplicación
 
-## Niveles de prueba en esta versión
+- Inicio con estadísticas del catálogo, cursos destacados, ruta sugerida y gestor de tareas.
+- Catálogo con **búsqueda por texto** y **filtros combinados por nivel**.
+- Detalle de curso con temario desplegable por módulos, instructor, requisitos, audiencia, proyecto y cursos relacionados.
+- Ruta de aprendizaje en tres fases.
+- Página institucional con misión y stack tecnológico.
+- Formulario de contacto con validación en servidor.
+- Gestor de tareas con creación, finalización y eliminación.
+- Diseño responsive, menú móvil accesible y acción para compartir un curso.
+
+## Ramas por versión
+
+| Rama | Semanas | Contenido |
+|---|---|---|
+| `main` | 17-18 | Entrega final integrada |
+| `version/07-proyecto-final` | 17-18 | Proyecto final y prueba de aceptación |
+| `version/06-bd` | 16 | Pruebas con base de datos H2 |
+| `version/05-testng` | 15 | TestNG y DataProvider |
+| `version/04-pom` | 14 | Page Object Model |
+| `version/03-selenium` | 7-13 | Selenium IDE, WebDriver, esperas y cross browser |
+| `version/02-integracion` | 5-6 | Integración HTTP, Postman y Newman |
+| `version/01-fundamentos` | 1-4 | Aplicación base y pruebas unitarias |
+| `interface` | — | Trabajo de rediseño profesional de la interfaz |
+
+Cada rama es acumulativa y conserva su propio `README.md` y `docs/versions/XX-*.md`. El mapa completo está en `docs/silabo/README.md`.
+
+## Niveles de prueba
 
 | Nivel | Tecnología | Qué cubre | Comando |
 |---|---|---|---|
-| Unitarias | JUnit 5 + Mockito | `CursoService`, `TareaService` y `ContactoService` de forma aislada | `.\mvnw.cmd test` |
+| Unitarias | JUnit 5 + Mockito | `CursoService`, `TareaService` y `ContactoService` aislados | `.\mvnw.cmd test` |
 | Integración | Spring Boot + `HttpClient` | Controladores, servicios, repositorio y vistas por HTTP real | `.\mvnw.cmd test` |
-| API | Postman + Newman | Búsqueda, filtros, detalle y formulario por HTTP | `.\postman\run-newman.ps1` |
 | Base de datos | H2 + `JdbcTemplate` | Esquema, CRUD, restricciones y consultas SQL | `.\mvnw.cmd test` |
-| E2E | Selenium + Chrome / Edge / Firefox | Recorridos completos de usuario en el navegador | `.\mvnw.cmd clean verify -Pe2e` |
-| Datos | TestNG 7 + `DataProvider` | Catálogo y búsquedas parametrizadas por filas de datos | `.\mvnw.cmd test -Ptestng` |
+| Datos | TestNG 7 + `DataProvider` | Catálogo y búsquedas parametrizadas | `.\mvnw.cmd test -Ptestng` |
+| API | Postman + Newman | Búsqueda, filtros, detalle y contacto por HTTP | `.\postman\run-newman.ps1` |
+| E2E | Selenium + Chrome / Edge / Firefox | Recorridos completos con Page Object Model | `.\mvnw.cmd clean verify -Pe2e` |
 
-La suite JUnit suma **63 pruebas** (incluye 6 de base de datos); con las **18 E2E** el total es de **81 pruebas**. El perfil TestNG añade **13 ejecuciones** parametrizadas. Ejecuta todo con navegadores visibles:
+### Conteos verificados
+
+- **63 pruebas JUnit** (unitarias, integración y base de datos).
+- **19 pruebas E2E** con Selenium.
+- **82 pruebas** con navegador (63 + 19).
+- **13 ejecuciones TestNG** con `DataProvider`.
+- **95 pruebas** en total sumando TestNG.
+
+## Comandos
+
+Suite JUnit, integración y base de datos:
 
 ```powershell
-.\mvnw.cmd clean verify -Pe2e
+.\mvnw.cmd test
 ```
 
-Las pruebas de TestNG se ejecutan aparte, sin repetir la suite JUnit:
+Suite TestNG:
 
 ```powershell
 .\mvnw.cmd test -Ptestng
 ```
 
-Para ejecutar las E2E sin ventanas (integración continua):
+Suite completa con navegadores visibles. Las E2E abren Chrome, Edge y Firefox para que puedas ver el recorrido:
+
+```powershell
+.\mvnw.cmd clean verify -Pe2e
+```
+
+Modo headless para integración continua:
 
 ```powershell
 .\mvnw.cmd clean verify -Pe2e -Dheadless.e2e=true
 ```
 
-Para forzar un navegador en las suites de navegación:
+Forzar un navegador en las suites de navegación:
 
 ```powershell
 .\mvnw.cmd verify -Pe2e -Dnavegador.e2e=edge
 ```
 
-Consulta `docs/versions/06-bd.md` para ver el alcance y la relación con el sílabo.
+## Postman y Newman
+
+Con la aplicación en marcha:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+.\postman\run-newman.ps1
+```
+
+Si Newman no está instalado:
+
+```powershell
+npm install -g newman
+```
+
+La colección cubre inicio, catálogo, filtro por nivel, búsqueda, búsqueda combinada, detalle, contacto válido y contacto inválido.
 
 ## Requisitos
 
-- JDK 21 o superior
-- Google Chrome, Microsoft Edge y Mozilla Firefox para la suite cross browser
-- Maven Wrapper incluido (`mvnw` / `mvnw.cmd`)
-- Node.js y Newman para automatizar la colección de Postman
+- JDK 21 o superior.
+- Google Chrome, Microsoft Edge y Mozilla Firefox para la suite cross browser.
+- Maven Wrapper incluido (`mvnw` / `mvnw.cmd`).
+- Node.js y Newman para la colección de Postman.
 
 ## Drivers
 
@@ -75,7 +131,7 @@ Abre `http://localhost:8080`.
 
 - `GET /` — inicio con estadísticas, cursos destacados, ruta y gestor de tareas.
 - `GET /cursos` — catálogo completo; admite búsqueda `?q=java` y filtro por nivel `?nivel=Principiante`.
-- `GET /cursos/{slug}` — detalle del curso con temario, instructor, requisitos, proyecto y cursos relacionados.
+- `GET /cursos/{slug}` — detalle del curso con temario, instructor, requisitos, proyecto y relacionados.
 - `GET /ruta` — ruta de aprendizaje en tres fases.
 - `GET /acerca` — información de la academia, su misión y su stack tecnológico.
 - `GET /contacto` — formulario de contacto.
@@ -141,12 +197,13 @@ src/test/java/com/example/javatesting
 ├── bd
 │   └── BaseDatosTest.java              # H2 + JdbcTemplate
 └── e2e
-    ├── DriverFactory.java              # crea Chrome, Edge y Firefox
+    ├── DriverFactory.java              # Chrome, Edge y Firefox
     ├── E2EBase.java                    # setup, clics JS y diagnóstico
     ├── CatalogoE2EIT.java              # catálogo, búsqueda, detalle, ruta, acerca y contacto
     ├── NavegacionE2EIT.java            # 404, pie, menú móvil y navegación activa
     ├── TareasE2EIT.java                # flujo del gestor de tareas
-    ├── CrossBrowserE2EIT.java          # mismas pruebas en Chrome, Edge y Firefox
+    ├── CrossBrowserE2EIT.java          # mismas pruebas en tres navegadores
+    ├── ProyectoFinalE2EIT.java         # aceptación del recorrido completo
     └── pages                           # Page Object Model
         ├── PaginaBase.java
         ├── InicioPage.java
@@ -167,6 +224,16 @@ postman
 selenium-ide
 ├── codelab.side
 └── README.md
+docs
+├── silabo/README.md
+└── versions
+    ├── 01-fundamentos.md
+    ├── 02-integracion.md
+    ├── 03-selenium.md
+    ├── 04-pom.md
+    ├── 05-testng.md
+    ├── 06-bd.md
+    └── 07-proyecto-final.md
 driver
 ├── chromedriver.exe
 ├── msedgedriver.exe
@@ -178,16 +245,15 @@ driver
 
 - **Unitarias:** validación y normalización de títulos, búsqueda combinada de cursos, filtros por nivel, estadísticas del catálogo, validación del formulario de contacto y generación de identificadores.
 - **Integración:** navegación y contenido de todas las páginas, búsqueda y filtros combinados, detalle de curso con temario, 404 personalizado, envío de contacto con errores y persistencia de tareas.
-- **API con Postman:** inicio, catálogo, filtro por nivel, búsqueda, búsqueda combinada, detalle y contacto válido/inválido.
-- **E2E:** catálogo con búsqueda y filtro, temario desplegable, compartir, ruta, acerca, contacto válido y con errores, 404, pie de página, menú móvil, sección activa, tareas y cross browser.
+- **Base de datos:** esquema, inserción, actualización, borrado, restricciones `NOT NULL`, conteos y consultas ordenadas sobre H2.
 - **TestNG:** recuperación de los seis cursos y búsquedas combinadas mediante `DataProvider`.
-- **Base de datos:** creación del esquema, inserción, actualización, borrado, restricción de título nulo, conteo y consultas ordenadas sobre H2.
+- **E2E:** catálogo con búsqueda y filtro, temario desplegable, compartir, ruta, acerca, contacto válido y con errores, 404, pie de página, menú móvil, sección activa, tareas, cross browser y aceptación final.
 - **Diagnóstico:** los fallos E2E generan captura y HTML en `target/e2e-debug/`.
 
 ## Documentación
 
 - `docs/silabo/README.md` — relación entre las 18 semanas del sílabo y las ramas.
-- `docs/versions/06-bd.md` — alcance, comandos y checklist de esta versión.
+- `docs/versions/01-fundamentos.md` a `docs/versions/07-proyecto-final.md` — alcance, comandos y checklist de cada versión.
 - `postman/README.md` — cómo importar y ejecutar la colección.
 - `selenium-ide/README.md` — cómo abrir el proyecto `.side`.
 
@@ -201,3 +267,11 @@ driver
 - Selenium 4.54 con Chrome, Edge y Firefox (visibles por defecto, headless opcional)
 - Postman + Newman
 - Maven (wrapper incluido)
+
+## Estado de verificación
+
+Verificado el 11 de diciembre de 2026:
+
+- `.\mvnw.cmd test` → **63 pruebas OK**.
+- `.\mvnw.cmd test -Ptestng` → **13 pruebas OK**.
+- `.\mvnw.cmd clean verify -Pe2e` → **82 pruebas OK** (`BUILD SUCCESS`).
