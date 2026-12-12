@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Cursos de programación · CodeLab', 'Catálogo de cursos gratuitos de Java, Python, desarrollo web, SQL, testing y Git. Filtra por nivel o busca por tecnología e instructor.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Cursos de programación · CodeLab', 'Catálogo de cursos gratuitos con búsqueda por texto y filtros por nivel.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -9,20 +9,17 @@
 
 <main id="contenido">
 
-	<section class="pagina-hero catalogo-hero" aria-labelledby="titulo-catalogo">
-		<div class="pagina-hero-interna">
-			<nav class="migas migas-claras" aria-label="Ruta de navegación">
+	<section class="pagina-cabecera">
+		<div class="contenedor">
+			<nav class="migas" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
 				<span>Cursos</span>
 			</nav>
-			<p class="seccion-etiqueta">Catálogo completo</p>
-			<h1 id="titulo-catalogo">Cursos de programación</h1>
-			<p class="pagina-hero-texto">
-				Seis cursos, tres niveles y un objetivo: que termines escribiendo código real.
-				Busca por tecnología, instructor o proyecto, y empieza por donde estés.
-			</p>
-			<ul class="hero-metricas pagina-metricas" aria-label="Resumen del catálogo">
+			<p class="etiqueta">Catálogo completo</p>
+			<h1>Cursos de programación</h1>
+			<p class="pagina-texto">Seis cursos, tres niveles y un objetivo: que termines escribiendo código real. Busca por tecnología, instructor o proyecto.</p>
+			<ul class="metricas" aria-label="Resumen del catálogo">
 				<li><strong th:text="${estadisticas.cursos}">6</strong><span>cursos</span></li>
 				<li><strong th:text="${estadisticas.horas}">47</strong><span>horas</span></li>
 				<li><strong th:text="${#numbers.formatDecimal(estadisticas.rating, 1, 1)}">4,9</strong><span>valoración media</span></li>
@@ -30,16 +27,15 @@
 		</div>
 	</section>
 
-	<section class="catalogo" aria-labelledby="titulo-resultados">
-		<div class="catalogo-interna">
+	<section class="seccion">
+		<div class="contenedor">
 			<div class="catalogo-herramientas">
 				<form class="catalogo-busqueda" method="get" th:action="@{/cursos}" role="search">
 					<label class="sr-only" for="busqueda-catalogo">Buscar cursos</label>
-					<span class="catalogo-busqueda-icono" aria-hidden="true">⌕</span>
 					<input id="busqueda-catalogo" name="q" type="search" th:value="${busqueda}"
 						placeholder="Busca por curso, tecnología, instructor o proyecto...">
 					<input type="hidden" name="nivel" th:if="${!#strings.isEmpty(nivelActivo)}" th:value="${nivelActivo}">
-					<button class="btn btn-oscuro" type="submit">Buscar</button>
+					<button class="btn btn-primario" type="submit">Buscar</button>
 				</form>
 
 				<nav class="filtros" aria-label="Filtrar cursos por nivel">
@@ -50,22 +46,17 @@
 				</nav>
 			</div>
 
-			<div class="catalogo-cabecera">
-				<div>
-					<h2 id="titulo-resultados" class="sr-only">Resultados</h2>
-					<p class="resultado">
-						<strong th:text="${#lists.size(cursos)}">6</strong>
-						<span th:text="${#lists.size(cursos) == 1} ? 'curso encontrado' : 'cursos encontrados'">cursos encontrados</span>
-					</p>
-					<p class="catalogo-filtro-activo" th:if="${hayFiltros}">
-						<span class="filtro-punto" aria-hidden="true"></span>
-						<span th:if="${!#strings.isEmpty(nivelActivo)}" th:text="|Nivel: ${nivelActivo}|">Nivel: Principiante</span>
-						<span th:if="${!#strings.isEmpty(nivelActivo) and busqueda != null}"> · </span>
-						<span th:if="${busqueda != null}" th:text="|Búsqueda: “${busqueda}”|">Búsqueda: “java”</span>
-						<a th:href="@{/cursos}">Limpiar filtros</a>
-					</p>
-				</div>
-				<a class="enlace-ver" th:href="@{/ruta}">Ver ruta sugerida →</a>
+			<div class="resultado-cabecera">
+				<p class="resultado">
+					<strong th:text="${#lists.size(cursos)}">6</strong>
+					<span th:text="${#lists.size(cursos) == 1} ? 'curso encontrado' : 'cursos encontrados'">cursos encontrados</span>
+				</p>
+				<p class="filtro-activo" th:if="${hayFiltros}">
+					<span th:if="${!#strings.isEmpty(nivelActivo)}" th:text="|Nivel: ${nivelActivo}|">Nivel: Principiante</span>
+					<span th:if="${!#strings.isEmpty(nivelActivo) and busqueda != null}"> · </span>
+					<span th:if="${busqueda != null}" th:text="|Búsqueda: “${busqueda}”|">Búsqueda: “java”</span>
+					<a th:href="@{/cursos}">Limpiar filtros</a>
+				</p>
 			</div>
 
 			<div class="grid-cursos" th:if="${!#lists.isEmpty(cursos)}">
@@ -74,27 +65,11 @@
 				</th:block>
 			</div>
 
-			<div class="vacio catalogo-vacio" id="sin-resultados" th:if="${#lists.isEmpty(cursos)}">
-				<span class="vacio-icono" aria-hidden="true">⌕</span>
+			<div class="vacio" id="sin-resultados" th:if="${#lists.isEmpty(cursos)}">
 				<h2>No encontramos ese curso</h2>
 				<p th:if="${busqueda == null}">No hay cursos para este nivel.</p>
-				<p th:if="${busqueda != null}">
-					No hay resultados para <strong th:text="|“${busqueda}”|">“java”</strong>.
-					Prueba con otra tecnología, revisa la ortografía o explora todo el catálogo.
-				</p>
+				<p th:if="${busqueda != null}">No hay resultados para <strong th:text="|“${busqueda}”|">“java”</strong>.</p>
 				<a class="btn btn-primario" th:href="@{/cursos}">Ver todos los cursos</a>
-			</div>
-
-			<div class="catalogo-ayuda">
-				<div>
-					<p class="seccion-etiqueta">¿No sabes por dónde empezar?</p>
-					<h2>Elige según tu objetivo, no según el lenguaje</h2>
-					<p>Si quieres crear aplicaciones, empieza por Java. Si te atraen los datos, prueba Python. Si buscas publicar en web, sigue la ruta full stack.</p>
-				</div>
-				<div class="catalogo-ayuda-acciones">
-					<a class="btn btn-primario" th:href="@{/ruta}">Ver la ruta completa</a>
-					<a class="btn btn-fantasma" th:href="@{/contacto}">Pedir orientación</a>
-				</div>
 			</div>
 		</div>
 	</section>

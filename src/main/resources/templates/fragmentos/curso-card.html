@@ -10,10 +10,8 @@
 		<span class="curso-horas" th:text="|${curso.horas} h|">8 h</span>
 	</div>
 	<div class="curso-cuerpo">
-		<div class="curso-cabecera">
-			<h3 th:text="${curso.titulo}">Curso</h3>
-			<p class="curso-subtitulo" th:text="${curso.subtitulo}">Subtítulo del curso</p>
-		</div>
+		<h3 th:text="${curso.titulo}">Curso</h3>
+		<p class="curso-subtitulo" th:text="${curso.subtitulo}">Subtítulo del curso.</p>
 		<p class="curso-descripcion" th:text="${curso.descripcion}">Descripción del curso.</p>
 		<div class="curso-rating">
 			<span class="estrellas" aria-hidden="true">★★★★★</span>
@@ -30,14 +28,7 @@
 		<div class="curso-temas">
 			<span th:each="tema : ${curso.temas}" th:text="${tema}">Tema</span>
 		</div>
-		<div class="curso-pie">
-			<span class="curso-instructor">
-				<span class="instructor-mini" aria-hidden="true" th:text="${#strings.substring(curso.instructor, 0, 1)}">M</span>
-				<span th:text="${curso.instructor}">Miguel Gómez</span>
-			</span>
-			<a class="curso-enlace" th:href="@{/cursos/{slug}(slug=${curso.slug})}"
-				th:id="|curso-${curso.slug}|">Ver curso →</a>
-		</div>
+		<a class="curso-enlace" th:href="@{/cursos/{slug}(slug=${curso.slug})}">Ver curso →</a>
 	</div>
 </article>
 

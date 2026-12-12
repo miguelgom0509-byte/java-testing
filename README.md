@@ -1,24 +1,29 @@
 # Java Testing · CodeLab
 
 > **Versión 02 — Diseño de pruebas unitarias (semana 2).**
-> Diseñar la suite unitaria del catálogo aplicando particiones de equivalencia, valores límite y cobertura de caminos.
+> Convertir el listado simple de la versión 01 en un catálogo funcional y diseñar la suite unitaria del servicio de cursos con particiones de equivalencia, valores límite y cobertura de caminos.
 
-CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración, E2E y de base de datos a lo largo de 16 semanas.
-
-La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
+CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Es el proyecto real que evoluciona durante las 16 semanas: empieza como una portada sencilla y termina como una aplicación completa con pruebas unitarias, de integración, E2E y de base de datos.
 
 ## Alcance de esta versión
 
 - Todo lo de `version/01`.
+- Catálogo con búsqueda por texto y filtros por nivel.
+- Detalle de curso con temario, instructor, requisitos y proyecto.
+- Estadísticas del catálogo en portada y listado.
 - `CursoServiceTest` con 15 pruebas sobre listado, búsqueda, filtros, estadísticas y coherencia del temario.
 - Casos válidos, inválidos, límites y combinaciones de búsqueda con nivel.
+
+## Mejora respecto a la versión anterior
+
+La versión 01 mostraba una lista fija y una página de contacto informativa. La versión 02 incorpora el modelo `Curso`, el `CursoService` y las páginas de catálogo y detalle. La búsqueda y los filtros ya funcionan, y el servicio queda protegido por pruebas unitarias.
 
 ## Niveles de prueba
 
 | Nivel | Tecnología | Qué cubre | Comando |
 |---|---|---|---|
 | Arranque | JUnit 5 + Spring Boot Test | Contexto de la aplicación y endpoint de ejemplo | `.\mvnw.cmd test` |
-| Unitarias | JUnit 5 + Mockito | Servicios de cursos, tareas y contacto | `.\mvnw.cmd test` |
+| Unitarias | JUnit 5 | Servicio de cursos: listado, búsqueda, filtros, estadísticas y temario | `.\mvnw.cmd test` |
 
 La suite de esta rama suma **17 pruebas JUnit** en verde. Consulta `docs/versions/02-diseno-unitario.md` para el detalle y la relación con el sílabo.
 
@@ -38,18 +43,12 @@ La suite de esta rama suma **17 pruebas JUnit** en verde. Consulta `docs/version
 
 Abre `http://localhost:8080`.
 
-### Endpoints
+### Endpoints de esta versión
 
-- `GET /` — inicio con estadísticas, cursos destacados, ruta y gestor de tareas.
+- `GET /` — portada con estadísticas y cursos destacados.
 - `GET /cursos` — catálogo completo; admite búsqueda `?q=java` y filtro por nivel `?nivel=Principiante`.
-- `GET /cursos/{slug}` — detalle del curso con temario, instructor, requisitos, proyecto y cursos relacionados.
-- `GET /ruta` — ruta de aprendizaje en tres fases.
-- `GET /acerca` — información de la academia, su misión y su stack tecnológico.
-- `GET /contacto` — formulario de contacto.
-- `POST /contacto` — valida y registra un mensaje (`nombre`, `email`, `mensaje`).
-- `POST /tareas` — crea una tarea (formulario `titulo`).
-- `POST /tareas/{id}/completar` — alterna el estado de una tarea.
-- `POST /tareas/{id}/eliminar` — elimina una tarea.
+- `GET /cursos/{slug}` — detalle del curso con temario, instructor, requisitos y proyecto.
+- `GET /contacto` — información de contacto.
 - `GET /api/hello` — endpoint de ejemplo.
 
 ## Comandos de esta versión
@@ -58,6 +57,12 @@ Abre `http://localhost:8080`.
 
 ```powershell
 .\mvnw.cmd test
+```
+
+### Aplicación en marcha
+
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
 
 ## Documentación
@@ -86,7 +91,7 @@ Abre `http://localhost:8080`.
 | 15 | Pruebas con base de datos | `version/15` |
 | 16 | Proyecto final | `version/16` |
 
-Cada rama es acumulativa y conserva las pruebas y la documentación de las semanas anteriores. La rama `main` integra la entrega final.
+Cada rama es acumulativa: la aplicación y la suite crecen semana a semana. La rama `main` integra la entrega final.
 
 ## Tecnologías
 

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Inicio · CodeLab', 'Academia de programación con cursos gratuitos de Java, Python, desarrollo web, SQL y testing. Aprende construyendo proyectos reales.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Inicio · CodeLab', 'Cursos gratuitos de programación con búsqueda, filtros por nivel y estadísticas del catálogo.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -9,250 +9,66 @@
 
 <main id="contenido">
 
-	<section class="hero" aria-labelledby="titulo-hero">
-		<div class="hero-interna">
+	<section class="hero">
+		<div class="contenedor hero-interna">
 			<div class="hero-texto">
-				<p class="hero-etiqueta">Academia CodeLab · Cursos gratuitos</p>
-				<h1 id="titulo-hero">Aprende a programar.<br><em>Crea lo que imagines.</em></h1>
-				<p class="hero-subtitulo">
-					Cursos prácticos para pasar de cero a tu primer proyecto real,
-					con <strong>Java</strong>, <strong>Python</strong> y <strong>desarrollo web</strong>.
-					Sin teoría suelta: cada lección termina en código que funciona.
+				<p class="etiqueta">Academia CodeLab</p>
+				<h1>Aprende a programar.<br><em>Crea lo que imagines.</em></h1>
+				<p class="hero-descripcion">
+					Cursos gratuitos y prácticos para pasar de cero a tu primer proyecto real.
+					Ahora puedes buscar por tecnología, instructor o proyecto y filtrar por nivel.
 				</p>
-				<div class="hero-acciones">
-					<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Explorar cursos</a>
-					<a class="btn btn-claro btn-grande" th:href="@{/ruta}">Ver ruta de aprendizaje</a>
+				<div class="acciones">
+					<a class="btn btn-primario" th:href="@{/cursos}">Explorar cursos</a>
+					<a class="btn btn-secundario" th:href="@{/contacto}">Pedir orientación</a>
 				</div>
-				<p class="hero-nota">Acceso gratuito · A tu ritmo · Con proyecto final</p>
-				<ul class="hero-metricas" aria-label="Resumen de la academia">
+				<ul class="metricas" aria-label="Resumen del catálogo">
 					<li><strong th:text="${estadisticas.cursos}">6</strong><span>cursos</span></li>
-					<li><strong th:text="${estadisticas.horas}">47</strong><span>horas de contenido</span></li>
+					<li><strong th:text="${estadisticas.horas}">47</strong><span>horas</span></li>
 					<li><strong th:text="${#numbers.formatDecimal(estadisticas.rating, 1, 1)}">4,9</strong><span>valoración media</span></li>
 				</ul>
 			</div>
-
-			<aside class="hero-tarjeta" aria-label="Curso destacado" th:with="destacado=${cursos[0]}">
-				<span class="hero-tarjeta-badge" th:text="${destacado.insignia}">Curso destacado</span>
-				<div class="hero-miniatura" th:classappend="|miniatura-${destacado.estilo}|">
-					<span class="hero-miniatura-icono" aria-hidden="true" th:text="${destacado.icono}">☕</span>
-					<span class="miniatura-chip" th:each="tema : ${destacado.temas}" th:text="${tema}">Java</span>
-				</div>
-				<h2 th:text="${destacado.titulo}">Java desde cero</h2>
-				<p class="hero-tarjeta-meta" th:text="${destacado.subtitulo}">De la sintaxis a tu primer proyecto</p>
-				<div class="hero-tarjeta-rating">
-					<span class="estrellas" aria-hidden="true">★★★★★</span>
-					<strong th:text="${#numbers.formatDecimal(destacado.rating, 1, 1)}">4,9</strong>
-					<span th:text="|(${destacado.resenas} reseñas)|">(128 reseñas)</span>
-				</div>
-				<p class="hero-tarjeta-meta" th:text="|${destacado.estudiantes} estudiantes · ${destacado.horas} horas · ${destacado.nivel}|">640 estudiantes · 8 horas · Principiante</p>
-				<a class="btn btn-primario btn-bloque" th:href="@{/cursos/{slug}(slug=${destacado.slug})}">Ver curso</a>
-				<p class="hero-tarjeta-precio">Incluido <span>· Acceso gratuito</span></p>
-			</aside>
 		</div>
 	</section>
 
-	<section class="niveles" id="cursos" aria-labelledby="titulo-cursos">
-		<div class="seccion-cabecera">
-			<div>
-				<p class="seccion-etiqueta">Catálogo</p>
-				<h2 id="titulo-cursos">Cursos de programación</h2>
-				<p class="seccion-subtitulo">Elige un lenguaje, sigue una ruta y termina con un proyecto que puedas mostrar.</p>
-			</div>
-			<a class="enlace-ver" th:href="@{/cursos}">Ver catálogo completo →</a>
-		</div>
-
-		<div class="grid-cursos">
-			<th:block th:each="curso : ${cursos}">
-				<article th:replace="~{fragmentos/curso-card :: tarjeta(${curso})}"></article>
-			</th:block>
-		</div>
-	</section>
-
-	<section class="beneficios" aria-labelledby="titulo-beneficios">
-		<div class="beneficios-interna">
+	<section class="seccion">
+		<div class="contenedor">
 			<div class="seccion-cabecera">
 				<div>
-					<p class="seccion-etiqueta">Por qué CodeLab</p>
-					<h2 id="titulo-beneficios">Aprender haciendo, no memorizando</h2>
-					<p class="seccion-subtitulo">Un método pensado para que termines proyectos, no solo lecciones.</p>
+					<p class="etiqueta">Catálogo</p>
+					<h2>Cursos destacados</h2>
+					<p class="seccion-texto">Empieza por los cursos más populares y sigue la ruta que mejor encaje contigo.</p>
 				</div>
+				<a class="enlace" th:href="@{/cursos}">Ver catálogo completo →</a>
 			</div>
-			<div class="beneficios-grid">
-				<article class="beneficio-card">
-					<span class="beneficio-icono" aria-hidden="true">⌨️</span>
-					<h3>Práctica desde el minuto uno</h3>
-					<p>Cada concepto se aplica en el editor. Escribes código real desde la primera lección.</p>
-				</article>
-				<article class="beneficio-card">
-					<span class="beneficio-icono" aria-hidden="true">🧪</span>
-					<h3>Calidad que se demuestra</h3>
-					<p>Pruebas unitarias, de integración y E2E forman parte del proyecto, no son un extra.</p>
-				</article>
-				<article class="beneficio-card">
-					<span class="beneficio-icono" aria-hidden="true">🚀</span>
-					<h3>Un proyecto para tu portafolio</h3>
-					<p>Terminas con una aplicación publicable y una historia técnica que contar en una entrevista.</p>
-				</article>
+			<div class="grid-cursos">
+				<th:block th:each="curso : ${cursos}">
+					<article th:replace="~{fragmentos/curso-card :: tarjeta(${curso})}"></article>
+				</th:block>
 			</div>
 		</div>
 	</section>
 
-	<section class="demo" id="proyecto" aria-labelledby="titulo-proyecto">
-		<div class="demo-interna">
-			<div class="demo-principal">
-				<div class="demo-cabecera">
-					<div>
-						<p class="seccion-etiqueta">Proyecto práctico</p>
-						<h2 id="titulo-proyecto">Gestor de tareas</h2>
-						<p>La aplicación que construyes paso a paso en el curso de Java: formularios, estado y pruebas.</p>
-					</div>
-					<span class="insignia">demo en vivo</span>
-				</div>
-
-				<div th:if="${mensaje}" class="alerta exito" id="mensaje" role="status" th:text="${mensaje}"></div>
-				<div th:if="${error}" class="alerta error" id="mensaje-error" role="alert" th:text="${error}"></div>
-
-				<form class="formulario" method="post" th:action="@{/tareas}" id="form-tarea">
-					<label class="sr-only" for="titulo">Nueva tarea</label>
-					<input id="titulo" name="titulo" type="text" maxlength="100"
-						placeholder="Escribe una tarea y pulsa Añadir" autocomplete="off">
-					<button id="btn-crear" type="submit">Añadir tarea</button>
-				</form>
-
-				<div class="lista-cabecera">
-					<p class="contador" th:if="${!#lists.isEmpty(tareas)}">
-						<span th:text="${#lists.size(tareas)}">0</span> tarea(s) en total
-					</p>
-					<span class="lista-pista">Se guardan en memoria</span>
-				</div>
-
-				<p class="vacio" id="lista-vacia" th:if="${#lists.isEmpty(tareas)}">
-					Todavía no hay tareas. ¡Crea la primera!
-				</p>
-
-				<ul id="lista-tareas" class="lista-tareas" th:if="${!#lists.isEmpty(tareas)}">
-					<li class="tarea" th:each="tarea : ${tareas}"
-						th:classappend="${tarea.completada} ? 'completada'"
-						th:attr="data-id=${tarea.id}">
-						<span class="tarea-titulo" th:text="${tarea.titulo}">Tarea</span>
-						<span class="estado" th:text="${tarea.completada} ? 'Completada' : 'Pendiente'">Pendiente</span>
-						<form method="post" th:action="@{/tareas/{id}/completar(id=${tarea.id})}">
-							<button type="submit" class="btn-completar"
-								th:text="${tarea.completada} ? 'Reabrir' : 'Completar'">Completar</button>
-						</form>
-						<form method="post" th:action="@{/tareas/{id}/eliminar(id=${tarea.id})}">
-							<button type="submit" class="btn-eliminar">Eliminar</button>
-						</form>
-					</li>
-				</ul>
-			</div>
-
-			<aside class="demo-lateral" aria-label="Contenido del curso">
-				<div class="lateral-card">
-					<h3>Lo que aprenderás</h3>
-					<ul class="checklist">
-						<li>Programación orientada a objetos</li>
-						<li>Spring Boot y Thymeleaf</li>
-						<li>Pruebas con JUnit y Selenium</li>
-						<li>Despliegue de tu aplicación</li>
-					</ul>
-				</div>
-				<div class="lateral-card lateral-oscura">
-					<p class="lateral-etiqueta">Proyecto real</p>
-					<code>.\mvnw.cmd verify -Pe2e</code>
-					<p>Más de 60 pruebas automatizadas protegen este proyecto.</p>
-				</div>
-			</aside>
-		</div>
-	</section>
-
-	<section class="como-ejecutar" id="ruta" aria-labelledby="titulo-ruta">
-		<div class="ejecutar-card">
-			<div class="ejecutar-texto">
-				<p class="seccion-etiqueta">Ruta sugerida</p>
-				<h2 id="titulo-ruta">De cero a tu primer proyecto</h2>
-				<p>Tres fases para aprender programando de verdad, sin saltarte los fundamentos.</p>
-				<a class="btn btn-primario" th:href="@{/ruta}">Ver ruta completa</a>
-			</div>
-			<div class="ejecutar-pasos">
-				<div class="paso">
+	<section class="seccion seccion-suave">
+		<div class="contenedor">
+			<p class="etiqueta">Cómo funciona</p>
+			<h2>Un catálogo que ya puedes explorar</h2>
+			<div class="pasos">
+				<article>
 					<span class="paso-numero">1</span>
-					<div>
-						<strong>Bases de programación</strong>
-						<p>Lógica, variables, estructuras y buenas prácticas con Java.</p>
-					</div>
-				</div>
-				<div class="paso">
+					<h3>Busca</h3>
+					<p>Encuentra un curso por título, tecnología, instructor o proyecto.</p>
+				</article>
+				<article>
 					<span class="paso-numero">2</span>
-					<div>
-						<strong>Elige tu especialidad</strong>
-						<p>Datos con Python, desarrollo web, SQL o testing automatizado.</p>
-					</div>
-				</div>
-				<div class="paso">
+					<h3>Filtra</h3>
+					<p>Elige el nivel que necesitas: Principiante, Intermedio o Avanzado.</p>
+				</article>
+				<article>
 					<span class="paso-numero">3</span>
-					<div>
-						<strong>Construye y publica</strong>
-						<p>Termina el gestor de tareas con pruebas y despliégalo.</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="testimonios" aria-labelledby="titulo-testimonios">
-		<div class="testimonios-interna">
-			<div class="seccion-cabecera">
-				<div>
-					<p class="seccion-etiqueta">Historias de la comunidad</p>
-					<h2 id="titulo-testimonios">Lo que dicen quienes ya están construyendo</h2>
-				</div>
-			</div>
-			<div class="testimonios-grid">
-				<article class="testimonio-card">
-					<p class="testimonio-texto">“Por fin entendí la orientación a objetos cuando la usé para construir algo real. El proyecto del gestor de tareas lo cambió todo.”</p>
-					<div class="testimonio-autor">
-						<span class="testimonio-avatar" aria-hidden="true">AR</span>
-						<div>
-							<strong>Ana R.</strong>
-							<span>Estudiante de ingeniería</span>
-						</div>
-					</div>
+					<h3>Empieza</h3>
+					<p>Abre el detalle del curso y revisa el temario antes de decidir.</p>
 				</article>
-				<article class="testimonio-card">
-					<p class="testimonio-texto">“Vengo de hojas de cálculo y ahora automatizo reportes con Python. Las lecciones son cortas y siempre terminan en algo útil.”</p>
-					<div class="testimonio-autor">
-						<span class="testimonio-avatar" aria-hidden="true">JM</span>
-						<div>
-							<strong>Javier M.</strong>
-							<span>Analista de datos</span>
-						</div>
-					</div>
-				</article>
-				<article class="testimonio-card">
-					<p class="testimonio-texto">“La parte de testing me dio la confianza para cambiar código sin miedo. Ahora mi equipo ejecuta la suite en cada Pull Request.”</p>
-					<div class="testimonio-autor">
-						<span class="testimonio-avatar" aria-hidden="true">LC</span>
-						<div>
-							<strong>Lucía C.</strong>
-							<span>Desarrolladora backend</span>
-						</div>
-					</div>
-				</article>
-			</div>
-		</div>
-	</section>
-
-	<section class="cta-final" aria-labelledby="titulo-cta">
-		<div class="cta-final-interna">
-			<div>
-				<p class="seccion-etiqueta">Empieza hoy</p>
-				<h2 id="titulo-cta">Tu primer proyecto no se va a construir solo</h2>
-				<p>Elige un curso, sigue la ruta y comparte lo que aprendes. Todo el contenido es gratuito.</p>
-			</div>
-			<div class="cta-final-acciones">
-				<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Ver cursos</a>
-				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Hablar con el equipo</a>
 			</div>
 		</div>
 	</section>
