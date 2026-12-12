@@ -1,42 +1,42 @@
-# VersiÃ³n 05 â€” AutomatizaciÃ³n con Newman
+# Versión 05 — Automatización con Newman
 
 **Semana:** 5
-**SesiÃ³n:** NÂ° 5
+**Sesión:** N° 5
 **Rama:** `version/05`
 **Nivel:** Intermedio
 
 ## Objetivo
 
-Automatizar la colecciÃ³n de integraciÃ³n con Newman y publicar un reporte reproducible para la entrega y la integraciÃ³n continua.
+Automatizar la colección de integración con Newman y publicar un reporte reproducible para la entrega y la integración continua.
 
-## Contenido del sÃ­labo cubierto
+## Contenido del sílabo cubierto
 
-- EjecuciÃ³n de colecciones desde la lÃ­nea de comandos.
+- Ejecución de colecciones desde la línea de comandos.
 - Reportes `cli` y `json`.
-- CÃ³digos de salida y automatizaciÃ³n en CI.
+- Códigos de salida y automatización en CI.
 - Variables de entorno y URL base.
 
-## QuÃ© incluye esta rama
+## Qué incluye esta rama
 
 - Todo lo de `version/04`.
 - Script `postman/run-newman.ps1` con reporte en `target/newman-report.json`.
-- DocumentaciÃ³n de la ejecuciÃ³n manual en Postman y automatizada con Newman.
+- Documentación de la ejecución manual en Postman y automatizada con Newman.
 
 ## Comandos
 
-### AplicaciÃ³n en marcha
+### Aplicación en marcha
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-### ColecciÃ³n con Newman
+### Colección con Newman
 
 ```powershell
 .\postman\run-newman.ps1
 ```
 
-### EjecuciÃ³n directa
+### Ejecución directa
 
 ```powershell
 newman run postman\CodeLab.postman_collection.json --reporters "cli,json" --reporter-json-export target\newman-report.json
@@ -48,6 +48,6 @@ newman run postman\CodeLab.postman_collection.json --reporters "cli,json" --repo
 - [x] El reporte `target/newman-report.json` se genera correctamente.
 - [x] La suite JUnit se mantiene en **57 pruebas** en verde.
 
-## Siguiente versiÃ³n
+## Siguiente versión
 
 `version/06` incorpora las pruebas funcionales con Selenium IDE.
