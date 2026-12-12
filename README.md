@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 04 â€” Pruebas de integraciÃ³n y Postman (semana 4).**
-> Validar la integraciÃ³n entre controladores, servicios y vistas con pruebas HTTP y una colecciÃ³n de Postman ejecutable.
+> **VersiÃ³n 05 â€” AutomatizaciÃ³n con Newman (semana 5).**
+> Automatizar la colecciÃ³n de integraciÃ³n con Newman y publicar un reporte reproducible para la entrega y la integraciÃ³n continua.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,11 +9,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/03`.
-- `CatalogoIntegracionTest` con 13 pruebas de pÃ¡ginas, filtros, bÃºsqueda y detalle.
-- `ContactoIntegracionTest` con 6 pruebas de formulario, validaciÃ³n y normalizaciÃ³n.
-- `TareaIntegracionTest` con 5 pruebas de creaciÃ³n, estado y borrado.
-- ColecciÃ³n `postman/CodeLab.postman_collection.json` con 8 peticiones.
+- Todo lo de `version/04`.
+- Script `postman/run-newman.ps1` con reporte en `target/newman-report.json`.
+- DocumentaciÃ³n de la ejecuciÃ³n manual en Postman y automatizada con Newman.
 
 ## Niveles de prueba
 
@@ -22,8 +20,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | Arranque | JUnit 5 + Spring Boot Test | Contexto de la aplicaciÃ³n y endpoint de ejemplo | `.\mvnw.cmd test` |
 | Unitarias | JUnit 5 + Mockito | Servicios de cursos, tareas y contacto | `.\mvnw.cmd test` |
 | IntegraciÃ³n | Spring Boot Test + HttpClient | CatÃ¡logo, contacto y tareas | `.\mvnw.cmd test` |
+| Newman | Postman + Newman | 8 peticiones y 22 aserciones | `.\postman\run-newman.ps1` |
 
-La suite de esta rama suma **57 pruebas JUnit** en verde. Consulta `docs/versions/04-integracion-postman.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **57 pruebas JUnit** en verde. Consulta `docs/versions/05-newman.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -57,21 +56,27 @@ Abre `http://localhost:8080`.
 
 ## Comandos de esta versiÃ³n
 
-### Suite JUnit de unidad e integraciÃ³n
-
-```powershell
-.\mvnw.cmd test
-```
-
-### AplicaciÃ³n para ejecutar Postman
+### AplicaciÃ³n en marcha
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
+### ColecciÃ³n con Newman
+
+```powershell
+.\postman\run-newman.ps1
+```
+
+### EjecuciÃ³n directa
+
+```powershell
+newman run postman\CodeLab.postman_collection.json --reporters "cli,json" --reporter-json-export target\newman-report.json
+```
+
 ## DocumentaciÃ³n
 
-- `docs/versions/04-integracion-postman.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/05-newman.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
