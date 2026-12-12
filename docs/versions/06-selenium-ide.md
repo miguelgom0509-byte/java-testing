@@ -1,30 +1,30 @@
-# VersiÃ³n 06 â€” Pruebas funcionales con Selenium IDE
+# Versión 06 — Pruebas funcionales con Selenium IDE
 
 **Semana:** 6
-**SesiÃ³n:** NÂ° 6
+**Sesión:** N° 6
 **Rama:** `version/06`
 **Nivel:** Intermedio
 
 ## Objetivo
 
-Grabar y ejecutar un recorrido funcional con Selenium IDE antes de programar la misma lÃ³gica con WebDriver.
+Grabar y ejecutar un recorrido funcional con Selenium IDE antes de programar la misma lógica con WebDriver.
 
-## Contenido del sÃ­labo cubierto
+## Contenido del sílabo cubierto
 
 - Pruebas funcionales y pruebas de interfaz.
-- GrabaciÃ³n, reproducciÃ³n y ediciÃ³n de scripts.
+- Grabación, reproducción y edición de scripts.
 - Selenium IDE y proyectos `.side`.
-- Del script grabado al cÃ³digo mantenible.
+- Del script grabado al código mantenible.
 
-## QuÃ© incluye esta rama
+## Qué incluye esta rama
 
 - Todo lo de `version/05`.
-- Proyecto `selenium-ide/codelab.side` con el recorrido de inicio, catÃ¡logo y detalle.
-- GuÃ­a de uso de Selenium IDE y relaciÃ³n con la suite WebDriver.
+- Proyecto `selenium-ide/codelab.side` con el recorrido de inicio, catálogo y detalle.
+- Guía de uso de Selenium IDE y relación con la suite WebDriver.
 
 ## Comandos
 
-### AplicaciÃ³n en marcha
+### Aplicación en marcha
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -33,15 +33,15 @@ Grabar y ejecutar un recorrido funcional con Selenium IDE antes de programar la 
 ### Abrir Selenium IDE
 
 ```powershell
-Abrir selenium-ide/codelab.side en la extensiÃ³n Selenium IDE
+Abrir selenium-ide/codelab.side en la extensión Selenium IDE
 ```
 
 ## Evidencia para la entrega
 
 - [x] El proyecto `.side` se abre en Selenium IDE.
-- [x] El recorrido valida inicio, catÃ¡logo y detalle de un curso.
+- [x] El recorrido valida inicio, catálogo y detalle de un curso.
 - [x] La suite JUnit y Newman se mantienen sin cambios.
 
-## Siguiente versiÃ³n
+## Siguiente versión
 
 `version/07` implementa el mismo recorrido con Selenium WebDriver y cross browser.
