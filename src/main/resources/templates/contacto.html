@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Contacto · CodeLab', 'Contacta con CodeLab para resolver dudas sobre los cursos de programación, la ruta de aprendizaje o el proyecto práctico.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Contacto · CodeLab', 'Envíanos un mensaje y te orientamos sobre los cursos, la ruta o el proyecto práctico.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -9,32 +9,24 @@
 
 <main id="contenido">
 
-	<section class="pagina-hero" aria-labelledby="titulo-contacto">
-		<div class="pagina-hero-interna">
-			<nav class="migas migas-claras" aria-label="Ruta de navegación">
+	<section class="pagina-cabecera">
+		<div class="contenedor">
+			<nav class="migas" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
 				<span>Contacto</span>
 			</nav>
-			<p class="seccion-etiqueta">Contacto</p>
-			<h1 id="titulo-contacto">Hablemos</h1>
-			<p class="pagina-hero-texto">
-				¿Dudas sobre un curso, una ruta o el proyecto? Escríbenos y te respondemos.
-			</p>
-			<ul class="hero-metricas pagina-metricas" aria-label="Compromisos de respuesta">
-				<li><strong>&lt; 24 h</strong><span>respuesta</span></li>
-				<li><strong>100%</strong><span>gratuito</span></li>
-				<li><strong>1:1</strong><span>orientación</span></li>
-			</ul>
+			<p class="etiqueta">Contacto</p>
+			<h1>Hablemos</h1>
+			<p class="pagina-texto">¿Dudas sobre un curso o por dónde empezar? Escríbenos y te orientamos.</p>
 		</div>
 	</section>
 
-	<section class="contacto" aria-labelledby="titulo-formulario">
-		<div class="contacto-interna">
-			<div class="contacto-principal">
-				<p class="seccion-etiqueta">Escríbenos</p>
-				<h2 id="titulo-formulario">Envíanos un mensaje</h2>
-				<p class="contacto-intro">Cuéntanos qué quieres aprender y te orientamos hacia el curso o la ruta que mejor encaje contigo.</p>
+	<section class="seccion">
+		<div class="contenedor contacto-grid">
+			<div>
+				<h2>Envíanos un mensaje</h2>
+				<p class="seccion-texto">Cuéntanos qué quieres aprender y te orientamos hacia el curso o la ruta que mejor encaje contigo.</p>
 
 				<div class="alerta exito" id="mensaje-exito" role="status"
 					th:if="${mensaje}" th:text="${mensaje}"></div>
@@ -66,60 +58,26 @@
 							<span class="campo-ayuda">Mínimo 10 caracteres</span>
 						</div>
 						<textarea id="mensaje" name="mensaje" rows="7" maxlength="1000" required
-							placeholder="¿Qué te gustaría aprender? Cuéntanos tu objetivo y tu experiencia previa."
-							th:text="${mensaje}"></textarea>
+							placeholder="¿Qué te gustaría aprender?" th:text="${mensaje}"></textarea>
 					</div>
 
-					<div class="contacto-form-pie">
-						<button id="btn-enviar" type="submit" class="btn btn-primario btn-grande">
-							Enviar mensaje
-						</button>
-						<p>Al enviar, aceptas que te respondamos por correo. Sin spam.</p>
-					</div>
+					<button id="btn-enviar" type="submit" class="btn btn-primario">Enviar mensaje</button>
 				</form>
 			</div>
 
-			<aside class="contacto-lateral" aria-label="Información de contacto">
-				<div class="lateral-card">
-					<h3>Datos de contacto</h3>
-					<ul class="contacto-datos">
-						<li>
-							<span aria-hidden="true">✉️</span>
-							<a href="mailto:hola@codelab.dev">hola@codelab.dev</a>
-						</li>
-						<li>
-							<span aria-hidden="true">🕘</span>
-							<span>Lunes a viernes, 9:00–18:00</span>
-						</li>
-						<li>
-							<span aria-hidden="true">🌎</span>
-							<span>Respuesta en menos de 24 h</span>
-						</li>
+			<aside class="detalle-lateral">
+				<div class="panel">
+					<h2>Datos de contacto</h2>
+					<ul class="lista-datos">
+						<li><span aria-hidden="true">✉️</span> <a href="mailto:hola@codelab.dev">hola@codelab.dev</a></li>
+						<li><span aria-hidden="true">🕘</span> Lunes a viernes, 9:00–18:00</li>
+						<li><span aria-hidden="true">🌎</span> Respuesta en menos de 24 h</li>
 					</ul>
 				</div>
-
-				<div class="lateral-card">
-					<h3>Antes de escribir</h3>
-					<div class="faq">
-						<details>
-							<summary>¿Los cursos tienen coste?</summary>
-							<p>No. Todo el contenido es gratuito y puedes avanzar a tu ritmo.</p>
-						</details>
-						<details>
-							<summary>¿Necesito experiencia previa?</summary>
-							<p>Depende del curso. Los de nivel principiante empiezan desde cero.</p>
-						</details>
-						<details>
-							<summary>¿Recibo un certificado?</summary>
-							<p>Sí, al completar el proyecto final del curso.</p>
-						</details>
-					</div>
-				</div>
-
-				<div class="lateral-card lateral-oscura">
-					<p class="lateral-etiqueta">¿Prefieres explorar?</p>
+				<div class="panel panel-acento">
+					<h2>¿Prefieres explorar?</h2>
 					<p>Consulta el catálogo completo y empieza por el curso que más te motive.</p>
-					<a class="btn btn-claro btn-bloque" th:href="@{/cursos}">Ver cursos</a>
+					<a class="btn btn-primario" th:href="@{/cursos}">Ver cursos</a>
 				</div>
 			</aside>
 		</div>

@@ -7,16 +7,20 @@ import org.springframework.web.bind.annotation.GetMapping;
 import com.example.javatesting.curso.CursoService;
 import com.example.javatesting.tarea.TareaService;
 
+/**
+ * Semana 3: la portada incorpora el gestor de tareas y el catálogo sigue
+ * usando el servicio. El formulario de contacto ya valida y guarda mensajes.
+ */
 @Controller
 public class PaginaController {
 
-	private final TareaService tareaService;
-
 	private final CursoService cursoService;
 
-	public PaginaController(TareaService tareaService, CursoService cursoService) {
-		this.tareaService = tareaService;
+	private final TareaService tareaService;
+
+	public PaginaController(CursoService cursoService, TareaService tareaService) {
 		this.cursoService = cursoService;
+		this.tareaService = tareaService;
 	}
 
 	@GetMapping("/")
@@ -25,18 +29,6 @@ public class PaginaController {
 		model.addAttribute("cursos", cursoService.destacados());
 		model.addAttribute("estadisticas", cursoService.estadisticas());
 		return "index";
-	}
-
-	@GetMapping("/ruta")
-	public String ruta(Model model) {
-		model.addAttribute("estadisticas", cursoService.estadisticas());
-		return "ruta";
-	}
-
-	@GetMapping("/acerca")
-	public String acerca(Model model) {
-		model.addAttribute("estadisticas", cursoService.estadisticas());
-		return "acerca";
 	}
 
 }

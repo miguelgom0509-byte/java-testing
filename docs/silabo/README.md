@@ -8,8 +8,8 @@ Este documento relaciona las **16 semanas de contenido** del sílabo (sesiones N
 |---|---|---|---|---|
 | 1 | N° 1 | Fundamentos y diseño de pruebas | `version/01` | Aplicación CodeLab completa con interfaz profesional, catálogo, detalle, ruta, acerca, contacto, 404 y gestor de tareas. |
 | 2 | N° 2 | Diseño de pruebas unitarias | `version/02` | `CursoServiceTest` con 15 pruebas sobre listado, búsqueda, filtros, estadísticas y coherencia del temario. |
-| 3 | N° 3 | JUnit 5 y Mockito | `version/03` | `TareaServiceTest` con 6 pruebas de creación, validación, cambio de estado y borrado. |
-| 4 | N° 4 | Pruebas de integración y Postman | `version/04` | `CatalogoIntegracionTest` con 13 pruebas de páginas, filtros, búsqueda y detalle. |
+| 3 | N° 3 | JUnit 5 y Mockito | `version/03` | Gestor de tareas y formulario de contacto; `TareaServiceTest` (6) y `ContactoServiceTest` (10) con JUnit 5 y Mockito. |
+| 4 | N° 4 | Pruebas de integración y Postman | `version/04` | Aplicación completa con ruta, acerca y 404; `CatalogoIntegracionTest` con 13 pruebas de páginas, filtros, búsqueda y detalle. |
 | 5 | N° 5 | Automatización con Newman | `version/05` | Script `postman/run-newman.ps1` con reporte en `target/newman-report.json`. |
 | 6 | N° 6 | Pruebas funcionales con Selenium IDE | `version/06` | Proyecto `selenium-ide/codelab.side` con el recorrido de inicio, catálogo y detalle. |
 | 7 | N° 7 | Selenium WebDriver y Cross Browser | `version/07` | Dependencia `selenium-java` y perfil Maven `e2e`. |
