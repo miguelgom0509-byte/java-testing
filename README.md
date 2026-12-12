@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 10 â€” Localizadores avanzados (semana 10).**
-> Resolver localizadores avanzados para el pie de pÃ¡gina, el menÃº responsive y el estado activo de la navegaciÃ³n.
+> **VersiÃ³n 11 â€” SincronizaciÃ³n y esperas (semana 11).**
+> Sincronizar la suite con esperas explÃ­citas y condiciones para eliminar esperas fijas y reducir pruebas inestables.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,8 +9,8 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/09`.
-- `NavegacionE2EIT` con 3 pruebas: pie de pÃ¡gina, menÃº mÃ³vil y secciÃ³n activa.
+- Todo lo de `version/10`.
+- `EsperasE2EIT` con 3 pruebas: confirmaciÃ³n de contacto, cambio de estado de una tarea y resultados de bÃºsqueda.
 
 ## Niveles de prueba
 
@@ -23,7 +23,7 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | Selenium IDE | Selenium IDE | Recorrido funcional grabado | `Abrir `selenium-ide/codelab.side`` |
 | E2E | Selenium 4 | Chrome, Edge y Firefox | `.\mvnw.cmd clean verify -Pe2e` |
 
-La suite de esta rama suma **73 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/10-localizadores-avanzados.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **76 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/11-esperas.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -65,7 +65,7 @@ Abre `http://localhost:8080`.
 
 ## DocumentaciÃ³n
 
-- `docs/versions/10-localizadores-avanzados.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/11-esperas.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
