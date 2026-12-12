@@ -1,28 +1,28 @@
-# VersiÃ³n 01 â€” Fundamentos y diseÃ±o de pruebas
+# Versión 01 — Fundamentos y diseño de pruebas
 
 **Semana:** 1
-**SesiÃ³n:** NÂ° 1
+**Sesión:** N° 1
 **Rama:** `version/01`
-**Nivel:** BÃ¡sico
+**Nivel:** Básico
 
 ## Objetivo
 
-Construir la base de la aplicaciÃ³n CodeLab y establecer el lenguaje comÃºn de calidad: tipos de prueba, criterios de aceptaciÃ³n, diseÃ±o de casos y primeras pruebas de arranque.
+Construir la base de la aplicación CodeLab y establecer el lenguaje común de calidad: tipos de prueba, criterios de aceptación, diseño de casos y primeras pruebas de arranque.
 
-## Contenido del sÃ­labo cubierto
+## Contenido del sílabo cubierto
 
-- IntroducciÃ³n a QA, QC y testing.
-- Tipos de prueba y pirÃ¡mide de automatizaciÃ³n.
-- Criterios de aceptaciÃ³n y diseÃ±o de casos de prueba.
-- Particiones de equivalencia y valores lÃ­mite.
+- Introducción a QA, QC y testing.
+- Tipos de prueba y pirámide de automatización.
+- Criterios de aceptación y diseño de casos de prueba.
+- Particiones de equivalencia y valores límite.
 - Pruebas de humo del contexto Spring Boot y del endpoint de ejemplo.
 
-## QuÃ© incluye esta rama
+## Qué incluye esta rama
 
-- AplicaciÃ³n CodeLab completa con interfaz profesional, catÃ¡logo, detalle, ruta, acerca, contacto, 404 y gestor de tareas.
+- Aplicación CodeLab completa con interfaz profesional, catálogo, detalle, ruta, acerca, contacto, 404 y gestor de tareas.
 - `JavaTestingApplicationTests`: verifica que el contexto de Spring Boot carga.
 - `HelloControllerTests`: verifica el endpoint `/api/hello`.
-- GuÃ­a de diseÃ±o de casos de prueba y criterios de aceptaciÃ³n.
+- Guía de diseño de casos de prueba y criterios de aceptación.
 
 ## Comandos
 
@@ -32,7 +32,7 @@ Construir la base de la aplicaciÃ³n CodeLab y establecer el lenguaje comÃºn 
 .\mvnw.cmd test
 ```
 
-### AplicaciÃ³n en marcha
+### Aplicación en marcha
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -41,9 +41,9 @@ Construir la base de la aplicaciÃ³n CodeLab y establecer el lenguaje comÃºn 
 ## Evidencia para la entrega
 
 - [x] `.\mvnw.cmd test` termina con `BUILD SUCCESS` y **2 pruebas** en verde.
-- [x] La aplicaciÃ³n abre en `http://localhost:8080` con todas las pÃ¡ginas.
-- [x] Los criterios de aceptaciÃ³n y los casos de prueba estÃ¡n documentados.
+- [x] La aplicación abre en `http://localhost:8080` con todas las páginas.
+- [x] Los criterios de aceptación y los casos de prueba están documentados.
 
-## Siguiente versiÃ³n
+## Siguiente versión
 
-`version/02` inicia el diseÃ±o de la suite unitaria sobre el catÃ¡logo.
+`version/02` inicia el diseño de la suite unitaria sobre el catálogo.

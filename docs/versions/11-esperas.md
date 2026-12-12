@@ -1,25 +1,25 @@
-# VersiÃ³n 11 â€” SincronizaciÃ³n y esperas
+# Versión 11 — Sincronización y esperas
 
 **Semana:** 11
-**SesiÃ³n:** NÂ° 11
+**Sesión:** N° 11
 **Rama:** `version/11`
 **Nivel:** Avanzado
 
 ## Objetivo
 
-Sincronizar la suite con esperas explÃ­citas y condiciones para eliminar esperas fijas y reducir pruebas inestables.
+Sincronizar la suite con esperas explícitas y condiciones para eliminar esperas fijas y reducir pruebas inestables.
 
-## Contenido del sÃ­labo cubierto
+## Contenido del sílabo cubierto
 
-- Esperas implÃ­citas, explÃ­citas y fluidas.
+- Esperas implícitas, explícitas y fluidas.
 - `WebDriverWait` y `ExpectedConditions`.
 - Condiciones personalizadas con lambdas.
-- Buenas prÃ¡cticas contra `Thread.sleep`.
+- Buenas prácticas contra `Thread.sleep`.
 
-## QuÃ© incluye esta rama
+## Qué incluye esta rama
 
 - Todo lo de `version/10`.
-- `EsperasE2EIT` con 3 pruebas: confirmaciÃ³n de contacto, cambio de estado de una tarea y resultados de bÃºsqueda.
+- `EsperasE2EIT` con 3 pruebas: confirmación de contacto, cambio de estado de una tarea y resultados de búsqueda.
 
 ## Comandos
 
@@ -33,8 +33,8 @@ Sincronizar la suite con esperas explÃ­citas y condiciones para eliminar esper
 
 - [x] La suite suma **76 pruebas** con navegador (57 JUnit + 19 E2E).
 - [x] Las pruebas esperan condiciones reales y no usan `Thread.sleep`.
-- [x] Los mensajes y estados dinÃ¡micos se detectan de forma estable.
+- [x] Los mensajes y estados dinámicos se detectan de forma estable.
 
-## Siguiente versiÃ³n
+## Siguiente versión
 
-`version/12` aÃ±ade manejo de excepciones y diagnÃ³stico de fallos.
+`version/12` añade manejo de excepciones y diagnóstico de fallos.
