@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 14 â€” TestNG y DataProvider (semana 14).**
-> Incorporar TestNG y `DataProvider` para ejecutar el mismo caso con varios conjuntos de datos, manteniendo separadas las suites de JUnit y TestNG.
+> **VersiÃ³n 15 â€” Pruebas con base de datos (semana 15).**
+> Automatizar pruebas contra una base de datos relacional con H2 en memoria, `JdbcTemplate` y SQL real: esquema, CRUD, restricciones y consultas.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,10 +9,10 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/13`.
-- Dependencia TestNG y perfil Maven `testng`.
-- Fuente `src/test/testng/java` aÃ±adida solo con el perfil.
-- `CatalogoDataProviderTest` con 13 ejecuciones: 6 slugs, 6 bÃºsquedas y 1 prueba de estadÃ­sticas.
+- Todo lo de `version/14`.
+- Dependencias de prueba `spring-jdbc` y `h2`.
+- `BaseDatosTest` con 6 pruebas: CRUD, restricciÃ³n `NOT NULL`, conteo y consulta filtrada.
+- Base H2 en memoria `jdbc:h2:mem:codelab_bd`, recreada antes de cada prueba.
 
 ## Niveles de prueba
 
@@ -26,8 +26,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | E2E | Selenium 4 | Chrome, Edge y Firefox | `.\mvnw.cmd clean verify -Pe2e` |
 | E2E con POM | Selenium 4 + Page Objects | Suite mantenible por pÃ¡gina | `.\mvnw.cmd clean verify -Pe2e` |
 | TestNG | TestNG + DataProvider | 13 ejecuciones parametrizadas | `.\mvnw.cmd test -Ptestng` |
+| Base de datos | H2 + JdbcTemplate | CRUD, restricciones y consultas | `.\mvnw.cmd test` |
 
-La suite de esta rama suma **75 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/14-testng.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **81 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/15-base-de-datos.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -61,10 +62,10 @@ Abre `http://localhost:8080`.
 
 ## Comandos de esta versiÃ³n
 
-### Suite JUnit + E2E
+### Suite JUnit + integraciÃ³n + BD
 
 ```powershell
-.\mvnw.cmd clean verify -Pe2e
+.\mvnw.cmd test
 ```
 
 ### Suite TestNG
@@ -73,9 +74,15 @@ Abre `http://localhost:8080`.
 .\mvnw.cmd test -Ptestng
 ```
 
+### Suite completa con navegador
+
+```powershell
+.\mvnw.cmd clean verify -Pe2e
+```
+
 ## DocumentaciÃ³n
 
-- `docs/versions/14-testng.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/15-base-de-datos.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
