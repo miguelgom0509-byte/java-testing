@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 06 â€” Pruebas funcionales con Selenium IDE (semana 6).**
-> Grabar y ejecutar un recorrido funcional con Selenium IDE antes de programar la misma lÃ³gica con WebDriver.
+> **VersiÃ³n 07 â€” Selenium WebDriver y Cross Browser (semana 7).**
+> Configurar Selenium WebDriver 4 y ejecutar el recorrido funcional en Chrome, Edge y Firefox, con drivers locales y modo headless para CI.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,9 +9,12 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/05`.
-- Proyecto `selenium-ide/codelab.side` con el recorrido de inicio, catÃ¡logo y detalle.
-- GuÃ­a de uso de Selenium IDE y relaciÃ³n con la suite WebDriver.
+- Todo lo de `version/06`.
+- Dependencia `selenium-java` y perfil Maven `e2e`.
+- Carpeta `driver/` con ChromeDriver, EdgeDriver y GeckoDriver.
+- `DriverFactory`: crea el navegador y resuelve drivers.
+- `E2EBase`: puerto aleatorio, esperas y diagnÃ³stico.
+- `CrossBrowserE2EIT`: 2 recorridos Ã— 3 navegadores = 6 ejecuciones.
 
 ## Niveles de prueba
 
@@ -22,8 +25,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | IntegraciÃ³n | Spring Boot Test + HttpClient | CatÃ¡logo, contacto y tareas | `.\mvnw.cmd test` |
 | Newman | Postman + Newman | 8 peticiones y 22 aserciones | `.\postman\run-newman.ps1` |
 | Selenium IDE | Selenium IDE | Recorrido funcional grabado | `Abrir `selenium-ide/codelab.side`` |
+| E2E | Selenium 4 | Chrome, Edge y Firefox | `.\mvnw.cmd clean verify -Pe2e` |
 
-La suite de esta rama suma **57 pruebas JUnit** en verde. Consulta `docs/versions/06-selenium-ide.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **63 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/07-webdriver-cross-browser.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -57,21 +61,27 @@ Abre `http://localhost:8080`.
 
 ## Comandos de esta versiÃ³n
 
-### AplicaciÃ³n en marcha
+### Suite completa con navegadores visibles
 
 ```powershell
-.\mvnw.cmd spring-boot:run
+.\mvnw.cmd clean verify -Pe2e
 ```
 
-### Abrir Selenium IDE
+### Modo headless para CI
 
 ```powershell
-Abrir selenium-ide/codelab.side en la extensiÃ³n Selenium IDE
+.\mvnw.cmd clean verify -Pe2e -Dheadless.e2e=true
+```
+
+### Forzar un navegador
+
+```powershell
+.\mvnw.cmd verify -Pe2e -Dnavegador.e2e=edge
 ```
 
 ## DocumentaciÃ³n
 
-- `docs/versions/06-selenium-ide.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/07-webdriver-cross-browser.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
