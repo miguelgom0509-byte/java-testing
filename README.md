@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 01 â€” Fundamentos y diseÃ±o de pruebas (semana 1).**
-> Construir la base de la aplicaciÃ³n CodeLab y establecer el lenguaje comÃºn de calidad: tipos de prueba, criterios de aceptaciÃ³n, diseÃ±o de casos y primeras pruebas de arranque.
+> **VersiÃ³n 02 â€” DiseÃ±o de pruebas unitarias (semana 2).**
+> DiseÃ±ar la suite unitaria del catÃ¡logo aplicando particiones de equivalencia, valores lÃ­mite y cobertura de caminos.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,18 +9,18 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- AplicaciÃ³n CodeLab completa con interfaz profesional, catÃ¡logo, detalle, ruta, acerca, contacto, 404 y gestor de tareas.
-- `JavaTestingApplicationTests`: verifica que el contexto de Spring Boot carga.
-- `HelloControllerTests`: verifica el endpoint `/api/hello`.
-- GuÃ­a de diseÃ±o de casos de prueba y criterios de aceptaciÃ³n.
+- Todo lo de `version/01`.
+- `CursoServiceTest` con 15 pruebas sobre listado, bÃºsqueda, filtros, estadÃ­sticas y coherencia del temario.
+- Casos vÃ¡lidos, invÃ¡lidos, lÃ­mites y combinaciones de bÃºsqueda con nivel.
 
 ## Niveles de prueba
 
 | Nivel | TecnologÃ­a | QuÃ© cubre | Comando |
 |---|---|---|---|
 | Arranque | JUnit 5 + Spring Boot Test | Contexto de la aplicaciÃ³n y endpoint de ejemplo | `.\mvnw.cmd test` |
+| Unitarias | JUnit 5 + Mockito | Servicios de cursos, tareas y contacto | `.\mvnw.cmd test` |
 
-La suite de esta rama suma **2 pruebas JUnit** en verde. Consulta `docs/versions/01-fundamentos.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **17 pruebas JUnit** en verde. Consulta `docs/versions/02-diseno-unitario.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -54,21 +54,15 @@ Abre `http://localhost:8080`.
 
 ## Comandos de esta versiÃ³n
 
-### Pruebas de arranque
+### Suite unitaria
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-### AplicaciÃ³n en marcha
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
 ## DocumentaciÃ³n
 
-- `docs/versions/01-fundamentos.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/02-diseno-unitario.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
