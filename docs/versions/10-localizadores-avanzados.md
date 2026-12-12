@@ -1,25 +1,25 @@
-# VersiÃ³n 10 â€” Localizadores avanzados
+# Versión 10 — Localizadores avanzados
 
 **Semana:** 10
-**SesiÃ³n:** NÂ° 10
+**Sesión:** N° 10
 **Rama:** `version/10`
 **Nivel:** Intermedio
 
 ## Objetivo
 
-Resolver localizadores avanzados para el pie de pÃ¡gina, el menÃº responsive y el estado activo de la navegaciÃ³n.
+Resolver localizadores avanzados para el pie de página, el menú responsive y el estado activo de la navegación.
 
-## Contenido del sÃ­labo cubierto
+## Contenido del sílabo cubierto
 
 - XPath con predicados y `normalize-space`.
 - Selectores CSS y `linkText`.
 - Elementos dentro de un contenedor.
-- Estados activos y menÃº responsive.
+- Estados activos y menú responsive.
 
-## QuÃ© incluye esta rama
+## Qué incluye esta rama
 
 - Todo lo de `version/09`.
-- `NavegacionE2EIT` con 3 pruebas: pie de pÃ¡gina, menÃº mÃ³vil y secciÃ³n activa.
+- `NavegacionE2EIT` con 3 pruebas: pie de página, menú móvil y sección activa.
 
 ## Comandos
 
@@ -32,9 +32,9 @@ Resolver localizadores avanzados para el pie de pÃ¡gina, el menÃº responsive
 ## Evidencia para la entrega
 
 - [x] La suite suma **73 pruebas** con navegador (57 JUnit + 16 E2E).
-- [x] Los enlaces del pie y del menÃº se localizan sin depender del orden.
-- [x] La secciÃ³n activa se valida en cursos, ruta y acerca.
+- [x] Los enlaces del pie y del menú se localizan sin depender del orden.
+- [x] La sección activa se valida en cursos, ruta y acerca.
 
-## Siguiente versiÃ³n
+## Siguiente versión
 
-`version/11` incorpora sincronizaciÃ³n y esperas explÃ­citas.
+`version/11` incorpora sincronización y esperas explícitas.

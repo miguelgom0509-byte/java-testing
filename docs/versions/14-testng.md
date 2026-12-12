@@ -1,7 +1,7 @@
-# VersiÃ³n 14 â€” TestNG y DataProvider
+# Versión 14 — TestNG y DataProvider
 
 **Semana:** 14
-**SesiÃ³n:** NÂ° 14
+**Sesión:** N° 14
 **Rama:** `version/14`
 **Nivel:** Avanzado
 
@@ -9,19 +9,19 @@
 
 Incorporar TestNG y `DataProvider` para ejecutar el mismo caso con varios conjuntos de datos, manteniendo separadas las suites de JUnit y TestNG.
 
-## Contenido del sÃ­labo cubierto
+## Contenido del sílabo cubierto
 
-- IntroducciÃ³n a TestNG y diferencias con JUnit.
+- Introducción a TestNG y diferencias con JUnit.
 - Anotaciones `@BeforeClass` y `@Test`.
-- ParametrizaciÃ³n con `@DataProvider`.
-- Perfiles de Maven y ejecuciÃ³n selectiva.
+- Parametrización con `@DataProvider`.
+- Perfiles de Maven y ejecución selectiva.
 
-## QuÃ© incluye esta rama
+## Qué incluye esta rama
 
 - Todo lo de `version/13`.
 - Dependencia TestNG y perfil Maven `testng`.
-- Fuente `src/test/testng/java` aÃ±adida solo con el perfil.
-- `CatalogoDataProviderTest` con 13 ejecuciones: 6 slugs, 6 bÃºsquedas y 1 prueba de estadÃ­sticas.
+- Fuente `src/test/testng/java` añadida solo con el perfil.
+- `CatalogoDataProviderTest` con 13 ejecuciones: 6 slugs, 6 búsquedas y 1 prueba de estadísticas.
 
 ## Comandos
 
@@ -44,6 +44,6 @@ Incorporar TestNG y `DataProvider` para ejecutar el mismo caso con varios conjun
 - [x] Las pruebas usan `DataProvider` y no duplican el cuerpo del caso.
 - [x] La suite con navegador se mantiene en **75 pruebas**.
 
-## Siguiente versiÃ³n
+## Siguiente versión
 
-`version/15` aÃ±ade pruebas automatizadas con base de datos H2.
+`version/15` añade pruebas automatizadas con base de datos H2.
