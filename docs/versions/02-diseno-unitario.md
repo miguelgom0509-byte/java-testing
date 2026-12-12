@@ -1,26 +1,26 @@
-# VersiÃ³n 02 â€” DiseÃ±o de pruebas unitarias
+# Versión 02 — Diseño de pruebas unitarias
 
 **Semana:** 2
-**SesiÃ³n:** NÂ° 2
+**Sesión:** N° 2
 **Rama:** `version/02`
-**Nivel:** BÃ¡sico
+**Nivel:** Básico
 
 ## Objetivo
 
-DiseÃ±ar la suite unitaria del catÃ¡logo aplicando particiones de equivalencia, valores lÃ­mite y cobertura de caminos.
+Diseñar la suite unitaria del catálogo aplicando particiones de equivalencia, valores límite y cobertura de caminos.
 
-## Contenido del sÃ­labo cubierto
+## Contenido del sílabo cubierto
 
 - Caja negra y caja blanca.
-- Particiones de equivalencia y anÃ¡lisis de valores lÃ­mite.
+- Particiones de equivalencia y análisis de valores límite.
 - Cobertura de sentencias, decisiones y caminos.
-- DiseÃ±o de aserciones significativas.
+- Diseño de aserciones significativas.
 
-## QuÃ© incluye esta rama
+## Qué incluye esta rama
 
 - Todo lo de `version/01`.
-- `CursoServiceTest` con 15 pruebas sobre listado, bÃºsqueda, filtros, estadÃ­sticas y coherencia del temario.
-- Casos vÃ¡lidos, invÃ¡lidos, lÃ­mites y combinaciones de bÃºsqueda con nivel.
+- `CursoServiceTest` con 15 pruebas sobre listado, búsqueda, filtros, estadísticas y coherencia del temario.
+- Casos válidos, inválidos, límites y combinaciones de búsqueda con nivel.
 
 ## Comandos
 
@@ -33,9 +33,9 @@ DiseÃ±ar la suite unitaria del catÃ¡logo aplicando particiones de equivalenc
 ## Evidencia para la entrega
 
 - [x] ` .\mvnw.cmd test` termina con `BUILD SUCCESS` y **17 pruebas** en verde.
-- [x] Cada regla del catÃ¡logo tiene al menos un caso vÃ¡lido y uno invÃ¡lido.
-- [x] Las pruebas cubren bÃºsqueda por tÃ­tulo, tecnologÃ­a, instructor y mÃ³dulo.
+- [x] Cada regla del catálogo tiene al menos un caso válido y uno inválido.
+- [x] Las pruebas cubren búsqueda por título, tecnología, instructor y módulo.
 
-## Siguiente versiÃ³n
+## Siguiente versión
 
 `version/03` completa la suite unitaria con JUnit 5 y Mockito.
