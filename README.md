@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 08 â€” Elementos y localizadores (semana 8).**
-> Localizar y manipular los elementos del catÃ¡logo con id, name, CSS, XPath y linkText, verificando contenido y navegaciÃ³n.
+> **VersiÃ³n 09 â€” Interacciones con elementos web (semana 9).**
+> Automatizar interacciones completas: escribir, hacer clic, enviar formularios, leer estados y encadenar acciones sobre la interfaz.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,8 +9,8 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/07`.
-- `CatalogoE2EIT` con 5 pruebas: navegaciÃ³n, filtros, bÃºsqueda, temario, ruta, acerca y contacto.
+- Todo lo de `version/08`.
+- `TareasE2EIT` con 2 pruebas: flujo completo del gestor y error de tÃ­tulo vacÃ­o.
 
 ## Niveles de prueba
 
@@ -23,7 +23,7 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | Selenium IDE | Selenium IDE | Recorrido funcional grabado | `Abrir `selenium-ide/codelab.side`` |
 | E2E | Selenium 4 | Chrome, Edge y Firefox | `.\mvnw.cmd clean verify -Pe2e` |
 
-La suite de esta rama suma **68 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/08-elementos-localizadores.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **70 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/09-interacciones.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -65,7 +65,7 @@ Abre `http://localhost:8080`.
 
 ## DocumentaciÃ³n
 
-- `docs/versions/08-elementos-localizadores.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/09-interacciones.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
