@@ -1,29 +1,29 @@
-# Java Testing Â· CodeLab
+# Java Testing · CodeLab
 
-> **VersiÃ³n 08 â€” Elementos y localizadores (semana 8).**
-> Localizar y manipular los elementos del catÃ¡logo con id, name, CSS, XPath y linkText, verificando contenido y navegaciÃ³n.
+> **Versión 08 — Elementos y localizadores (semana 8).**
+> Localizar y manipular los elementos del catálogo con id, name, CSS, XPath y linkText, verificando contenido y navegación.
 
-CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
+CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración, E2E y de base de datos a lo largo de 16 semanas.
 
-La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, pÃ¡gina de contacto con validaciÃ³n y un **gestor de tareas** que funciona como objeto de prueba.
+La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
 
-## Alcance de esta versiÃ³n
+## Alcance de esta versión
 
 - Todo lo de `version/07`.
-- `CatalogoE2EIT` con 5 pruebas: navegaciÃ³n, filtros, bÃºsqueda, temario, ruta, acerca y contacto.
+- `CatalogoE2EIT` con 5 pruebas: navegación, filtros, búsqueda, temario, ruta, acerca y contacto.
 
 ## Niveles de prueba
 
-| Nivel | TecnologÃ­a | QuÃ© cubre | Comando |
+| Nivel | Tecnología | Qué cubre | Comando |
 |---|---|---|---|
-| Arranque | JUnit 5 + Spring Boot Test | Contexto de la aplicaciÃ³n y endpoint de ejemplo | `.\mvnw.cmd test` |
+| Arranque | JUnit 5 + Spring Boot Test | Contexto de la aplicación y endpoint de ejemplo | `.\mvnw.cmd test` |
 | Unitarias | JUnit 5 + Mockito | Servicios de cursos, tareas y contacto | `.\mvnw.cmd test` |
-| IntegraciÃ³n | Spring Boot Test + HttpClient | CatÃ¡logo, contacto y tareas | `.\mvnw.cmd test` |
+| Integración | Spring Boot Test + HttpClient | Catálogo, contacto y tareas | `.\mvnw.cmd test` |
 | Newman | Postman + Newman | 8 peticiones y 22 aserciones | `.\postman\run-newman.ps1` |
 | Selenium IDE | Selenium IDE | Recorrido funcional grabado | `Abrir `selenium-ide/codelab.side`` |
 | E2E | Selenium 4 | Chrome, Edge y Firefox | `.\mvnw.cmd clean verify -Pe2e` |
 
-La suite de esta rama suma **68 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/08-elementos-localizadores.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **68 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/08-elementos-localizadores.md` para el detalle y la relación con el sílabo.
 
 ## Requisitos
 
@@ -33,7 +33,7 @@ La suite de esta rama suma **68 pruebas con navegador** (JUnit + E2E) en verde. 
 - Chrome, Edge y Firefox para las pruebas E2E
 - Selenium IDE para la semana 6
 
-## CÃ³mo ejecutar la aplicaciÃ³n
+## Cómo ejecutar la aplicación
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -43,19 +43,19 @@ Abre `http://localhost:8080`.
 
 ### Endpoints
 
-- `GET /` â€” inicio con estadÃ­sticas, cursos destacados, ruta y gestor de tareas.
-- `GET /cursos` â€” catÃ¡logo completo; admite bÃºsqueda `?q=java` y filtro por nivel `?nivel=Principiante`.
-- `GET /cursos/{slug}` â€” detalle del curso con temario, instructor, requisitos, proyecto y cursos relacionados.
-- `GET /ruta` â€” ruta de aprendizaje en tres fases.
-- `GET /acerca` â€” informaciÃ³n de la academia, su misiÃ³n y su stack tecnolÃ³gico.
-- `GET /contacto` â€” formulario de contacto.
-- `POST /contacto` â€” valida y registra un mensaje (`nombre`, `email`, `mensaje`).
-- `POST /tareas` â€” crea una tarea (formulario `titulo`).
-- `POST /tareas/{id}/completar` â€” alterna el estado de una tarea.
-- `POST /tareas/{id}/eliminar` â€” elimina una tarea.
-- `GET /api/hello` â€” endpoint de ejemplo.
+- `GET /` — inicio con estadísticas, cursos destacados, ruta y gestor de tareas.
+- `GET /cursos` — catálogo completo; admite búsqueda `?q=java` y filtro por nivel `?nivel=Principiante`.
+- `GET /cursos/{slug}` — detalle del curso con temario, instructor, requisitos, proyecto y cursos relacionados.
+- `GET /ruta` — ruta de aprendizaje en tres fases.
+- `GET /acerca` — información de la academia, su misión y su stack tecnológico.
+- `GET /contacto` — formulario de contacto.
+- `POST /contacto` — valida y registra un mensaje (`nombre`, `email`, `mensaje`).
+- `POST /tareas` — crea una tarea (formulario `titulo`).
+- `POST /tareas/{id}/completar` — alterna el estado de una tarea.
+- `POST /tareas/{id}/eliminar` — elimina una tarea.
+- `GET /api/hello` — endpoint de ejemplo.
 
-## Comandos de esta versiÃ³n
+## Comandos de esta versión
 
 ### Suite completa con navegador
 
@@ -63,39 +63,39 @@ Abre `http://localhost:8080`.
 .\mvnw.cmd clean verify -Pe2e
 ```
 
-## DocumentaciÃ³n
+## Documentación
 
-- `docs/versions/08-elementos-localizadores.md` â€” alcance, comandos y checklist de esta semana.
-- `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
+- `docs/versions/08-elementos-localizadores.md` — alcance, comandos y checklist de esta semana.
+- `docs/silabo/README.md` — mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
 
 | Semana | Tema | Rama |
 |---|---|---|
-| 1 | Fundamentos y diseÃ±o de pruebas | `version/01` |
-| 2 | DiseÃ±o de pruebas unitarias | `version/02` |
+| 1 | Fundamentos y diseño de pruebas | `version/01` |
+| 2 | Diseño de pruebas unitarias | `version/02` |
 | 3 | JUnit 5 y Mockito | `version/03` |
-| 4 | Pruebas de integraciÃ³n y Postman | `version/04` |
-| 5 | AutomatizaciÃ³n con Newman | `version/05` |
+| 4 | Pruebas de integración y Postman | `version/04` |
+| 5 | Automatización con Newman | `version/05` |
 | 6 | Pruebas funcionales con Selenium IDE | `version/06` |
 | 7 | Selenium WebDriver y Cross Browser | `version/07` |
 | 8 | Elementos y localizadores | `version/08` |
 | 9 | Interacciones con elementos web | `version/09` |
 | 10 | Localizadores avanzados | `version/10` |
-| 11 | SincronizaciÃ³n y esperas | `version/11` |
-| 12 | Manejo de excepciones y diagnÃ³stico | `version/12` |
+| 11 | Sincronización y esperas | `version/11` |
+| 12 | Manejo de excepciones y diagnóstico | `version/12` |
 | 13 | Page Object Model | `version/13` |
 | 14 | TestNG y DataProvider | `version/14` |
 | 15 | Pruebas con base de datos | `version/15` |
 | 16 | Proyecto final | `version/16` |
 
-Cada rama es acumulativa y conserva las pruebas y la documentaciÃ³n de las semanas anteriores. La rama `main` integra la entrega final.
+Cada rama es acumulativa y conserva las pruebas y la documentación de las semanas anteriores. La rama `main` integra la entrega final.
 
-## TecnologÃ­as
+## Tecnologías
 
 - Java 21
 - Spring Boot 4.2 (Web MVC + Thymeleaf)
 - JUnit 5, Mockito y AssertJ
 - Selenium 4, TestNG y H2 en las versiones que los incorporan
 - Maven Wrapper incluido
-- Postman y Newman para la integraciÃ³n
+- Postman y Newman para la integración
