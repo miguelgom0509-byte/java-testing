@@ -1,27 +1,27 @@
 # Sílabo de Pruebas de Software y versiones del proyecto
 
-Este documento relaciona las **16 semanas de contenido** del sílabo (sesiones N° 1 a N° 16) con las ramas y versiones del repositorio. La socialización del sílabo y el ingreso de notas son hitos administrativos y se gestionan fuera de estas 16 semanas.
+Este documento relaciona las **16 semanas de contenido** del sílabo (sesiones N° 1 a N° 16) con las 16 ramas semanales del repositorio. La socialización del sílabo y el ingreso de notas son hitos administrativos y se gestionan fuera de estas 16 semanas.
 
 ## Mapa de semanas, sesiones y ramas
 
-| Semana | Sesión | Tema principal | Rama / versión | Evidencia en el repositorio |
+| Semana | Sesión | Tema principal | Rama | Evidencia principal |
 |---|---|---|---|---|
-| 1 | N° 1 | Fundamentos y diseño de pruebas automatizadas | `version/01-fundamentos` | Casos de prueba y criterios de aceptación |
-| 2 | N° 2 | Diseño de pruebas unitarias (caja blanca y cobertura) | `version/01-fundamentos` | Pruebas de `CursoService`, `TareaService` y `ContactoService` |
-| 3 | N° 3 | Desarrollo de pruebas unitarias con JUnit | `version/01-fundamentos` | `src/test/java/**/*ServiceTest.java` |
-| 4 | N° 4 | Diseño de pruebas de integración y Postman | `version/02-integracion` | `src/test/java/**/*IntegracionTest.java`, `postman/` |
-| 5 | N° 5 | Automatización de integración con Newman | `version/02-integracion` | `postman/run-newman.ps1` |
-| 6 | N° 6 | Pruebas funcionales y Selenium IDE | `version/03-selenium` | `docs/versions/03-selenium.md` |
-| 7 | N° 7 | Selenium WebDriver y Cross Browser | `version/03-selenium` | `DriverFactory`, `CrossBrowserE2EIT` |
-| 8 | N° 8 | Manejo de elementos y localizadores | `version/03-selenium` | `CatalogoE2EIT` |
-| 9 | N° 9 | Interacciones con elementos web | `version/03-selenium` | `NavegacionE2EIT`, `TareasE2EIT` |
-| 10 | N° 10 | Localizadores avanzados y Select | `version/03-selenium` | XPath, CSS y localizadores relativos en la suite E2E |
-| 11 | N° 11 | Sincronización y esperas | `version/03-selenium` | `WebDriverWait` y `ExpectedConditions` |
-| 12 | N° 12 | Manejo de excepciones | `version/03-selenium` | Diagnóstico con captura y HTML en `E2EBase` |
-| 13 | N° 13 | Patrón Page Object Model | `version/04-pom` | `src/test/java/**/e2e/pages/` |
-| 14 | N° 14 | TestNG y DataProvider | `version/05-testng` | `src/test/testng/java/` y perfil Maven `testng` |
-| 15 | N° 15 | Pruebas automatizadas con base de datos | `version/06-bd` | `BaseDatosTest` con H2 |
-| 16 | N° 16 | Proyecto final | `version/07-proyecto-final` y `main` | Suite completa y aplicación integrada |
+| 1 | N° 1 | Fundamentos y diseño de pruebas | `version/01` | Aplicación CodeLab completa con interfaz profesional, catálogo, detalle, ruta, acerca, contacto, 404 y gestor de tareas. |
+| 2 | N° 2 | Diseño de pruebas unitarias | `version/02` | `CursoServiceTest` con 15 pruebas sobre listado, búsqueda, filtros, estadísticas y coherencia del temario. |
+| 3 | N° 3 | JUnit 5 y Mockito | `version/03` | `TareaServiceTest` con 6 pruebas de creación, validación, cambio de estado y borrado. |
+| 4 | N° 4 | Pruebas de integración y Postman | `version/04` | `CatalogoIntegracionTest` con 13 pruebas de páginas, filtros, búsqueda y detalle. |
+| 5 | N° 5 | Automatización con Newman | `version/05` | Script `postman/run-newman.ps1` con reporte en `target/newman-report.json`. |
+| 6 | N° 6 | Pruebas funcionales con Selenium IDE | `version/06` | Proyecto `selenium-ide/codelab.side` con el recorrido de inicio, catálogo y detalle. |
+| 7 | N° 7 | Selenium WebDriver y Cross Browser | `version/07` | Dependencia `selenium-java` y perfil Maven `e2e`. |
+| 8 | N° 8 | Elementos y localizadores | `version/08` | `CatalogoE2EIT` con 5 pruebas: navegación, filtros, búsqueda, temario, ruta, acerca y contacto. |
+| 9 | N° 9 | Interacciones con elementos web | `version/09` | `TareasE2EIT` con 2 pruebas: flujo completo del gestor y error de título vacío. |
+| 10 | N° 10 | Localizadores avanzados | `version/10` | `NavegacionE2EIT` con 3 pruebas: pie de página, menú móvil y sección activa. |
+| 11 | N° 11 | Sincronización y esperas | `version/11` | `EsperasE2EIT` con 3 pruebas: confirmación de contacto, cambio de estado de una tarea y resultados de búsqueda. |
+| 12 | N° 12 | Manejo de excepciones y diagnóstico | `version/12` | `ErroresE2EIT` con 3 pruebas: errores de contacto, página 404 y título vacío. |
+| 13 | N° 13 | Page Object Model | `version/13` | Paquete `e2e/pages/` con `PaginaBase`, `InicioPage`, `CatalogoPage`, `CursoDetallePage`, `ContactoPage`, `RutaPage`, `AcercaPage`, `Pagina404Page` y `TareasPage`. |
+| 14 | N° 14 | TestNG y DataProvider | `version/14` | Dependencia TestNG y perfil Maven `testng`. |
+| 15 | N° 15 | Pruebas con base de datos | `version/15` | Dependencias de prueba `spring-jdbc` y `h2`. |
+| 16 | N° 16 | Proyecto final | `version/16` | `ProyectoFinalE2EIT`: un estudiante busca un curso, abre su temario, envía una solicitud de contacto y usa el gestor de tareas. |
 
 ## Hitos administrativos
 
@@ -32,11 +32,11 @@ Este documento relaciona las **16 semanas de contenido** del sílabo (sesiones N
 
 ```powershell
 git branch -a
-git checkout version/01-fundamentos
+git checkout version/01
 .\mvnw.cmd test
 ```
 
-Cada rama tiene su propio `docs/versions/XX-*.md` con el alcance, los comandos y la lista de verificación.
+Cada rama tiene su propio `docs/versions/XX-*.md` con el alcance, los comandos y la lista de verificación. Las ramas son acumulativas: `version/16` contiene todo el proyecto y `main` integra la entrega final.
 
 ## Criterios de entrega
 

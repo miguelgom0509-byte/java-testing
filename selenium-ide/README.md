@@ -1,6 +1,6 @@
 # Selenium IDE — sesión N° 6
 
-Este proyecto de Selenium IDE reproduce un recorrido funcional básico sobre CodeLab.
+Este proyecto de Selenium IDE reproduce un recorrido funcional básico sobre CodeLab. Es el punto de partida de las pruebas E2E que se programan con WebDriver a partir de la semana 7.
 
 ## Cómo usarlo
 
@@ -25,4 +25,4 @@ Este proyecto de Selenium IDE reproduce un recorrido funcional básico sobre Cod
 ## Relación con el sílabo
 
 - Semana 6 · Sesión N° 6: introducción a las pruebas funcionales, Selenium IDE y creación de scripts.
-- La misma lógica se implementa con Selenium WebDriver en la suite `e2e` de esta rama.
+- La misma lógica se implementa con Selenium WebDriver a partir de `version/07`.

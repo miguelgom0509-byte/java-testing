@@ -1,6 +1,6 @@
-# Pruebas de integración con Postman y Newman
+# Pruebas de integración con Postman y Newman — semana 5
 
-Esta carpeta contiene la colección de integración de la versión 02 (semanas 4 y 5 del sílabo).
+Esta carpeta contiene la colección de integración creada en la semana 4 y su automatización con Newman en la semana 5.
 
 ## Requisitos
 
