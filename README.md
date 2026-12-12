@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 07 â€” Selenium WebDriver y Cross Browser (semana 7).**
-> Configurar Selenium WebDriver 4 y ejecutar el recorrido funcional en Chrome, Edge y Firefox, con drivers locales y modo headless para CI.
+> **VersiÃ³n 08 â€” Elementos y localizadores (semana 8).**
+> Localizar y manipular los elementos del catÃ¡logo con id, name, CSS, XPath y linkText, verificando contenido y navegaciÃ³n.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,12 +9,8 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/06`.
-- Dependencia `selenium-java` y perfil Maven `e2e`.
-- Carpeta `driver/` con ChromeDriver, EdgeDriver y GeckoDriver.
-- `DriverFactory`: crea el navegador y resuelve drivers.
-- `E2EBase`: puerto aleatorio, esperas y diagnÃ³stico.
-- `CrossBrowserE2EIT`: 2 recorridos Ã— 3 navegadores = 6 ejecuciones.
+- Todo lo de `version/07`.
+- `CatalogoE2EIT` con 5 pruebas: navegaciÃ³n, filtros, bÃºsqueda, temario, ruta, acerca y contacto.
 
 ## Niveles de prueba
 
@@ -27,7 +23,7 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | Selenium IDE | Selenium IDE | Recorrido funcional grabado | `Abrir `selenium-ide/codelab.side`` |
 | E2E | Selenium 4 | Chrome, Edge y Firefox | `.\mvnw.cmd clean verify -Pe2e` |
 
-La suite de esta rama suma **63 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/07-webdriver-cross-browser.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **68 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/08-elementos-localizadores.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -61,27 +57,15 @@ Abre `http://localhost:8080`.
 
 ## Comandos de esta versiÃ³n
 
-### Suite completa con navegadores visibles
+### Suite completa con navegador
 
 ```powershell
 .\mvnw.cmd clean verify -Pe2e
 ```
 
-### Modo headless para CI
-
-```powershell
-.\mvnw.cmd clean verify -Pe2e -Dheadless.e2e=true
-```
-
-### Forzar un navegador
-
-```powershell
-.\mvnw.cmd verify -Pe2e -Dnavegador.e2e=edge
-```
-
 ## DocumentaciÃ³n
 
-- `docs/versions/07-webdriver-cross-browser.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/08-elementos-localizadores.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
