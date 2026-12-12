@@ -1,19 +1,23 @@
 # Java Testing · CodeLab
 
 > **Versión 04 — Pruebas de integración y Postman (semana 4).**
-> Validar la integración entre controladores, servicios y vistas con pruebas HTTP y una colección de Postman ejecutable.
+> Completar la aplicación con ruta de aprendizaje, acerca, 404 y navegación responsive, y validar la integración entre controladores, servicios y vistas con pruebas HTTP y una colección de Postman ejecutable.
 
-CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración, E2E y de base de datos a lo largo de 16 semanas.
-
-La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
+CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Es el proyecto real que evoluciona durante las 16 semanas: empieza como una portada sencilla y termina como una aplicación completa con pruebas unitarias, de integración, E2E y de base de datos.
 
 ## Alcance de esta versión
 
 - Todo lo de `version/03`.
+- Ruta de aprendizaje en tres fases, página "Acerca de" y página 404 amigable.
+- Navegación responsive con menú móvil, pie de página completo y metadatos compartidos.
 - `CatalogoIntegracionTest` con 13 pruebas de páginas, filtros, búsqueda y detalle.
 - `ContactoIntegracionTest` con 6 pruebas de formulario, validación y normalización.
 - `TareaIntegracionTest` con 5 pruebas de creación, estado y borrado.
 - Colección `postman/CodeLab.postman_collection.json` con 8 peticiones.
+
+## Mejora respecto a la versión anterior
+
+La versión 03 ya permitía crear tareas y enviar mensajes, pero todavía faltaban la ruta, la página "Acerca de", el 404 y la navegación responsive. La versión 04 completa la aplicación: a partir de aquí la funcionalidad está terminada y las semanas siguientes se centran en automatizar y elevar la calidad de las pruebas.
 
 ## Niveles de prueba
 
@@ -41,9 +45,9 @@ La suite de esta rama suma **57 pruebas JUnit** en verde. Consulta `docs/version
 
 Abre `http://localhost:8080`.
 
-### Endpoints
+### Endpoints de esta versión
 
-- `GET /` — inicio con estadísticas, cursos destacados, ruta y gestor de tareas.
+- `GET /` — inicio con estadísticas, cursos destacados y gestor de tareas.
 - `GET /cursos` — catálogo completo; admite búsqueda `?q=java` y filtro por nivel `?nivel=Principiante`.
 - `GET /cursos/{slug}` — detalle del curso con temario, instructor, requisitos, proyecto y cursos relacionados.
 - `GET /ruta` — ruta de aprendizaje en tres fases.
@@ -95,7 +99,7 @@ Abre `http://localhost:8080`.
 | 15 | Pruebas con base de datos | `version/15` |
 | 16 | Proyecto final | `version/16` |
 
-Cada rama es acumulativa y conserva las pruebas y la documentación de las semanas anteriores. La rama `main` integra la entrega final.
+Cada rama es acumulativa: la aplicación y la suite crecen semana a semana. La rama `main` integra la entrega final.
 
 ## Tecnologías
 
