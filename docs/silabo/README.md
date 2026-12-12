@@ -2,12 +2,14 @@
 
 Este documento relaciona las **16 semanas de contenido** del sílabo (sesiones N° 1 a N° 16) con las 16 ramas semanales del repositorio. La socialización del sílabo y el ingreso de notas son hitos administrativos y se gestionan fuera de estas 16 semanas.
 
+La aplicación también evoluciona: `version/01` es la versión más básica (portada, listado simple y contacto), `version/02` añade el catálogo con búsqueda y filtros, `version/03` incorpora tareas y formulario de contacto, y desde `version/04` la funcionalidad está completa. Las semanas 5 a 16 mejoran la calidad mediante automatización, refactorización y pruebas.
+
 ## Mapa de semanas, sesiones y ramas
 
 | Semana | Sesión | Tema principal | Rama | Evidencia principal |
 |---|---|---|---|---|
-| 1 | N° 1 | Fundamentos y diseño de pruebas | `version/01` | Aplicación CodeLab completa con interfaz profesional, catálogo, detalle, ruta, acerca, contacto, 404 y gestor de tareas. |
-| 2 | N° 2 | Diseño de pruebas unitarias | `version/02` | `CursoServiceTest` con 15 pruebas sobre listado, búsqueda, filtros, estadísticas y coherencia del temario. |
+| 1 | N° 1 | Fundamentos y diseño de pruebas | `version/01` | Versión inicial de CodeLab: portada, listado simple de seis cursos y contacto informativo. |
+| 2 | N° 2 | Diseño de pruebas unitarias | `version/02` | Catálogo con búsqueda, filtros por nivel, estadísticas y detalle de curso; `CursoServiceTest` con 15 pruebas. |
 | 3 | N° 3 | JUnit 5 y Mockito | `version/03` | `TareaServiceTest` con 6 pruebas de creación, validación, cambio de estado y borrado. |
 | 4 | N° 4 | Pruebas de integración y Postman | `version/04` | `CatalogoIntegracionTest` con 13 pruebas de páginas, filtros, búsqueda y detalle. |
 | 5 | N° 5 | Automatización con Newman | `version/05` | Script `postman/run-newman.ps1` con reporte en `target/newman-report.json`. |

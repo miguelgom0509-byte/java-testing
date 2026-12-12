@@ -7,7 +7,7 @@
 
 ## Objetivo
 
-Construir la base de la aplicación CodeLab y establecer el lenguaje común de calidad: tipos de prueba, criterios de aceptación, diseño de casos y primeras pruebas de arranque.
+Construir la versión más básica de CodeLab y establecer el lenguaje común de calidad: tipos de prueba, criterios de aceptación, diseño de casos y primeras pruebas de arranque.
 
 ## Contenido del sílabo cubierto
 
@@ -19,10 +19,15 @@ Construir la base de la aplicación CodeLab y establecer el lenguaje común de c
 
 ## Qué incluye esta rama
 
-- Aplicación CodeLab completa con interfaz profesional, catálogo, detalle, ruta, acerca, contacto, 404 y gestor de tareas.
+- Versión inicial de CodeLab: portada, listado simple de cursos y contacto informativo.
+- Sin búsqueda, filtros, detalle de curso, ruta de aprendizaje ni gestor de tareas.
 - `JavaTestingApplicationTests`: verifica que el contexto de Spring Boot carga.
 - `HelloControllerTests`: verifica el endpoint `/api/hello`.
 - Guía de diseño de casos de prueba y criterios de aceptación.
+
+## Evolución respecto a la versión anterior
+
+Esta es la línea base. Las siguientes versiones añaden servicios, catálogo funcional, formularios, detalle, pruebas de integración y automatización de navegador.
 
 ## Comandos
 
@@ -41,9 +46,9 @@ Construir la base de la aplicación CodeLab y establecer el lenguaje común de c
 ## Evidencia para la entrega
 
 - [x] `.\mvnw.cmd test` termina con `BUILD SUCCESS` y **2 pruebas** en verde.
-- [x] La aplicación abre en `http://localhost:8080` con todas las páginas.
+- [x] La aplicación abre en `http://localhost:8080` con portada, listado y contacto.
 - [x] Los criterios de aceptación y los casos de prueba están documentados.
 
 ## Siguiente versión
 
-`version/02` inicia el diseño de la suite unitaria sobre el catálogo.
+`version/02` incorpora el servicio de cursos y convierte el listado en un catálogo con búsqueda, filtros por nivel, estadísticas y detalle de curso.

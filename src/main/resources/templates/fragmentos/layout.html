@@ -6,96 +6,26 @@
 	<title th:text="${titulo}">CodeLab</title>
 	<meta name="description" th:content="${descripcion}">
 	<meta name="theme-color" content="#1c1d1f">
-	<meta name="color-scheme" content="light">
-	<meta property="og:title" th:content="${titulo}">
-	<meta property="og:description" th:content="${descripcion}">
-	<meta property="og:type" content="website">
-	<meta property="og:locale" content="es_ES">
 	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
 	<link rel="stylesheet" th:href="@{/css/estilos.css}">
-	<script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
 
 <header th:fragment="cabecera(seccion)" class="cabecera">
-	<div class="cabecera-interna">
-		<a class="marca" th:href="@{/}" aria-label="CodeLab, inicio">
-			<span class="marca-icono" aria-hidden="true">C</span>
-			<span class="marca-texto">code<strong>lab</strong></span>
-		</a>
-
-		<form class="buscador" role="search" method="get" th:action="@{/cursos}">
-			<span class="buscador-icono" aria-hidden="true">⌕</span>
-			<input id="buscador-global" name="q" type="search" th:value="${busqueda}"
-				placeholder="Busca por curso, tecnología o instructor..." aria-label="Buscar cursos de programación">
-			<button class="buscador-btn" type="submit">Buscar</button>
-		</form>
-
-		<nav class="nav-principal" id="nav-principal" aria-label="Navegación principal">
-			<a id="nav-cursos" th:href="@{/cursos}" th:classappend="${seccion == 'cursos'} ? 'activo'"
-				th:attr="aria-current=${seccion == 'cursos' ? 'page' : null}">Cursos</a>
-			<a id="nav-ruta" th:href="@{/ruta}" th:classappend="${seccion == 'ruta'} ? 'activo'"
-				th:attr="aria-current=${seccion == 'ruta' ? 'page' : null}">Ruta</a>
-			<a id="nav-proyecto" th:href="@{/} + '#proyecto'">Proyecto</a>
-			<a id="nav-contacto" th:href="@{/contacto}" th:classappend="${seccion == 'contacto'} ? 'activo'"
-				th:attr="aria-current=${seccion == 'contacto' ? 'page' : null}">Contacto</a>
-			<a id="nav-acerca" th:href="@{/acerca}" th:classappend="${seccion == 'acerca'} ? 'activo'"
-				th:attr="aria-current=${seccion == 'acerca' ? 'page' : null}">Acerca</a>
+	<div class="contenedor cabecera-interna">
+		<a class="marca" th:href="@{/}" aria-label="CodeLab, inicio">code<strong>lab</strong></a>
+		<nav class="nav-principal" aria-label="Navegación principal">
+			<a th:href="@{/}" th:classappend="${seccion == 'inicio'} ? 'activo'">Inicio</a>
+			<a th:href="@{/cursos}" th:classappend="${seccion == 'cursos'} ? 'activo'">Cursos</a>
+			<a th:href="@{/contacto}" th:classappend="${seccion == 'contacto'} ? 'activo'">Contacto</a>
 		</nav>
-
-		<div class="acciones-cabecera">
-			<a class="btn btn-fantasma" th:href="@{/contacto}">Hablemos</a>
-			<a class="btn btn-oscuro" th:href="@{/cursos}">Empezar gratis</a>
-		</div>
-
-		<button class="menu-toggle" id="btn-menu" type="button" aria-expanded="false"
-			aria-controls="nav-principal" aria-label="Abrir menú de navegación">
-			<span aria-hidden="true"></span>
-			<span aria-hidden="true"></span>
-			<span aria-hidden="true"></span>
-		</button>
 	</div>
 </header>
 
 <footer th:fragment="pie" class="pie">
-	<div class="pie-interna">
-		<div class="pie-columna pie-presentacion">
-			<div class="pie-marca">
-				<span class="marca-icono" aria-hidden="true">C</span>
-				<span>code<strong>lab</strong></span>
-			</div>
-			<p>Aprende programación construyendo aplicaciones reales. Cursos gratuitos, prácticos y con pruebas desde el primer día.</p>
-			<a class="pie-enlace-destacado" href="https://github.com/miguelgom0509-byte/java-testing"
-				target="_blank" rel="noopener">Ver el proyecto en GitHub →</a>
-		</div>
-
-		<nav class="pie-columna" aria-label="Cursos">
-			<h2>Cursos</h2>
-			<a th:href="@{/cursos}">Todos los cursos</a>
-			<a th:href="@{/cursos(nivel='Principiante')}">Principiante</a>
-			<a th:href="@{/cursos(nivel='Intermedio')}">Intermedio</a>
-			<a th:href="@{/cursos(nivel='Avanzado')}">Avanzado</a>
-		</nav>
-
-		<nav class="pie-columna" aria-label="Recursos">
-			<h2>Aprender</h2>
-			<a th:href="@{/ruta}">Ruta de aprendizaje</a>
-			<a th:href="@{/} + '#proyecto'">Proyecto práctico</a>
-			<a th:href="@{/acerca}">Sobre CodeLab</a>
-			<a th:href="@{/contacto}">Contacto</a>
-		</nav>
-
-		<div class="pie-columna">
-			<h2>Hablemos</h2>
-			<p class="pie-dato">¿Dudas sobre qué curso empezar? Escríbenos y te orientamos.</p>
-			<a class="pie-enlace-destacado" href="mailto:hola@codelab.dev">hola@codelab.dev</a>
-			<p class="pie-dato">Lunes a viernes · 9:00–18:00</p>
-		</div>
-	</div>
-
-	<div class="pie-legal">
-		<p>© 2026 CodeLab. Hecho con Java y Spring Boot.</p>
-		<p>Aprende construyendo.</p>
+	<div class="contenedor pie-interna">
+		<p>© 2026 CodeLab. Aprende construyendo.</p>
+		<p>Versión 01 · Fundamentos</p>
 	</div>
 </footer>
 

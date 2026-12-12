@@ -1,15 +1,17 @@
 # Java Testing · CodeLab
 
 > **Versión 01 — Fundamentos y diseño de pruebas (semana 1).**
-> Construir la base de la aplicación CodeLab y establecer el lenguaje común de calidad: tipos de prueba, criterios de aceptación, diseño de casos y primeras pruebas de arranque.
+> Construir la versión más básica de CodeLab y establecer el lenguaje común de calidad: tipos de prueba, criterios de aceptación, diseño de casos y primeras pruebas de arranque.
 
-CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integración, E2E y de base de datos a lo largo de 16 semanas.
-
-La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
+CodeLab es una academia web de cursos de programación construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Es el proyecto real que evoluciona durante las 16 semanas: empieza como una portada sencilla y termina como una aplicación completa con pruebas unitarias, de integración, E2E y de base de datos.
 
 ## Alcance de esta versión
 
-- Aplicación CodeLab completa con interfaz profesional, catálogo, detalle, ruta, acerca, contacto, 404 y gestor de tareas.
+Esta es la versión más básica del proyecto. Todavía no hay servicios, filtros, detalle de curso, ruta de aprendizaje ni gestor de tareas.
+
+- Portada con presentación, tres cursos destacados y llamada a la acción.
+- Listado simple de los seis cursos, sin búsqueda ni filtros.
+- Página de contacto informativa con correo y horario.
 - `JavaTestingApplicationTests`: verifica que el contexto de Spring Boot carga.
 - `HelloControllerTests`: verifica el endpoint `/api/hello`.
 - Guía de diseño de casos de prueba y criterios de aceptación.
@@ -38,18 +40,11 @@ La suite de esta rama suma **2 pruebas JUnit** en verde. Consulta `docs/versions
 
 Abre `http://localhost:8080`.
 
-### Endpoints
+### Endpoints de esta versión
 
-- `GET /` — inicio con estadísticas, cursos destacados, ruta y gestor de tareas.
-- `GET /cursos` — catálogo completo; admite búsqueda `?q=java` y filtro por nivel `?nivel=Principiante`.
-- `GET /cursos/{slug}` — detalle del curso con temario, instructor, requisitos, proyecto y cursos relacionados.
-- `GET /ruta` — ruta de aprendizaje en tres fases.
-- `GET /acerca` — información de la academia, su misión y su stack tecnológico.
-- `GET /contacto` — formulario de contacto.
-- `POST /contacto` — valida y registra un mensaje (`nombre`, `email`, `mensaje`).
-- `POST /tareas` — crea una tarea (formulario `titulo`).
-- `POST /tareas/{id}/completar` — alterna el estado de una tarea.
-- `POST /tareas/{id}/eliminar` — elimina una tarea.
+- `GET /` — portada con tres cursos destacados.
+- `GET /cursos` — listado simple de los seis cursos.
+- `GET /contacto` — información de contacto.
 - `GET /api/hello` — endpoint de ejemplo.
 
 ## Comandos de esta versión
@@ -92,7 +87,7 @@ Abre `http://localhost:8080`.
 | 15 | Pruebas con base de datos | `version/15` |
 | 16 | Proyecto final | `version/16` |
 
-Cada rama es acumulativa y conserva las pruebas y la documentación de las semanas anteriores. La rama `main` integra la entrega final.
+Cada rama es acumulativa: la aplicación y la suite crecen semana a semana. La rama `main` integra la entrega final.
 
 ## Tecnologías
 
