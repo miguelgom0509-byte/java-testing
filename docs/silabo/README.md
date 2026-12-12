@@ -2,7 +2,7 @@
 
 Este documento relaciona las **16 semanas de contenido** del sílabo (sesiones N° 1 a N° 16) con las 16 ramas semanales del repositorio. La socialización del sílabo y el ingreso de notas son hitos administrativos y se gestionan fuera de estas 16 semanas.
 
-La aplicación también evoluciona: `version/01` es la versión más básica (portada, listado simple y contacto), `version/02` añade el catálogo con búsqueda y filtros, `version/03` incorpora tareas y formulario de contacto, y desde `version/04` la funcionalidad está completa. Las semanas 5 a 16 mejoran la calidad mediante automatización, refactorización y pruebas.
+La aplicación también evoluciona: `version/01` es la versión más básica (portada, listado simple y contacto informativo), `version/02` añade el catálogo con búsqueda, filtros y detalle, `version/03` incorpora el gestor de tareas y el formulario de contacto, y `version/04` completa la interfaz con ruta, acerca y 404. Desde `version/05` la funcionalidad se mantiene estable y cada rama mejora la calidad mediante automatización, refactorización y nuevas capas de prueba.
 
 ## Mapa de semanas, sesiones y ramas
 
@@ -10,8 +10,8 @@ La aplicación también evoluciona: `version/01` es la versión más básica (po
 |---|---|---|---|---|
 | 1 | N° 1 | Fundamentos y diseño de pruebas | `version/01` | Versión inicial de CodeLab: portada, listado simple de seis cursos y contacto informativo. |
 | 2 | N° 2 | Diseño de pruebas unitarias | `version/02` | Catálogo con búsqueda, filtros por nivel, estadísticas y detalle de curso; `CursoServiceTest` con 15 pruebas. |
-| 3 | N° 3 | JUnit 5 y Mockito | `version/03` | `TareaServiceTest` con 6 pruebas de creación, validación, cambio de estado y borrado. |
-| 4 | N° 4 | Pruebas de integración y Postman | `version/04` | `CatalogoIntegracionTest` con 13 pruebas de páginas, filtros, búsqueda y detalle. |
+| 3 | N° 3 | JUnit 5 y Mockito | `version/03` | Gestor de tareas y formulario de contacto; `TareaServiceTest` (6) y `ContactoServiceTest` (10) con JUnit 5 y Mockito. |
+| 4 | N° 4 | Pruebas de integración y Postman | `version/04` | Aplicación completa con ruta, acerca y 404; `CatalogoIntegracionTest` con 13 pruebas de páginas, filtros, búsqueda y detalle. |
 | 5 | N° 5 | Automatización con Newman | `version/05` | Script `postman/run-newman.ps1` con reporte en `target/newman-report.json`. |
 | 6 | N° 6 | Pruebas funcionales con Selenium IDE | `version/06` | Proyecto `selenium-ide/codelab.side` con el recorrido de inicio, catálogo y detalle. |
 | 7 | N° 7 | Selenium WebDriver y Cross Browser | `version/07` | Dependencia `selenium-java` y perfil Maven `e2e`. |
@@ -38,7 +38,7 @@ git checkout version/01
 .\mvnw.cmd test
 ```
 
-Cada rama tiene su propio `docs/versions/XX-*.md` con el alcance, los comandos y la lista de verificación. Las ramas son acumulativas: `version/16` contiene todo el proyecto y `main` integra la entrega final.
+Cada rama tiene su propio `docs/versions/XX-*.md` con el alcance, los comandos y la lista de verificación. Las ramas son acumulativas: `version/16` contiene todo el proyecto y `main` integra la entrega final. La aplicación pasa de la versión más básica en `version/01` a la interfaz completa en `version/04`; de `version/05` en adelante se mantiene y se refuerza con pruebas.
 
 ## Criterios de entrega
 
