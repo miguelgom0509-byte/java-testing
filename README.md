@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 05 â€” AutomatizaciÃ³n con Newman (semana 5).**
-> Automatizar la colecciÃ³n de integraciÃ³n con Newman y publicar un reporte reproducible para la entrega y la integraciÃ³n continua.
+> **VersiÃ³n 06 â€” Pruebas funcionales con Selenium IDE (semana 6).**
+> Grabar y ejecutar un recorrido funcional con Selenium IDE antes de programar la misma lÃ³gica con WebDriver.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,9 +9,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/04`.
-- Script `postman/run-newman.ps1` con reporte en `target/newman-report.json`.
-- DocumentaciÃ³n de la ejecuciÃ³n manual en Postman y automatizada con Newman.
+- Todo lo de `version/05`.
+- Proyecto `selenium-ide/codelab.side` con el recorrido de inicio, catÃ¡logo y detalle.
+- GuÃ­a de uso de Selenium IDE y relaciÃ³n con la suite WebDriver.
 
 ## Niveles de prueba
 
@@ -21,8 +21,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | Unitarias | JUnit 5 + Mockito | Servicios de cursos, tareas y contacto | `.\mvnw.cmd test` |
 | IntegraciÃ³n | Spring Boot Test + HttpClient | CatÃ¡logo, contacto y tareas | `.\mvnw.cmd test` |
 | Newman | Postman + Newman | 8 peticiones y 22 aserciones | `.\postman\run-newman.ps1` |
+| Selenium IDE | Selenium IDE | Recorrido funcional grabado | `Abrir `selenium-ide/codelab.side`` |
 
-La suite de esta rama suma **57 pruebas JUnit** en verde. Consulta `docs/versions/05-newman.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **57 pruebas JUnit** en verde. Consulta `docs/versions/06-selenium-ide.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -62,21 +63,15 @@ Abre `http://localhost:8080`.
 .\mvnw.cmd spring-boot:run
 ```
 
-### ColecciÃ³n con Newman
+### Abrir Selenium IDE
 
 ```powershell
-.\postman\run-newman.ps1
-```
-
-### EjecuciÃ³n directa
-
-```powershell
-newman run postman\CodeLab.postman_collection.json --reporters "cli,json" --reporter-json-export target\newman-report.json
+Abrir selenium-ide/codelab.side en la extensiÃ³n Selenium IDE
 ```
 
 ## DocumentaciÃ³n
 
-- `docs/versions/05-newman.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/06-selenium-ide.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
