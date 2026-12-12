@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 12 â€” Manejo de excepciones y diagnÃ³stico (semana 12).**
-> Diagnosticar fallos con capturas, HTML y manejo de excepciones, y validar los errores controlados de la aplicaciÃ³n.
+> **VersiÃ³n 13 â€” Page Object Model (semana 13).**
+> Refactorizar la suite E2E con Page Object Model: cada pÃ¡gina encapsula sus localizadores y acciones, y las pruebas expresan intenciÃ³n de negocio.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,9 +9,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/11`.
-- `ErroresE2EIT` con 3 pruebas: errores de contacto, pÃ¡gina 404 y tÃ­tulo vacÃ­o.
-- DiagnÃ³stico automÃ¡tico en `target/e2e-debug/` desde `E2EBase`.
+- Todo lo de `version/12`.
+- Paquete `e2e/pages/` con `PaginaBase`, `InicioPage`, `CatalogoPage`, `CursoDetallePage`, `ContactoPage`, `RutaPage`, `AcercaPage`, `Pagina404Page` y `TareasPage`.
+- Las 18 pruebas E2E reescritas con Page Objects; las pruebas didÃ¡cticas de esperas y errores se consolidan en las clases POM.
 
 ## Niveles de prueba
 
@@ -23,8 +23,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | Newman | Postman + Newman | 8 peticiones y 22 aserciones | `.\postman\run-newman.ps1` |
 | Selenium IDE | Selenium IDE | Recorrido funcional grabado | `Abrir `selenium-ide/codelab.side`` |
 | E2E | Selenium 4 | Chrome, Edge y Firefox | `.\mvnw.cmd clean verify -Pe2e` |
+| E2E con POM | Selenium 4 + Page Objects | Suite mantenible por pÃ¡gina | `.\mvnw.cmd clean verify -Pe2e` |
 
-La suite de esta rama suma **79 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/12-excepciones.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **75 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/13-page-object-model.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -66,7 +67,7 @@ Abre `http://localhost:8080`.
 
 ## DocumentaciÃ³n
 
-- `docs/versions/12-excepciones.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/13-page-object-model.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas

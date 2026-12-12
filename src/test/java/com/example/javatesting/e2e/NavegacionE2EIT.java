@@ -4,33 +4,62 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Dimension;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.springframework.boot.test.context.SpringBootTest;
 
-/**
- * Semana 10: localizadores avanzados para el pie de página, el menú
- * responsive y el estado activo de la navegación.
- */
+import com.example.javatesting.e2e.pages.AcercaPage;
+import com.example.javatesting.e2e.pages.CatalogoPage;
+import com.example.javatesting.e2e.pages.ContactoPage;
+import com.example.javatesting.e2e.pages.Pagina404Page;
+import com.example.javatesting.e2e.pages.RutaPage;
+
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class NavegacionE2EIT extends E2EBase {
 
 	@Test
+	void validaElFormularioDeContactoMostrandoErrores() {
+		try {
+			ContactoPage contacto = new ContactoPage(driver, baseUrl()).abrir();
+			contacto.completar("Ana", "ana@example.com", "Corto").enviar();
+
+			assertTrue(contacto.mensajeError().contains("El mensaje debe tener al menos 10 caracteres."));
+			assertTrue(contacto.urlActual().endsWith("/contacto"));
+		}
+		catch (RuntimeException ex) {
+			guardarDiagnostico("contacto-errores");
+			throw ex;
+		}
+	}
+
+	@Test
+	void muestraUnaPagina404Amigable() {
+		try {
+			Pagina404Page pagina = new Pagina404Page(driver, baseUrl()).abrir("/cursos/curso-que-no-existe");
+
+			assertEquals("Página no encontrada", pagina.titulo());
+			assertEquals("404", pagina.codigo());
+			assertTrue(pagina.ofreceVolverAlInicio());
+			assertTrue(pagina.fuente().contains("Ruta de aprendizaje"));
+		}
+		catch (RuntimeException ex) {
+			guardarDiagnostico("pagina-404");
+			throw ex;
+		}
+	}
+
+	@Test
 	void elPieDePaginaNavegaAlCatalogoYAlContacto() {
 		try {
-			driver.get(url("/"));
-
-			WebElement pieInicio = driver.findElement(By.tagName("footer"));
-			click(pieInicio.findElement(By.linkText("Todos los cursos")));
-			espera.until(ExpectedConditions.urlContains("/cursos"));
-			assertEquals("Cursos de programación", driver.findElement(By.tagName("h1")).getText());
-
-			WebElement pieCatalogo = driver.findElement(By.tagName("footer"));
-			click(pieCatalogo.findElement(By.linkText("Contacto")));
+			CatalogoPage catalogo = new CatalogoPage(driver, baseUrl()).abrir();
+			catalogo.clickEnPie("Contacto");
 			espera.until(ExpectedConditions.urlContains("/contacto"));
-			assertEquals("Hablemos", driver.findElement(By.tagName("h1")).getText());
+
+			ContactoPage contacto = new ContactoPage(driver, baseUrl());
+			assertEquals("Hablemos", contacto.titulo());
+
+			contacto.clickEnPie("Todos los cursos");
+			espera.until(ExpectedConditions.urlContains("/cursos"));
+			assertEquals("Cursos de programación", new CatalogoPage(driver, baseUrl()).titulo());
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("pie-pagina");
@@ -41,18 +70,16 @@ class NavegacionE2EIT extends E2EBase {
 	@Test
 	void abreElMenuDeNavegacionEnPantallasPequenas() {
 		try {
-			driver.get(url("/"));
-			driver.manage().window().setSize(new Dimension(900, 800));
+			CatalogoPage catalogo = new CatalogoPage(driver, baseUrl()).abrir();
+			catalogo.redimensionar(900, 800);
 
-			WebElement boton = espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("btn-menu")));
-			click(boton);
+			catalogo.abrirMenu();
+			assertTrue(catalogo.menuAbierto());
+			assertEquals("true", catalogo.ariaMenu());
 
-			espera.until(ExpectedConditions.attributeContains(By.id("nav-principal"), "class", "nav-abierta"));
-			assertEquals("true", boton.getAttribute("aria-expanded"));
-
-			click(By.id("nav-ruta"));
+			catalogo.clickEnMenu("Ruta");
 			espera.until(ExpectedConditions.urlContains("/ruta"));
-			assertEquals("Tu ruta de aprendizaje", driver.findElement(By.tagName("h1")).getText());
+			assertEquals("Tu ruta de aprendizaje", new RutaPage(driver, baseUrl()).titulo());
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("menu-movil");
@@ -63,14 +90,14 @@ class NavegacionE2EIT extends E2EBase {
 	@Test
 	void marcaLaSeccionActivaEnLaNavegacion() {
 		try {
-			driver.get(url("/cursos"));
-			assertTrue(driver.findElement(By.id("nav-cursos")).getAttribute("class").contains("activo"));
+			CatalogoPage catalogo = new CatalogoPage(driver, baseUrl()).abrir();
+			assertTrue(catalogo.navegacionActiva("nav-cursos"));
 
-			driver.get(url("/ruta"));
-			assertTrue(driver.findElement(By.id("nav-ruta")).getAttribute("class").contains("activo"));
+			RutaPage ruta = new RutaPage(driver, baseUrl()).abrir();
+			assertTrue(ruta.navegacionActiva("nav-ruta"));
 
-			driver.get(url("/acerca"));
-			assertTrue(driver.findElement(By.id("nav-acerca")).getAttribute("class").contains("activo"));
+			AcercaPage acerca = new AcercaPage(driver, baseUrl()).abrir();
+			assertTrue(acerca.navegacionActiva("nav-acerca"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("nav-activa");

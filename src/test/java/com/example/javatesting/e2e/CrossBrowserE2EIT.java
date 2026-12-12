@@ -3,19 +3,19 @@ package com.example.javatesting.e2e;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.time.Duration;
 import java.util.stream.Stream;
+
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+
+import com.example.javatesting.e2e.pages.CatalogoPage;
+import com.example.javatesting.e2e.pages.ContactoPage;
+import com.example.javatesting.e2e.pages.CursoDetallePage;
+import com.example.javatesting.e2e.pages.InicioPage;
 
 /**
  * Pruebas E2E que se ejecutan con Chrome, Edge y Firefox. Cada navegador usa su
@@ -33,18 +33,16 @@ class CrossBrowserE2EIT {
 		Assumptions.assumeTrue(DriverFactory.disponible(navegador), navegador + " no está instalado");
 		WebDriver driver = DriverFactory.crear(navegador);
 		try {
-			WebDriverWait espera = new WebDriverWait(driver, Duration.ofSeconds(20));
-			driver.get(url("/"));
-			assertTrue(driver.getTitle().contains("CodeLab"));
+			String baseUrl = baseUrl();
+			InicioPage inicio = new InicioPage(driver, baseUrl).abrir();
+			assertTrue(inicio.tituloDocumento().contains("CodeLab"));
 
-			click(driver, driver.findElement(By.id("nav-cursos")));
-			espera.until(ExpectedConditions.urlContains("/cursos"));
-			assertEquals("Cursos de programación", driver.findElement(By.tagName("h1")).getText());
+			CatalogoPage catalogo = inicio.irACursos();
+			assertEquals("Cursos de programación", catalogo.titulo());
 
-			click(driver, driver.findElement(By.id("curso-java-desde-cero")));
-			espera.until(ExpectedConditions.urlContains("/cursos/java-desde-cero"));
-			assertEquals("Java desde cero", driver.findElement(By.tagName("h1")).getText());
-			assertTrue(driver.getPageSource().contains("Temario"));
+			CursoDetallePage detalle = catalogo.abrirCurso("java-desde-cero");
+			assertEquals("Java desde cero", detalle.titulo());
+			assertTrue(detalle.fuente().contains("Temario"));
 		}
 		finally {
 			driver.quit();
@@ -57,17 +55,13 @@ class CrossBrowserE2EIT {
 		Assumptions.assumeTrue(DriverFactory.disponible(navegador), navegador + " no está instalado");
 		WebDriver driver = DriverFactory.crear(navegador);
 		try {
-			WebDriverWait espera = new WebDriverWait(driver, Duration.ofSeconds(20));
-			driver.get(url("/contacto"));
-			assertEquals("Hablemos", driver.findElement(By.tagName("h1")).getText());
+			ContactoPage contacto = new ContactoPage(driver, baseUrl()).abrir();
+			assertEquals("Hablemos", contacto.titulo());
 
-			driver.findElement(By.id("nombre")).sendKeys("Prueba " + navegador);
-			driver.findElement(By.id("email")).sendKeys(navegador + ".e2e@example.com");
-			driver.findElement(By.id("mensaje")).sendKeys("Mensaje de prueba desde " + navegador + ".");
-			click(driver, driver.findElement(By.id("btn-enviar")));
+			contacto.completar("Prueba " + navegador, navegador + ".e2e@example.com",
+					"Mensaje de prueba desde " + navegador + ".").enviar();
 
-			WebElement exito = espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("mensaje-exito")));
-			assertTrue(exito.getText().contains("Mensaje enviado correctamente."));
+			assertTrue(contacto.mensajeExito().contains("Mensaje enviado correctamente."));
 		}
 		finally {
 			driver.quit();
@@ -78,12 +72,8 @@ class CrossBrowserE2EIT {
 		return DriverFactory.NAVEGADORES.stream();
 	}
 
-	private static void click(WebDriver driver, WebElement elemento) {
-		((JavascriptExecutor) driver).executeScript("arguments[0].click();", elemento);
-	}
-
-	private String url(String ruta) {
-		return "http://localhost:" + puerto + ruta;
+	private String baseUrl() {
+		return "http://localhost:" + puerto;
 	}
 
 }
