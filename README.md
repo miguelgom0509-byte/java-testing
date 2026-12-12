@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 03 â€” JUnit 5 y Mockito (semana 3).**
-> Completar la suite unitaria con JUnit 5 y Mockito, aislando dependencias y cubriendo validaciones, estados y excepciones.
+> **VersiÃ³n 04 â€” Pruebas de integraciÃ³n y Postman (semana 4).**
+> Validar la integraciÃ³n entre controladores, servicios y vistas con pruebas HTTP y una colecciÃ³n de Postman ejecutable.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,9 +9,11 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/02`.
-- `TareaServiceTest` con 6 pruebas de creaciÃ³n, validaciÃ³n, cambio de estado y borrado.
-- `ContactoServiceTest` con 10 pruebas de validaciÃ³n, normalizaciÃ³n e identificadores.
+- Todo lo de `version/03`.
+- `CatalogoIntegracionTest` con 13 pruebas de pÃ¡ginas, filtros, bÃºsqueda y detalle.
+- `ContactoIntegracionTest` con 6 pruebas de formulario, validaciÃ³n y normalizaciÃ³n.
+- `TareaIntegracionTest` con 5 pruebas de creaciÃ³n, estado y borrado.
+- ColecciÃ³n `postman/CodeLab.postman_collection.json` con 8 peticiones.
 
 ## Niveles de prueba
 
@@ -19,8 +21,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 |---|---|---|---|
 | Arranque | JUnit 5 + Spring Boot Test | Contexto de la aplicaciÃ³n y endpoint de ejemplo | `.\mvnw.cmd test` |
 | Unitarias | JUnit 5 + Mockito | Servicios de cursos, tareas y contacto | `.\mvnw.cmd test` |
+| IntegraciÃ³n | Spring Boot Test + HttpClient | CatÃ¡logo, contacto y tareas | `.\mvnw.cmd test` |
 
-La suite de esta rama suma **33 pruebas JUnit** en verde. Consulta `docs/versions/03-junit-mockito.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **57 pruebas JUnit** en verde. Consulta `docs/versions/04-integracion-postman.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -54,15 +57,21 @@ Abre `http://localhost:8080`.
 
 ## Comandos de esta versiÃ³n
 
-### Suite unitaria completa
+### Suite JUnit de unidad e integraciÃ³n
 
 ```powershell
 .\mvnw.cmd test
 ```
 
+### AplicaciÃ³n para ejecutar Postman
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
 ## DocumentaciÃ³n
 
-- `docs/versions/03-junit-mockito.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/04-integracion-postman.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
