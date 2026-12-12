@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 11 â€” SincronizaciÃ³n y esperas (semana 11).**
-> Sincronizar la suite con esperas explÃ­citas y condiciones para eliminar esperas fijas y reducir pruebas inestables.
+> **VersiÃ³n 12 â€” Manejo de excepciones y diagnÃ³stico (semana 12).**
+> Diagnosticar fallos con capturas, HTML y manejo de excepciones, y validar los errores controlados de la aplicaciÃ³n.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,8 +9,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/10`.
-- `EsperasE2EIT` con 3 pruebas: confirmaciÃ³n de contacto, cambio de estado de una tarea y resultados de bÃºsqueda.
+- Todo lo de `version/11`.
+- `ErroresE2EIT` con 3 pruebas: errores de contacto, pÃ¡gina 404 y tÃ­tulo vacÃ­o.
+- DiagnÃ³stico automÃ¡tico en `target/e2e-debug/` desde `E2EBase`.
 
 ## Niveles de prueba
 
@@ -23,7 +24,7 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | Selenium IDE | Selenium IDE | Recorrido funcional grabado | `Abrir `selenium-ide/codelab.side`` |
 | E2E | Selenium 4 | Chrome, Edge y Firefox | `.\mvnw.cmd clean verify -Pe2e` |
 
-La suite de esta rama suma **76 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/11-esperas.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **79 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/12-excepciones.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -65,7 +66,7 @@ Abre `http://localhost:8080`.
 
 ## DocumentaciÃ³n
 
-- `docs/versions/11-esperas.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/12-excepciones.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
