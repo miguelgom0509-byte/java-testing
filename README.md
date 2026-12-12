@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 13 â€” Page Object Model (semana 13).**
-> Refactorizar la suite E2E con Page Object Model: cada pÃ¡gina encapsula sus localizadores y acciones, y las pruebas expresan intenciÃ³n de negocio.
+> **VersiÃ³n 14 â€” TestNG y DataProvider (semana 14).**
+> Incorporar TestNG y `DataProvider` para ejecutar el mismo caso con varios conjuntos de datos, manteniendo separadas las suites de JUnit y TestNG.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,9 +9,10 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/12`.
-- Paquete `e2e/pages/` con `PaginaBase`, `InicioPage`, `CatalogoPage`, `CursoDetallePage`, `ContactoPage`, `RutaPage`, `AcercaPage`, `Pagina404Page` y `TareasPage`.
-- Las 18 pruebas E2E reescritas con Page Objects; las pruebas didÃ¡cticas de esperas y errores se consolidan en las clases POM.
+- Todo lo de `version/13`.
+- Dependencia TestNG y perfil Maven `testng`.
+- Fuente `src/test/testng/java` aÃ±adida solo con el perfil.
+- `CatalogoDataProviderTest` con 13 ejecuciones: 6 slugs, 6 bÃºsquedas y 1 prueba de estadÃ­sticas.
 
 ## Niveles de prueba
 
@@ -24,8 +25,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | Selenium IDE | Selenium IDE | Recorrido funcional grabado | `Abrir `selenium-ide/codelab.side`` |
 | E2E | Selenium 4 | Chrome, Edge y Firefox | `.\mvnw.cmd clean verify -Pe2e` |
 | E2E con POM | Selenium 4 + Page Objects | Suite mantenible por pÃ¡gina | `.\mvnw.cmd clean verify -Pe2e` |
+| TestNG | TestNG + DataProvider | 13 ejecuciones parametrizadas | `.\mvnw.cmd test -Ptestng` |
 
-La suite de esta rama suma **75 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/13-page-object-model.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **75 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/14-testng.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -59,15 +61,21 @@ Abre `http://localhost:8080`.
 
 ## Comandos de esta versiÃ³n
 
-### Suite completa con navegador
+### Suite JUnit + E2E
 
 ```powershell
 .\mvnw.cmd clean verify -Pe2e
 ```
 
+### Suite TestNG
+
+```powershell
+.\mvnw.cmd test -Ptestng
+```
+
 ## DocumentaciÃ³n
 
-- `docs/versions/13-page-object-model.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/14-testng.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
