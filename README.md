@@ -1,7 +1,7 @@
 # Java Testing Â· CodeLab
 
-> **VersiÃ³n 15 â€” Pruebas con base de datos (semana 15).**
-> Automatizar pruebas contra una base de datos relacional con H2 en memoria, `JdbcTemplate` y SQL real: esquema, CRUD, restricciones y consultas.
+> **VersiÃ³n 16 â€” Proyecto final (semana 16).**
+> Cerrar el proyecto con todas las suites integradas, una prueba de aceptaciÃ³n del recorrido completo y la documentaciÃ³n de entrega.
 
 CodeLab es una academia web de cursos de programaciÃ³n construida con **Java 21**, **Spring Boot 4.2** y **Thymeleaf**. Sirve como proyecto real para practicar pruebas unitarias, de integraciÃ³n, E2E y de base de datos a lo largo de 16 semanas.
 
@@ -9,10 +9,9 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 
 ## Alcance de esta versiÃ³n
 
-- Todo lo de `version/14`.
-- Dependencias de prueba `spring-jdbc` y `h2`.
-- `BaseDatosTest` con 6 pruebas: CRUD, restricciÃ³n `NOT NULL`, conteo y consulta filtrada.
-- Base H2 en memoria `jdbc:h2:mem:codelab_bd`, recreada antes de cada prueba.
+- Todo lo de `version/15`.
+- `ProyectoFinalE2EIT`: un estudiante busca un curso, abre su temario, envÃ­a una solicitud de contacto y usa el gestor de tareas.
+- DocumentaciÃ³n final con el mapa de las 16 semanas y las 16 ramas.
 
 ## Niveles de prueba
 
@@ -28,7 +27,7 @@ La aplicaciÃ³n incluye catÃ¡logo con bÃºsqueda y filtros, detalle de curso
 | TestNG | TestNG + DataProvider | 13 ejecuciones parametrizadas | `.\mvnw.cmd test -Ptestng` |
 | Base de datos | H2 + JdbcTemplate | CRUD, restricciones y consultas | `.\mvnw.cmd test` |
 
-La suite de esta rama suma **81 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/15-base-de-datos.md` para el detalle y la relaciÃ³n con el sÃ­labo.
+La suite de esta rama suma **82 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/16-proyecto-final.md` para el detalle y la relaciÃ³n con el sÃ­labo.
 
 ## Requisitos
 
@@ -62,27 +61,33 @@ Abre `http://localhost:8080`.
 
 ## Comandos de esta versiÃ³n
 
-### Suite JUnit + integraciÃ³n + BD
+### JUnit + integraciÃ³n + base de datos
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-### Suite TestNG
+### TestNG + DataProvider
 
 ```powershell
 .\mvnw.cmd test -Ptestng
 ```
 
-### Suite completa con navegador
+### Suite completa con navegadores visibles
 
 ```powershell
 .\mvnw.cmd clean verify -Pe2e
 ```
 
+### Modo headless para CI
+
+```powershell
+.\mvnw.cmd clean verify -Pe2e -Dheadless.e2e=true
+```
+
 ## DocumentaciÃ³n
 
-- `docs/versions/15-base-de-datos.md` â€” alcance, comandos y checklist de esta semana.
+- `docs/versions/16-proyecto-final.md` â€” alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` â€” mapa completo de las 16 semanas y las ramas.
 
 ## Mapa de las 16 semanas
