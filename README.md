@@ -7,11 +7,14 @@ CodeLab es una academia web de cursos de programación construida con **Java 21*
 
 La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
 
+La interfaz también evoluciona: el diseño HTML/CSS se pule de forma acumulativa en cada versión.
+
 La aplicación está completa desde `version/04`; esta rama conserva esa funcionalidad y añade la automatización de la colección con Newman.
 
 ## Alcance de esta versión
 
 - Todo lo de `version/04`.
+- Pulido visual acumulativo: capas de calidad, superficies suaves y foco en el proyecto.
 - Script `postman/run-newman.ps1` con reporte en `target/newman-report.json`.
 - Documentación de la ejecución manual en Postman y automatizada con Newman.
 
