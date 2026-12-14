@@ -19,6 +19,7 @@ Localizar y manipular los elementos del catálogo con id, name, CSS, XPath y lin
 ## Qué incluye esta rama
 
 - Todo lo de `version/07`.
+- Pulido visual acumulativo: tipografía, ritmo y jerarquía más cuidados.
 - `CatalogoE2EIT` con 5 pruebas: navegación, filtros, búsqueda, temario, ruta, acerca y contacto.
 
 ## Comandos
