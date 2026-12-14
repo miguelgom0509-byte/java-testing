@@ -19,6 +19,7 @@ Diagnosticar fallos con capturas, HTML y manejo de excepciones, y validar los er
 ## Qué incluye esta rama
 
 - Todo lo de `version/11`.
+- Pulido visual acumulativo: alertas, estados vacíos y página 404.
 - `ErroresE2EIT` con 3 pruebas: errores de contacto, página 404 y título vacío.
 - Diagnóstico automático en `target/e2e-debug/` desde `E2EBase`.
 

@@ -7,13 +7,34 @@ CodeLab es una academia web de cursos de programación construida con **Java 21*
 
 La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
 
-La aplicación evoluciona con las ramas: `version/01` es la versión más básica (portada, listado simple y contacto), `version/02` añade el catálogo con búsqueda y filtros, `version/03` incorpora el gestor de tareas y el formulario de contacto, y `version/04` completa la interfaz. A partir de `version/05` la funcionalidad se mantiene y cada versión mejora la automatización, la refactorización y la calidad de las pruebas.
+La aplicación evoluciona con las ramas: `version/01` es la versión más básica (portada, listado simple y contacto), `version/02` añade el catálogo con búsqueda y filtros, `version/03` incorpora el gestor de tareas y el formulario de contacto, y `version/04` completa la interfaz. A partir de `version/05` la funcionalidad se mantiene y cada versión mejora la automatización, la refactorización, la calidad de las pruebas y el acabado visual.
 
 ## Alcance de esta versión
 
 - Todo lo de `version/15`.
 - `ProyectoFinalE2EIT`: un estudiante busca un curso, abre su temario, envía una solicitud de contacto y usa el gestor de tareas.
 - Documentación final con el mapa de las 16 semanas y las 16 ramas.
+
+## Evolución visual
+
+El HTML y el CSS también son acumulativos. Las versiones 01 a 04 ya tienen una interfaz propia y progresiva (básica, catálogo, interactiva y completa). A partir de `version/05`, cada rama parte del diseño anterior y añade una capa de acabado visible sin cambiar los selectores, los textos ni los flujos que usan las pruebas E2E. La portada incorpora una tira de calidad que crece con cada semana y el pie identifica la versión de diseño.
+
+| Rama | Acabado visual |
+|---|---|
+| `version/05` | Capas de calidad, superficies suaves y foco en el proyecto |
+| `version/06` | Botones y campos de formulario más consistentes |
+| `version/07` | Tarjetas de curso con elevación y acento de color |
+| `version/08` | Tipografía, ritmo y jerarquía más cuidados |
+| `version/09` | Gestor de tareas con estados y bordes de acento |
+| `version/10` | Cabecera, navegación y pie de página refinados |
+| `version/11` | Transiciones suaves en tarjetas y enlaces |
+| `version/12` | Alertas, estados vacíos y página 404 |
+| `version/13` | Sistema de diseño y radios consistentes |
+| `version/14` | Insignias y chips de calidad |
+| `version/15` | Fondos, profundidad y contraste |
+| `version/16` | Acabado final de marca y estilos de impresión |
+
+El diseño final se aplica en `main` y en `version/16`; las ramas anteriores conservan su propio nivel de acabado.
 
 ## Niveles de prueba
 

@@ -19,6 +19,7 @@ Automatizar interacciones completas: escribir, hacer clic, enviar formularios, l
 ## Qué incluye esta rama
 
 - Todo lo de `version/08`.
+- Pulido visual acumulativo: gestor de tareas con estados y bordes de acento.
 - `TareasE2EIT` con 2 pruebas: flujo completo del gestor y error de título vacío.
 
 ## Comandos

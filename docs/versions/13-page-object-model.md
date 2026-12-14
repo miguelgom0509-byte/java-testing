@@ -19,6 +19,7 @@ Refactorizar la suite E2E con Page Object Model: cada página encapsula sus loca
 ## Qué incluye esta rama
 
 - Todo lo de `version/12`.
+- Pulido visual acumulativo: sistema de diseño y radios consistentes.
 - Paquete `e2e/pages/` con `PaginaBase`, `InicioPage`, `CatalogoPage`, `CursoDetallePage`, `ContactoPage`, `RutaPage`, `AcercaPage`, `Pagina404Page` y `TareasPage`.
 - Las 18 pruebas E2E reescritas con Page Objects; las pruebas didácticas de esperas y errores se consolidan en las clases POM.
 
