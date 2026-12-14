@@ -12,6 +12,7 @@ La aplicación evoluciona con las ramas: `version/01` es la versión más básic
 ## Alcance de esta versión
 
 - Todo lo de `version/15`.
+- Pulido visual acumulativo y acabado de producto: portada, catálogo, detalle, formularios y pie renovados, con estilos de impresión.
 - `ProyectoFinalE2EIT`: un estudiante busca un curso, abre su temario, envía una solicitud de contacto y usa el gestor de tareas.
 - Documentación final con el mapa de las 16 semanas y las 16 ramas.
 
@@ -32,7 +33,7 @@ El HTML y el CSS también son acumulativos. Las versiones 01 a 04 ya tienen una 
 | `version/13` | Sistema de diseño y radios consistentes |
 | `version/14` | Insignias y chips de calidad |
 | `version/15` | Fondos, profundidad y contraste |
-| `version/16` | Acabado final de marca y estilos de impresión |
+| `version/16` | Acabado de producto: portada, catálogo, detalle, formularios y pie |
 
 El diseño final se aplica en `main` y en `version/16`; las ramas anteriores conservan su propio nivel de acabado.
 
