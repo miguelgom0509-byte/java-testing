@@ -19,6 +19,7 @@ Sincronizar la suite con esperas explícitas y condiciones para eliminar esperas
 ## Qué incluye esta rama
 
 - Todo lo de `version/10`.
+- Pulido visual acumulativo: transiciones suaves en tarjetas y enlaces.
 - `EsperasE2EIT` con 3 pruebas: confirmación de contacto, cambio de estado de una tarea y resultados de búsqueda.
 
 ## Comandos
