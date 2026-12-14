@@ -2,7 +2,7 @@
 
 Este documento relaciona las **16 semanas de contenido** del sílabo (sesiones N° 1 a N° 16) con las 16 ramas semanales del repositorio. La socialización del sílabo y el ingreso de notas son hitos administrativos y se gestionan fuera de estas 16 semanas.
 
-La aplicación también evoluciona: `version/01` es la versión más básica (portada, listado simple y contacto informativo), `version/02` añade el catálogo con búsqueda, filtros y detalle, `version/03` incorpora el gestor de tareas y el formulario de contacto, y `version/04` completa la interfaz con ruta, acerca y 404. Desde `version/05` la funcionalidad se mantiene estable y cada rama mejora la calidad mediante automatización, refactorización y nuevas capas de prueba.
+La aplicación también evoluciona: `version/01` es la versión más básica (portada, listado simple y contacto informativo), `version/02` añade el catálogo con búsqueda, filtros y detalle, `version/03` incorpora el gestor de tareas y el formulario de contacto, y `version/04` completa la interfaz con ruta, acerca y 404. Desde `version/05` la funcionalidad se mantiene estable y cada rama mejora la calidad mediante automatización, refactorización, nuevas capas de prueba y un acabado visual acumulativo.
 
 ## Mapa de semanas, sesiones y ramas
 
@@ -38,7 +38,7 @@ git checkout version/01
 .\mvnw.cmd test
 ```
 
-Cada rama tiene su propio `docs/versions/XX-*.md` con el alcance, los comandos y la lista de verificación. Las ramas son acumulativas: `version/16` contiene todo el proyecto y `main` integra la entrega final. La aplicación pasa de la versión más básica en `version/01` a la interfaz completa en `version/04`; de `version/05` en adelante se mantiene y se refuerza con pruebas.
+Cada rama tiene su propio `docs/versions/XX-*.md` con el alcance, los comandos y la lista de verificación. Las ramas son acumulativas: `version/16` contiene todo el proyecto y `main` integra la entrega final. La aplicación pasa de la versión más básica en `version/01` a la interfaz completa en `version/04`; de `version/05` en adelante se mantiene la funcionalidad, el diseño se pule de forma acumulativa y la calidad se refuerza con pruebas.
 
 ## Criterios de entrega
 
