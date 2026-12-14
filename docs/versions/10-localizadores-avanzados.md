@@ -19,6 +19,7 @@ Resolver localizadores avanzados para el pie de página, el menú responsive y e
 ## Qué incluye esta rama
 
 - Todo lo de `version/09`.
+- Pulido visual acumulativo: cabecera, navegación y pie de página refinados.
 - `NavegacionE2EIT` con 3 pruebas: pie de página, menú móvil y sección activa.
 
 ## Comandos
