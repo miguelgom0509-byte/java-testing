@@ -7,11 +7,14 @@ CodeLab es una academia web de cursos de programación construida con **Java 21*
 
 La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
 
+La interfaz también evoluciona: el diseño HTML/CSS se pule de forma acumulativa en cada versión.
+
 La aplicación está completa desde `version/04`; esta rama conserva esa funcionalidad y añade las pruebas con TestNG y DataProvider.
 
 ## Alcance de esta versión
 
 - Todo lo de `version/13`.
+- Pulido visual acumulativo: insignias y chips de calidad.
 - Dependencia TestNG y perfil Maven `testng`.
 - Fuente `src/test/testng/java` añadida solo con el perfil.
 - `CatalogoDataProviderTest` con 13 ejecuciones: 6 slugs, 6 búsquedas y 1 prueba de estadísticas.

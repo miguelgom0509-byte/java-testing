@@ -19,6 +19,7 @@ Incorporar TestNG y `DataProvider` para ejecutar el mismo caso con varios conjun
 ## Qué incluye esta rama
 
 - Todo lo de `version/13`.
+- Pulido visual acumulativo: insignias y chips de calidad.
 - Dependencia TestNG y perfil Maven `testng`.
 - Fuente `src/test/testng/java` añadida solo con el perfil.
 - `CatalogoDataProviderTest` con 13 ejecuciones: 6 slugs, 6 búsquedas y 1 prueba de estadísticas.
