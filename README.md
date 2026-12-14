@@ -14,7 +14,7 @@ La aplicación está completa desde `version/04`; esta rama conserva esa funcion
 ## Alcance de esta versión
 
 - Todo lo de `version/15`.
-- Pulido visual acumulativo: acabado final de marca y estilos de impresión.
+- Pulido visual acumulativo y acabado de producto: portada, catálogo, detalle, formularios y pie renovados, con estilos de impresión.
 - `ProyectoFinalE2EIT`: un estudiante busca un curso, abre su temario, envía una solicitud de contacto y usa el gestor de tareas.
 - Documentación final con el mapa de las 16 semanas y las 16 ramas.
 
