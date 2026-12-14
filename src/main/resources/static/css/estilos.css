@@ -3734,3 +3734,455 @@ summary:focus-visible {
 		animation-iteration-count: 1 !important;
 	}
 }
+
+/* =========================================================
+   Versión 05 · Capas de calidad y superficies suaves
+   ========================================================= */
+
+:root {
+	--radio: 12px;
+	--radio-grande: 18px;
+	--sombra: 0 6px 20px rgba(28, 29, 31, 0.10);
+	--sombra-alta: 0 18px 42px rgba(28, 29, 31, 0.15);
+}
+
+.beneficios {
+	background:
+		radial-gradient(circle at 12% 0%, rgba(164, 53, 240, 0.06), transparent 26rem),
+		var(--fondo-suave);
+}
+
+.calidad-tira {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.2rem;
+	flex-wrap: wrap;
+	margin-top: 1.4rem;
+	padding: 1.1rem 1.25rem;
+	border: 1px solid #e4d4ff;
+	border-radius: var(--radio-grande);
+	background: linear-gradient(135deg, #ffffff 0%, #faf6ff 100%);
+	box-shadow: 0 8px 24px rgba(86, 36, 208, 0.06);
+}
+
+.calidad-tira-cabecera {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-width: 12rem;
+}
+
+.calidad-tira-etiqueta {
+	color: var(--morado-oscuro);
+	font-size: 0.68rem;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.calidad-tira-cabecera strong {
+	color: var(--tinta);
+	font-size: 0.92rem;
+}
+
+.calidad-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.calidad-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.32rem 0.65rem;
+	border: 1px solid #dcc8f5;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--tinta-suave);
+	font-size: 0.72rem;
+	font-weight: 600;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.calidad-chip::before {
+	content: "";
+	width: 0.4rem;
+	height: 0.4rem;
+	border-radius: 50%;
+	background: var(--morado);
+	box-shadow: 0 0 0 2px rgba(164, 53, 240, 0.14);
+}
+
+.pie-legal .pie-diseno {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.25rem 0.6rem;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 999px;
+	color: #d9a8ff;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+.pie-diseno::before {
+	content: "";
+	width: 0.38rem;
+	height: 0.38rem;
+	border-radius: 50%;
+	background: #d9a8ff;
+}
+
+@media (max-width: 900px) {
+	.calidad-tira {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+/* =========================================================
+   Versión 06 · Formularios y botones
+   ========================================================= */
+
+.btn {
+	border-radius: 999px;
+	transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease,
+		border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn:hover {
+	transform: translateY(-1px);
+}
+
+.btn:active {
+	transform: translateY(0);
+}
+
+.btn-primario {
+	background: linear-gradient(135deg, var(--morado) 0%, var(--morado-oscuro) 100%);
+	box-shadow: 0 6px 16px rgba(164, 53, 240, 0.24);
+}
+
+.btn-primario:hover {
+	background: linear-gradient(135deg, #b14df7 0%, #4b1fc0 100%);
+	box-shadow: 0 10px 24px rgba(164, 53, 240, 0.30);
+}
+
+.btn-oscuro {
+	background: linear-gradient(135deg, #2a2832 0%, #141318 100%);
+}
+
+.btn-oscuro:hover {
+	background: linear-gradient(135deg, #34313e 0%, #1c1a24 100%);
+}
+
+.buscador-btn,
+.formulario button {
+	border-radius: 999px;
+	transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.buscador-btn:hover,
+.formulario button:hover {
+	box-shadow: 0 6px 16px rgba(28, 29, 31, 0.18);
+	transform: translateY(-1px);
+}
+
+.campo input,
+.campo textarea,
+.formulario input {
+	border-radius: 10px;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.formulario input:focus {
+	border-color: var(--morado);
+	box-shadow: 0 0 0 3px rgba(164, 53, 240, 0.14);
+	outline: none;
+}
+
+/* =========================================================
+   Versión 07 · Tarjetas de curso
+   ========================================================= */
+
+.curso-card {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid #e4dfe9;
+	border-radius: 16px;
+	transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.curso-card::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 3px;
+	background: linear-gradient(90deg, var(--morado), #d9a8ff);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.22s ease;
+	z-index: 3;
+}
+
+.curso-card:hover {
+	border-color: #bfa8dc;
+	box-shadow: 0 22px 44px rgba(28, 29, 31, 0.16);
+	transform: translateY(-6px);
+}
+
+.curso-card:hover::before {
+	opacity: 1;
+}
+
+.curso-icono {
+	transition: transform 0.25s ease;
+}
+
+.curso-card:hover .curso-icono {
+	transform: scale(1.08) rotate(-4deg);
+}
+
+/* =========================================================
+   Versión 08 · Tipografía y ritmo
+   ========================================================= */
+
+body {
+	line-height: 1.6;
+	letter-spacing: 0.002em;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+.seccion-cabecera h2 {
+	letter-spacing: -0.03em;
+}
+
+.seccion-subtitulo {
+	max-width: 44rem;
+	line-height: 1.65;
+}
+
+.hero-subtitulo {
+	line-height: 1.7;
+}
+
+.hero-nota {
+	margin-top: -0.9rem;
+	color: #b7b3c2;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.pie-columna h2 {
+	letter-spacing: 0.11em;
+}
+
+/* =========================================================
+   Versión 09 · Gestor de tareas
+   ========================================================= */
+
+.demo-principal {
+	border-top: 3px solid var(--morado);
+	border-radius: var(--radio-grande);
+	box-shadow: 0 14px 34px rgba(28, 29, 31, 0.08);
+}
+
+.lista-cabecera {
+	margin-top: 1rem;
+}
+
+.tarea {
+	border-left: 3px solid transparent;
+	border-radius: 10px;
+	background: #fff;
+	transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tarea:hover {
+	border-color: #c8b5dd;
+	border-left-color: var(--morado);
+	box-shadow: 0 6px 16px rgba(28, 29, 31, 0.06);
+}
+
+.tarea.completada {
+	border-left-color: var(--exito);
+	background: #f3fbf9;
+}
+
+.estado {
+	border: 1px solid #f0dca8;
+}
+
+.tarea.completada .estado {
+	border-color: #b8ddd6;
+}
+
+/* =========================================================
+   Versión 10 · Navegación y pie de página
+   ========================================================= */
+
+.cabecera {
+	box-shadow: 0 8px 24px rgba(28, 29, 31, 0.06);
+}
+
+.pie {
+	background:
+		radial-gradient(circle at 85% 0%, rgba(164, 53, 240, 0.18), transparent 28rem),
+		radial-gradient(circle at 0% 100%, rgba(86, 36, 208, 0.12), transparent 24rem),
+		#141318;
+}
+
+.pie nav a {
+	transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.pie nav a:hover {
+	transform: translateX(2px);
+}
+
+.pie-legal {
+	padding-bottom: 0.2rem;
+}
+
+.pie-columna h2 {
+	position: relative;
+	padding-bottom: 0.45rem;
+}
+
+.pie-columna h2::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 1.6rem;
+	height: 2px;
+	border-radius: 2px;
+	background: var(--morado);
+}
+
+/* =========================================================
+   Versión 11 · Transiciones y ritmo de interacción
+   ========================================================= */
+
+.beneficio-card,
+.testimonio-card,
+.lateral-card,
+.resultado-item,
+.calidad-chip {
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease,
+		background 0.2s ease;
+}
+
+.beneficio-card:hover,
+.testimonio-card:hover,
+.lateral-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 14px 30px rgba(28, 29, 31, 0.08);
+}
+
+.beneficio-card:hover {
+	border-color: #cdb9e8;
+}
+
+.testimonio-card:hover {
+	border-color: #d1d7dc;
+}
+
+.calidad-chip:hover {
+	border-color: var(--morado);
+	color: var(--morado-oscuro);
+}
+
+.enlace-ver,
+.curso-enlace,
+.migas a {
+	transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.enlace-ver:hover,
+.curso-enlace:hover {
+	transform: translateX(2px);
+}
+
+/* =========================================================
+   Versión 12 · Estados, alertas y errores
+   ========================================================= */
+
+.alerta {
+	border-left-width: 4px;
+	border-radius: 10px;
+	box-shadow: 0 4px 12px rgba(28, 29, 31, 0.04);
+}
+
+.alerta.exito {
+	border-left-color: var(--exito);
+}
+
+.alerta.error {
+	border-left-color: var(--error);
+}
+
+.vacio,
+.catalogo-vacio {
+	border-color: #cdb9e8;
+	background:
+		radial-gradient(circle at 50% 0%, rgba(164, 53, 240, 0.06), transparent 14rem),
+		var(--fondo-suave);
+}
+
+.error-codigo {
+	color: var(--morado-oscuro);
+	text-shadow: 0 8px 24px rgba(164, 53, 240, 0.22);
+}
+
+/* =========================================================
+   Versión 13 · Sistema de diseño y consistencia
+   ========================================================= */
+
+:root {
+	--radio: 14px;
+	--radio-grande: 20px;
+	--borde: #d5dae0;
+	--fondo-suave: #f8f9fb;
+}
+
+.beneficio-card,
+.testimonio-card,
+.lateral-card,
+.panel,
+.demo-principal {
+	border-radius: var(--radio);
+}
+
+.demo-principal,
+.cta-final-interna,
+.ruta-resultados-interna {
+	border-radius: var(--radio-grande);
+}
+
+.beneficio-card,
+.testimonio-card,
+.lateral-card {
+	box-shadow: 0 6px 18px rgba(28, 29, 31, 0.05);
+}
