@@ -7,11 +7,14 @@ CodeLab es una academia web de cursos de programación construida con **Java 21*
 
 La aplicación incluye catálogo con búsqueda y filtros, detalle de curso con temario desplegable, ruta de aprendizaje, página de contacto con validación y un **gestor de tareas** que funciona como objeto de prueba.
 
+La interfaz también evoluciona: el diseño HTML/CSS se pule de forma acumulativa en cada versión.
+
 La aplicación está completa desde `version/04`; esta rama conserva esa funcionalidad y añade las pruebas E2E de manejo de errores y diagnóstico.
 
 ## Alcance de esta versión
 
 - Todo lo de `version/11`.
+- Pulido visual acumulativo: alertas, estados vacíos y página 404.
 - `ErroresE2EIT` con 3 pruebas: errores de contacto, página 404 y título vacío.
 - Diagnóstico automático en `target/e2e-debug/` desde `E2EBase`.
 
