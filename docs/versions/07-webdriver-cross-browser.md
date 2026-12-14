@@ -19,6 +19,7 @@ Configurar Selenium WebDriver 4 y ejecutar el recorrido funcional en Chrome, Edg
 ## Qué incluye esta rama
 
 - Todo lo de `version/06`.
+- Pulido visual acumulativo: tarjetas de curso con elevación y acento de color.
 - Dependencia `selenium-java` y perfil Maven `e2e`.
 - Carpeta `driver/` con ChromeDriver, EdgeDriver y GeckoDriver.
 - `DriverFactory`: crea el navegador y resuelve drivers.
