@@ -7,7 +7,7 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('inicio')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 	<section class="hero" aria-labelledby="titulo-hero">
 		<div class="hero-interna">
@@ -130,6 +130,7 @@
 				<form class="formulario" method="post" th:action="@{/tareas}" id="form-tarea">
 					<label class="sr-only" for="titulo">Nueva tarea</label>
 					<input id="titulo" name="titulo" type="text" maxlength="100"
+						aria-describedby="lista-pista" enterkeyhint="done"
 						placeholder="Escribe una tarea y pulsa Añadir" autocomplete="off">
 					<button id="btn-crear" type="submit">Añadir tarea</button>
 				</form>
@@ -138,14 +139,14 @@
 					<p class="contador" th:if="${!#lists.isEmpty(tareas)}">
 						<span th:text="${#lists.size(tareas)}">0</span> tarea(s) en total
 					</p>
-					<span class="lista-pista">Se guardan en memoria</span>
+					<span class="lista-pista" id="lista-pista">Se guardan en memoria</span>
 				</div>
 
-				<p class="vacio" id="lista-vacia" th:if="${#lists.isEmpty(tareas)}">
+				<p class="vacio" id="lista-vacia" role="status" th:if="${#lists.isEmpty(tareas)}">
 					Todavía no hay tareas. ¡Crea la primera!
 				</p>
 
-				<ul id="lista-tareas" class="lista-tareas" th:if="${!#lists.isEmpty(tareas)}">
+				<ul id="lista-tareas" class="lista-tareas" aria-live="polite" th:if="${!#lists.isEmpty(tareas)}">
 					<li class="tarea" th:each="tarea : ${tareas}"
 						th:classappend="${tarea.completada} ? 'completada'"
 						th:attr="data-id=${tarea.id}">
@@ -153,10 +154,12 @@
 						<span class="estado" th:text="${tarea.completada} ? 'Completada' : 'Pendiente'">Pendiente</span>
 						<form method="post" th:action="@{/tareas/{id}/completar(id=${tarea.id})}">
 							<button type="submit" class="btn-completar"
+								th:aria-label="${tarea.completada} ? |Reabrir tarea: ${tarea.titulo}| : |Completar tarea: ${tarea.titulo}|"
 								th:text="${tarea.completada} ? 'Reabrir' : 'Completar'">Completar</button>
 						</form>
 						<form method="post" th:action="@{/tareas/{id}/eliminar(id=${tarea.id})}">
-							<button type="submit" class="btn-eliminar">Eliminar</button>
+							<button type="submit" class="btn-eliminar"
+								th:aria-label="|Eliminar tarea: ${tarea.titulo}|">Eliminar</button>
 						</form>
 					</li>
 				</ul>
