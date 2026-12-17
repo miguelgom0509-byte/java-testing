@@ -21,6 +21,7 @@ Sincronizar la suite con esperas explícitas y condiciones para eliminar esperas
 - Todo lo de `version/10`.
 - Pulido visual acumulativo: transiciones suaves en tarjetas y enlaces.
 - `EsperasE2EIT` con 3 pruebas: confirmación de contacto, cambio de estado de una tarea y resultados de búsqueda.
+- SEO de páginas informativas: JSON-LD `WebPage` en la ruta, `AboutPage` en acerca, `ContactPage` en contacto y `BreadcrumbList` en la ficha de cada curso.
 
 ## Comandos
 
