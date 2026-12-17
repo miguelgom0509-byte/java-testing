@@ -24,6 +24,7 @@ Construir la versión más básica de CodeLab y establecer el lenguaje común de
 - `JavaTestingApplicationTests`: verifica que el contexto de Spring Boot carga.
 - `HelloControllerTests`: verifica el endpoint `/api/hello`.
 - Guía de diseño de casos de prueba y criterios de aceptación.
+- HTML semántico base: `aria-current` en la navegación, secciones etiquetadas con `aria-labelledby`, foco directo al contenido y metadatos de autor y esquema de color.
 
 ## Evolución respecto a la versión anterior
 

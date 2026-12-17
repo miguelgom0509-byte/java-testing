@@ -7,12 +7,12 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('inicio')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
-	<section class="hero">
+	<section class="hero" aria-labelledby="titulo-hero">
 		<div class="contenedor hero-interna">
 			<p class="etiqueta">Academia CodeLab</p>
-			<h1>Aprende a programar.<br><em>Crea lo que imagines.</em></h1>
+			<h1 id="titulo-hero">Aprende a programar.<br><em>Crea lo que imagines.</em></h1>
 			<p class="hero-texto">
 				Cursos gratuitos y prácticos para pasar de cero a tu primer proyecto real.
 				Sin teoría suelta: cada lección termina en código que funciona.
@@ -25,12 +25,12 @@
 		</div>
 	</section>
 
-	<section class="seccion">
+	<section class="seccion" aria-labelledby="titulo-destacados">
 		<div class="contenedor">
 			<div class="seccion-cabecera">
 				<div>
 					<p class="etiqueta">Catálogo inicial</p>
-					<h2>Cursos destacados</h2>
+					<h2 id="titulo-destacados">Cursos destacados</h2>
 				</div>
 				<a class="enlace" th:href="@{/cursos}">Ver todos →</a>
 			</div>
@@ -50,10 +50,10 @@
 		</div>
 	</section>
 
-	<section class="seccion seccion-suave">
+	<section class="seccion seccion-suave" aria-labelledby="titulo-beneficios">
 		<div class="contenedor">
 			<p class="etiqueta">Qué encontrarás</p>
-			<h2>Una base simple para empezar</h2>
+			<h2 id="titulo-beneficios">Una base simple para empezar</h2>
 			<div class="beneficios">
 				<article>
 					<h3>Cursos claros</h3>

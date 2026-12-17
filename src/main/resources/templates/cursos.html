@@ -7,22 +7,22 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
-	<section class="pagina-cabecera">
+	<section class="pagina-cabecera" aria-labelledby="titulo-cursos">
 		<div class="contenedor">
 			<nav class="migas" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span>Cursos</span>
+				<span aria-current="page">Cursos</span>
 			</nav>
 			<p class="etiqueta">Catálogo inicial</p>
-			<h1>Cursos de programación</h1>
+			<h1 id="titulo-cursos">Cursos de programación</h1>
 			<p class="pagina-texto">Seis cursos para empezar. En esta primera versión el listado es simple: todavía no hay búsqueda ni filtros.</p>
 		</div>
 	</section>
 
-	<section class="seccion">
+	<section class="seccion" aria-label="Listado de cursos">
 		<div class="contenedor">
 			<div class="grid-cursos">
 				<article class="curso-card" th:each="curso : ${cursos}">

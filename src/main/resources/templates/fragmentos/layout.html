@@ -5,7 +5,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title th:text="${titulo}">CodeLab</title>
 	<meta name="description" th:content="${descripcion}">
+	<meta name="author" content="CodeLab">
 	<meta name="theme-color" content="#1c1d1f">
+	<meta name="color-scheme" content="light">
 	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
 	<link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
@@ -15,9 +17,12 @@
 	<div class="contenedor cabecera-interna">
 		<a class="marca" th:href="@{/}" aria-label="CodeLab, inicio">code<strong>lab</strong></a>
 		<nav class="nav-principal" aria-label="Navegación principal">
-			<a th:href="@{/}" th:classappend="${seccion == 'inicio'} ? 'activo'">Inicio</a>
-			<a th:href="@{/cursos}" th:classappend="${seccion == 'cursos'} ? 'activo'">Cursos</a>
-			<a th:href="@{/contacto}" th:classappend="${seccion == 'contacto'} ? 'activo'">Contacto</a>
+			<a th:href="@{/}" th:classappend="${seccion == 'inicio'} ? 'activo'"
+				th:attr="aria-current=${seccion == 'inicio' ? 'page' : null}">Inicio</a>
+			<a th:href="@{/cursos}" th:classappend="${seccion == 'cursos'} ? 'activo'"
+				th:attr="aria-current=${seccion == 'cursos' ? 'page' : null}">Cursos</a>
+			<a th:href="@{/contacto}" th:classappend="${seccion == 'contacto'} ? 'activo'"
+				th:attr="aria-current=${seccion == 'contacto' ? 'page' : null}">Contacto</a>
 		</nav>
 	</div>
 </header>
