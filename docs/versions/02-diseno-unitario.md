@@ -23,6 +23,7 @@ Convertir el listado simple de la semana 1 en un catálogo funcional y diseñar 
 - Detalle de curso con temario, instructor, requisitos y proyecto.
 - Estadísticas del catálogo.
 - `CursoServiceTest` con 15 pruebas sobre listado, búsqueda, filtros, estadísticas y coherencia del temario.
+- HTML con metadatos Open Graph y Twitter, búsqueda con teclado optimizado, tarjetas enlazadas por su título y región de resultados anunciada con `aria-live`.
 
 ## Evolución respecto a la versión anterior
 

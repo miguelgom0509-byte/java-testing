@@ -5,15 +5,50 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title th:text="${titulo}">CodeLab</title>
 	<meta name="description" th:content="${descripcion}">
+	<meta name="author" content="CodeLab">
+	<meta name="robots" content="index, follow">
 	<meta name="theme-color" content="#1c1d1f">
 	<meta name="color-scheme" content="light">
+	<meta property="og:site_name" content="CodeLab">
 	<meta property="og:title" th:content="${titulo}">
 	<meta property="og:description" th:content="${descripcion}">
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="es_ES">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" th:content="${titulo}">
+	<meta name="twitter:description" th:content="${descripcion}">
 	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
 	<link rel="stylesheet" th:href="@{/css/estilos.css}">
 	<script th:src="@{/js/app.js}" defer></script>
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "Organization",
+				"@id": "/#organizacion",
+				"name": "CodeLab",
+				"url": "/",
+				"description": "Academia de programación con cursos gratuitos y prácticos.",
+				"sameAs": [ "https://github.com/miguelgom0509-byte/java-testing" ],
+				"contactPoint": {
+					"@type": "ContactPoint",
+					"email": "hola@codelab.dev",
+					"contactType": "customer support",
+					"availableLanguage": "es"
+				}
+			},
+			{
+				"@type": "WebSite",
+				"@id": "/#sitio",
+				"name": "CodeLab",
+				"url": "/",
+				"inLanguage": "es",
+				"publisher": { "@id": "/#organizacion" }
+			}
+		]
+	}
+	</script>
 </head>
 <body>
 
@@ -27,7 +62,7 @@
 
 		<form class="buscador" role="search" method="get" th:action="@{/cursos}">
 			<span class="buscador-icono" aria-hidden="true">⌕</span>
-			<input id="buscador-global" name="q" type="search" th:value="${busqueda}"
+			<input id="buscador-global" name="q" type="search" inputmode="search" enterkeyhint="search" th:value="${busqueda}"
 				placeholder="Busca por curso, tecnología o instructor..." aria-label="Buscar cursos de programación">
 			<button class="buscador-btn" type="submit">Buscar</button>
 		</form>
@@ -67,7 +102,8 @@
 			</div>
 			<p>Aprende programación construyendo aplicaciones reales. Cursos gratuitos, prácticos y con pruebas desde el primer día.</p>
 			<a class="pie-enlace-destacado" href="https://github.com/miguelgom0509-byte/java-testing"
-				target="_blank" rel="noopener">Ver el proyecto en GitHub →</a>
+				target="_blank" rel="noopener noreferrer"
+				aria-label="Ver el proyecto en GitHub (se abre en una pestaña nueva)">Ver el proyecto en GitHub →</a>
 		</div>
 
 		<nav class="pie-columna" aria-label="Cursos">

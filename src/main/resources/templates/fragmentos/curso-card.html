@@ -2,7 +2,8 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<article class="curso-card" th:fragment="tarjeta(curso)">
+<article class="curso-card" th:fragment="tarjeta(curso)"
+	th:attr="aria-labelledby=|titulo-curso-${curso.slug}|">
 	<div class="curso-miniatura" th:classappend="|miniatura-${curso.estilo}|">
 		<span class="curso-insignia" th:if="${!#strings.isEmpty(curso.insignia)}" th:text="${curso.insignia}">Popular</span>
 		<span class="curso-nivel" th:text="${curso.nivel}">Nivel</span>
@@ -11,7 +12,7 @@
 	</div>
 	<div class="curso-cuerpo">
 		<div class="curso-cabecera">
-			<h3 th:text="${curso.titulo}">Curso</h3>
+			<h3 th:id="|titulo-curso-${curso.slug}|" th:text="${curso.titulo}">Curso</h3>
 			<p class="curso-subtitulo" th:text="${curso.subtitulo}">Subtítulo del curso</p>
 		</div>
 		<p class="curso-descripcion" th:text="${curso.descripcion}">Descripción del curso.</p>
@@ -22,9 +23,9 @@
 		</div>
 		<div class="curso-meta">
 			<span th:text="|⏱ ${curso.horas} h|">⏱ 8 h</span>
-			<span>·</span>
+			<span aria-hidden="true">·</span>
 			<span th:text="|${curso.modulos} módulos|">4 módulos</span>
-			<span>·</span>
+			<span aria-hidden="true">·</span>
 			<span th:text="|${curso.estudiantes} estudiantes|">640 estudiantes</span>
 		</div>
 		<div class="curso-temas">
@@ -36,7 +37,8 @@
 				<span th:text="${curso.instructor}">Miguel Gómez</span>
 			</span>
 			<a class="curso-enlace" th:href="@{/cursos/{slug}(slug=${curso.slug})}"
-				th:id="|curso-${curso.slug}|">Ver curso →</a>
+				th:id="|curso-${curso.slug}|"
+				th:aria-label="|Ver curso: ${curso.titulo}|">Ver curso →</a>
 		</div>
 	</div>
 </article>

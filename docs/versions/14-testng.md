@@ -23,6 +23,7 @@ Incorporar TestNG y `DataProvider` para ejecutar el mismo caso con varios conjun
 - Dependencia TestNG y perfil Maven `testng`.
 - Fuente `src/test/testng/java` añadida solo con el perfil.
 - `CatalogoDataProviderTest` con 13 ejecuciones: 6 slugs, 6 búsquedas y 1 prueba de estadísticas.
+- Ruta de aprendizaje estructurada: JSON-LD `ItemList` con las tres fases y su orden, complementando la página `WebPage` de la ruta.
 
 ## Comandos
 

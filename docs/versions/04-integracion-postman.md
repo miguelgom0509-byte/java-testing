@@ -27,6 +27,7 @@ Completar la aplicación con ruta de aprendizaje, acerca, 404 y navegación resp
 - `ContactoIntegracionTest` con 6 pruebas.
 - `TareaIntegracionTest` con 5 pruebas.
 - Colección `postman/CodeLab.postman_collection.json` con 8 peticiones.
+- HTML semántico y SEO base: `aria-current` en las migas, foco directo al contenido, metadatos de autor y Twitter, JSON-LD de organización y sitio, tarjetas enlazadas por su título y regiones de estado anunciadas con `aria-live`.
 
 ## Evolución respecto a la versión anterior
 
