@@ -5681,6 +5681,7 @@ body.menu-abierto {
 	background: #faf7ff;
 }
 
+/* Oculta accesos duplicados si una plantilla antigua sigue en caché. */
 .nav-movil-acciones {
 	display: none;
 }
@@ -5738,33 +5739,6 @@ body.menu-abierto {
 
 	.nav-principal > a::after {
 		display: none;
-	}
-
-	.nav-movil-acciones {
-		display: flex;
-		gap: 0.55rem;
-		margin-top: 0.45rem;
-		padding: 0.65rem 0.35rem 0.2rem;
-		border-top: 1px solid #e8eaf0;
-	}
-
-	.nav-movil-acciones .btn {
-		flex: 1;
-		justify-content: center;
-		min-height: 44px;
-		padding: 0.65rem 0.8rem;
-		font-size: 0.85rem;
-		font-weight: 700;
-	}
-
-	.nav-movil-acciones .btn-fantasma,
-	.nav-movil-acciones .btn-fantasma:hover {
-		color: var(--tinta);
-	}
-
-	.nav-movil-acciones .btn-oscuro,
-	.nav-movil-acciones .btn-oscuro:hover {
-		color: #ffffff;
 	}
 }
 
