@@ -22,6 +22,7 @@ Cerrar el proyecto con todas las suites integradas, una prueba de aceptación de
 - Pulido visual acumulativo y acabado de producto: portada, catálogo, detalle, formularios y pie renovados, con estilos de impresión.
 - `ProyectoFinalE2EIT`: un estudiante busca un curso, abre su temario, envía una solicitud de contacto y usa el gestor de tareas.
 - Documentación final con el mapa de las 16 semanas y las 16 ramas.
+- Auditoría final HTML: JSON-LD `WebPage` en la portada enlazado con sitio y organización, y aviso accesible de apertura en pestaña nueva en el enlace a GitHub.
 
 ## Comandos
 

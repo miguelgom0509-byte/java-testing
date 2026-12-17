@@ -7,14 +7,14 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 	<section class="pagina-hero catalogo-hero" aria-labelledby="titulo-catalogo">
 		<div class="pagina-hero-interna">
 			<nav class="migas migas-claras" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span>Cursos</span>
+				<span aria-current="page">Cursos</span>
 			</nav>
 			<p class="seccion-etiqueta">Catálogo completo</p>
 			<h1 id="titulo-catalogo">Cursos de programación</h1>
@@ -36,7 +36,7 @@
 				<form class="catalogo-busqueda" method="get" th:action="@{/cursos}" role="search">
 					<label class="sr-only" for="busqueda-catalogo">Buscar cursos</label>
 					<span class="catalogo-busqueda-icono" aria-hidden="true">⌕</span>
-					<input id="busqueda-catalogo" name="q" type="search" th:value="${busqueda}"
+					<input id="busqueda-catalogo" name="q" type="search" inputmode="search" enterkeyhint="search" th:value="${busqueda}"
 						placeholder="Busca por curso, tecnología, instructor o proyecto...">
 					<input type="hidden" name="nivel" th:if="${!#strings.isEmpty(nivelActivo)}" th:value="${nivelActivo}">
 					<button class="btn btn-oscuro" type="submit">Buscar</button>
@@ -44,16 +44,19 @@
 
 				<nav class="filtros" aria-label="Filtrar cursos por nivel">
 					<a class="filtro" th:href="@{/cursos(q=${busqueda})}"
-						th:classappend="${#strings.isEmpty(nivelActivo)} ? 'activo'">Todos</a>
+						th:classappend="${#strings.isEmpty(nivelActivo)} ? 'activo'"
+						th:attr="aria-current=${#strings.isEmpty(nivelActivo)} ? 'true' : null">Todos</a>
 					<a class="filtro" th:each="nivel : ${niveles}" th:href="@{/cursos(nivel=${nivel},q=${busqueda})}"
-						th:classappend="${nivel == nivelActivo} ? 'activo'" th:text="${nivel}">Principiante</a>
+						th:classappend="${nivel == nivelActivo} ? 'activo'"
+						th:attr="aria-current=${nivel == nivelActivo} ? 'true' : null"
+						th:text="${nivel}">Principiante</a>
 				</nav>
 			</div>
 
 			<div class="catalogo-cabecera">
 				<div>
 					<h2 id="titulo-resultados" class="sr-only">Resultados</h2>
-					<p class="resultado">
+					<p class="resultado" role="status" aria-live="polite">
 						<strong th:text="${#lists.size(cursos)}">6</strong>
 						<span th:text="${#lists.size(cursos) == 1} ? 'curso encontrado' : 'cursos encontrados'">cursos encontrados</span>
 					</p>
@@ -62,7 +65,7 @@
 						<span th:if="${!#strings.isEmpty(nivelActivo)}" th:text="|Nivel: ${nivelActivo}|">Nivel: Principiante</span>
 						<span th:if="${!#strings.isEmpty(nivelActivo) and busqueda != null}"> · </span>
 						<span th:if="${busqueda != null}" th:text="|Búsqueda: “${busqueda}”|">Búsqueda: “java”</span>
-						<a th:href="@{/cursos}">Limpiar filtros</a>
+						<a th:href="@{/cursos}" aria-label="Limpiar filtros y ver todos los cursos">Limpiar filtros</a>
 					</p>
 				</div>
 				<a class="enlace-ver" th:href="@{/ruta}">Ver ruta sugerida →</a>
@@ -74,7 +77,7 @@
 				</th:block>
 			</div>
 
-			<div class="vacio catalogo-vacio" id="sin-resultados" th:if="${#lists.isEmpty(cursos)}">
+			<div class="vacio catalogo-vacio" id="sin-resultados" role="status" aria-live="polite" th:if="${#lists.isEmpty(cursos)}">
 				<span class="vacio-icono" aria-hidden="true">⌕</span>
 				<h2>No encontramos ese curso</h2>
 				<p th:if="${busqueda == null}">No hay cursos para este nivel.</p>
@@ -85,10 +88,10 @@
 				<a class="btn btn-primario" th:href="@{/cursos}">Ver todos los cursos</a>
 			</div>
 
-			<div class="catalogo-ayuda">
+			<div class="catalogo-ayuda" role="region" aria-labelledby="titulo-ayuda-catalogo">
 				<div>
 					<p class="seccion-etiqueta">¿No sabes por dónde empezar?</p>
-					<h2>Elige según tu objetivo, no según el lenguaje</h2>
+					<h2 id="titulo-ayuda-catalogo">Elige según tu objetivo, no según el lenguaje</h2>
 					<p>Si quieres crear aplicaciones, empieza por Java. Si te atraen los datos, prueba Python. Si buscas publicar en web, sigue la ruta full stack.</p>
 				</div>
 				<div class="catalogo-ayuda-acciones">
@@ -99,6 +102,16 @@
 		</div>
 	</section>
 
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "CollectionPage",
+		"name": "Cursos de programación · CodeLab",
+		"description": "Catálogo de cursos gratuitos de Java, Python, desarrollo web, SQL, testing y Git.",
+		"inLanguage": "es",
+		"isPartOf": { "@id": "/#sitio" }
+	}
+	</script>
 </main>
 
 <footer th:replace="~{fragmentos/layout :: pie}"></footer>

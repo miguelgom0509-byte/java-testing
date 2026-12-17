@@ -7,14 +7,14 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('acerca')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 	<section class="pagina-hero" aria-labelledby="titulo-acerca">
 		<div class="pagina-hero-interna">
 			<nav class="migas migas-claras" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span>Acerca</span>
+				<span aria-current="page">Acerca</span>
 			</nav>
 			<p class="seccion-etiqueta">Quiénes somos</p>
 			<h1 id="titulo-acerca">Acerca de CodeLab</h1>
@@ -103,7 +103,7 @@
 				<h2 id="titulo-historia">Un método, tres momentos</h2>
 				<p class="historia-texto">No vendemos humo: cada curso se construye, se prueba y se explica como si fuera código de producción.</p>
 			</div>
-			<ol class="historia-pasos">
+			<ol class="historia-pasos" aria-label="Momentos del método de trabajo">
 				<li>
 					<span class="historia-numero">01</span>
 					<div>
@@ -136,7 +136,7 @@
 				<h2 id="titulo-stack">Con las que vas a trabajar</h2>
 				<p class="seccion-subtitulo">Herramientas actuales, explicadas desde lo esencial.</p>
 			</div>
-			<div class="stack-chips">
+			<div class="stack-chips" role="group" aria-label="Tecnologías del programa">
 				<span>Java 21</span>
 				<span>Spring Boot 4</span>
 				<span>Thymeleaf</span>
@@ -165,6 +165,17 @@
 		</div>
 	</section>
 
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "AboutPage",
+		"name": "Acerca de CodeLab",
+		"description": "CodeLab es una academia práctica de programación: cursos gratuitos de Java, Python, web, SQL y testing con proyectos reales y pruebas automatizadas.",
+		"inLanguage": "es",
+		"isPartOf": { "@id": "/#sitio" },
+		"about": { "@id": "/#organizacion" }
+	}
+	</script>
 </main>
 
 <footer th:replace="~{fragmentos/layout :: pie}"></footer>
