@@ -77,6 +77,10 @@
 				th:attr="aria-current=${seccion == 'contacto' ? 'page' : null}">Contacto</a>
 			<a id="nav-acerca" th:href="@{/acerca}" th:classappend="${seccion == 'acerca'} ? 'activo'"
 				th:attr="aria-current=${seccion == 'acerca' ? 'page' : null}">Acerca</a>
+			<div class="nav-movil-acciones">
+				<a class="btn btn-fantasma" th:href="@{/contacto}">Hablemos</a>
+				<a class="btn btn-oscuro" th:href="@{/cursos}">Empezar gratis</a>
+			</div>
 		</nav>
 
 		<div class="acciones-cabecera">

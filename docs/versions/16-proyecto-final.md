@@ -23,6 +23,7 @@ Cerrar el proyecto con todas las suites integradas, una prueba de aceptación de
 - `ProyectoFinalE2EIT`: un estudiante busca un curso, abre su temario, envía una solicitud de contacto y usa el gestor de tareas.
 - Documentación final con el mapa de las 16 semanas y las 16 ramas.
 - Auditoría final HTML: JSON-LD `WebPage` en la portada enlazado con sitio y organización, y aviso accesible de apertura en pestaña nueva en el enlace a GitHub.
+- Acabado funcional: menú móvil con foco atrapado y bloqueo de scroll, contador de mensaje, alertas enfocadas, respaldo al compartir, buscador en la 404 y página 500 amigable.
 
 ## Comandos
 

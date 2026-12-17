@@ -133,7 +133,7 @@
 				</div>
 
 				<div th:if="${mensaje}" class="alerta exito" id="mensaje" role="status" th:text="${mensaje}"></div>
-				<div th:if="${error}" class="alerta error" id="mensaje-error" role="alert" th:text="${error}"></div>
+				<div th:if="${error}" class="alerta error" id="mensaje-error" role="alert" tabindex="-1" th:text="${error}"></div>
 
 				<form class="formulario" method="post" th:action="@{/tareas}" id="form-tarea" aria-label="Añadir una tarea">
 					<label class="sr-only" for="titulo">Nueva tarea</label>
