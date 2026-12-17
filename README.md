@@ -61,7 +61,7 @@ Cada página conserva un único `h1`, el menú móvil mantiene `aria-expanded` y
 
 ### Acabado funcional
 
-- Menú móvil con cierre por `Escape`, clic fuera, bloqueo del scroll de fondo, foco atrapado mientras está abierto y accesos rápidos a catálogo y contacto.
+- Menú móvil con cierre por `Escape`, clic fuera, bloqueo del scroll de fondo y foco atrapado mientras está abierto.
 - Formulario de contacto con contador de caracteres en vivo que avisa cuando faltan los 10 mínimos y alertas de error enfocadas automáticamente.
 - Página 404 con buscador rápido y sugerencias, además de una página 500 amigable.
 - Botón de compartir con respaldo de portapapeles y aviso accesible del resultado.

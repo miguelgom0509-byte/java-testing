@@ -18,7 +18,7 @@
 	<meta name="twitter:title" th:content="${titulo}">
 	<meta name="twitter:description" th:content="${descripcion}">
 	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
-	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+	<link rel="stylesheet" th:href="@{/css/estilos.css(v=16)}">
 	<script th:src="@{/js/app.js}" defer></script>
 	<script type="application/ld+json">
 	{
@@ -77,10 +77,6 @@
 				th:attr="aria-current=${seccion == 'contacto' ? 'page' : null}">Contacto</a>
 			<a id="nav-acerca" th:href="@{/acerca}" th:classappend="${seccion == 'acerca'} ? 'activo'"
 				th:attr="aria-current=${seccion == 'acerca' ? 'page' : null}">Acerca</a>
-			<div class="nav-movil-acciones">
-				<a class="btn btn-fantasma" th:href="@{/contacto}">Hablemos</a>
-				<a class="btn btn-oscuro" th:href="@{/cursos}">Empezar gratis</a>
-			</div>
 		</nav>
 
 		<div class="acciones-cabecera">
