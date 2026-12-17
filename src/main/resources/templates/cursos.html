@@ -7,14 +7,14 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 	<section class="pagina-hero catalogo-hero" aria-labelledby="titulo-catalogo">
 		<div class="pagina-hero-interna">
 			<nav class="migas migas-claras" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span>Cursos</span>
+				<span aria-current="page">Cursos</span>
 			</nav>
 			<p class="seccion-etiqueta">Catálogo completo</p>
 			<h1 id="titulo-catalogo">Cursos de programación</h1>
@@ -36,7 +36,7 @@
 				<form class="catalogo-busqueda" method="get" th:action="@{/cursos}" role="search">
 					<label class="sr-only" for="busqueda-catalogo">Buscar cursos</label>
 					<span class="catalogo-busqueda-icono" aria-hidden="true">⌕</span>
-					<input id="busqueda-catalogo" name="q" type="search" th:value="${busqueda}"
+					<input id="busqueda-catalogo" name="q" type="search" inputmode="search" enterkeyhint="search" th:value="${busqueda}"
 						placeholder="Busca por curso, tecnología, instructor o proyecto...">
 					<input type="hidden" name="nivel" th:if="${!#strings.isEmpty(nivelActivo)}" th:value="${nivelActivo}">
 					<button class="btn btn-oscuro" type="submit">Buscar</button>
@@ -53,7 +53,7 @@
 			<div class="catalogo-cabecera">
 				<div>
 					<h2 id="titulo-resultados" class="sr-only">Resultados</h2>
-					<p class="resultado">
+					<p class="resultado" role="status" aria-live="polite">
 						<strong th:text="${#lists.size(cursos)}">6</strong>
 						<span th:text="${#lists.size(cursos) == 1} ? 'curso encontrado' : 'cursos encontrados'">cursos encontrados</span>
 					</p>
@@ -74,7 +74,7 @@
 				</th:block>
 			</div>
 
-			<div class="vacio catalogo-vacio" id="sin-resultados" th:if="${#lists.isEmpty(cursos)}">
+			<div class="vacio catalogo-vacio" id="sin-resultados" role="status" th:if="${#lists.isEmpty(cursos)}">
 				<span class="vacio-icono" aria-hidden="true">⌕</span>
 				<h2>No encontramos ese curso</h2>
 				<p th:if="${busqueda == null}">No hay cursos para este nivel.</p>
@@ -99,6 +99,16 @@
 		</div>
 	</section>
 
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "CollectionPage",
+		"name": "Cursos de programación · CodeLab",
+		"description": "Catálogo de cursos gratuitos de Java, Python, desarrollo web, SQL, testing y Git.",
+		"inLanguage": "es",
+		"isPartOf": { "@id": "/#sitio" }
+	}
+	</script>
 </main>
 
 <footer th:replace="~{fragmentos/layout :: pie}"></footer>
