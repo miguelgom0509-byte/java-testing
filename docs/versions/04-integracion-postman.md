@@ -23,6 +23,7 @@ Validar la integración entre controladores, servicios y vistas con pruebas HTTP
 - `ContactoIntegracionTest` con 6 pruebas de formulario, validación y normalización.
 - `TareaIntegracionTest` con 5 pruebas de creación, estado y borrado.
 - Colección `postman/CodeLab.postman_collection.json` con 8 peticiones.
+- HTML semántico y SEO base: `aria-current` en las migas, foco directo al contenido, metadatos de autor y Twitter, JSON-LD de organización y sitio, tarjetas enlazadas por su título y regiones de estado anunciadas con `aria-live`.
 
 ## Comandos
 

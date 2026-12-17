@@ -21,6 +21,7 @@ Grabar y ejecutar un recorrido funcional con Selenium IDE antes de programar la 
 - Todo lo de `version/05`.
 - Proyecto `selenium-ide/codelab.side` con el recorrido de inicio, catálogo y detalle.
 - Guía de uso de Selenium IDE y relación con la suite WebDriver.
+- Indexación selectiva y FAQ: `noindex, nofollow` en la página 404, `robots` explícito en el resto del sitio y JSON-LD `FAQPage` con las preguntas frecuentes de contacto.
 
 ## Comandos
 

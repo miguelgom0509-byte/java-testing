@@ -21,6 +21,7 @@ Automatizar la colección de integración con Newman y publicar un reporte repro
 - Todo lo de `version/04`.
 - Script `postman/run-newman.ps1` con reporte en `target/newman-report.json`.
 - Documentación de la ejecución manual en Postman y automatizada con Newman.
+- Datos estructurados de catálogo: JSON-LD `CollectionPage` en `/cursos` y `Course` con valoración, nivel y oferta gratuita en la ficha de cada curso.
 
 ## Comandos
 

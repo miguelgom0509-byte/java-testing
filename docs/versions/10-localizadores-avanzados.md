@@ -20,6 +20,7 @@ Resolver localizadores avanzados para el pie de página, el menú responsive y e
 
 - Todo lo de `version/09`.
 - `NavegacionE2EIT` con 3 pruebas: pie de página, menú móvil y sección activa.
+- Jerarquía y regiones complementarias: separadores decorativos ocultos a lectores, región de ayuda del catálogo con título propio, recomendación de ruta etiquetada por su encabezado y cuerpo del curso nombrado.
 
 ## Comandos
 

@@ -21,6 +21,7 @@ Refactorizar la suite E2E con Page Object Model: cada página encapsula sus loca
 - Todo lo de `version/12`.
 - Paquete `e2e/pages/` con `PaginaBase`, `InicioPage`, `CatalogoPage`, `CursoDetallePage`, `ContactoPage`, `RutaPage`, `AcercaPage`, `Pagina404Page` y `TareasPage`.
 - Las 18 pruebas E2E reescritas con Page Objects; las pruebas didácticas de esperas y errores se consolidan en las clases POM.
+- Organización enriquecida: el JSON-LD de CodeLab incorpora el perfil público de GitHub y un punto de contacto de soporte con correo y idioma.
 
 ## Comandos
 

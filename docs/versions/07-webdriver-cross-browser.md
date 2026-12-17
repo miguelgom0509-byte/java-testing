@@ -24,6 +24,7 @@ Configurar Selenium WebDriver 4 y ejecutar el recorrido funcional en Chrome, Edg
 - `DriverFactory`: crea el navegador y resuelve drivers.
 - `E2EBase`: puerto aleatorio, esperas y diagnóstico.
 - `CrossBrowserE2EIT`: 2 recorridos × 3 navegadores = 6 ejecuciones.
+- Formularios accesibles: ayudas asociadas con `aria-describedby`, campos obligatorios con `aria-required`, teclados optimizados (`inputmode`, `enterkeyhint`) y correo sin autocorrección.
 
 ## Comandos
 

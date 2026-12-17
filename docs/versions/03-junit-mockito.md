@@ -22,6 +22,7 @@ Completar la suite unitaria con JUnit 5 y Mockito, aislando dependencias y cubri
 - Todo lo de `version/02`.
 - `TareaServiceTest` con 6 pruebas de creación, validación, cambio de estado y borrado.
 - `ContactoServiceTest` con 10 pruebas de validación, normalización e identificadores.
+- HTML accesible para formularios y tareas: ayudas asociadas con `aria-describedby`, botones con nombre contextual (`aria-label`), regiones de estado vivas, datos estructurados JSON-LD y navegación del pie como `nav` etiquetado.
 
 ## Comandos
 

@@ -20,6 +20,7 @@ Automatizar interacciones completas: escribir, hacer clic, enviar formularios, l
 
 - Todo lo de `version/08`.
 - `TareasE2EIT` con 2 pruebas: flujo completo del gestor y error de título vacío.
+- Regiones informativas y 404: título de error asociado al `main`, sugerencias como `nav` etiquetado, listas de ruta e historia con nombre accesible y FAQ agrupadas.
 
 ## Comandos
 

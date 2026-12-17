@@ -22,6 +22,7 @@ Automatizar pruebas contra una base de datos relacional con H2 en memoria, `Jdbc
 - Dependencias de prueba `spring-jdbc` y `h2`.
 - `BaseDatosTest` con 6 pruebas: CRUD, restricción `NOT NULL`, conteo y consulta filtrada.
 - Base H2 en memoria `jdbc:h2:mem:codelab_bd`, recreada antes de cada prueba.
+- Avisos del gestor de tareas y errores: contador con `role=status` y `aria-live`, mensaje de lista vacía anunciado y lista de errores del formulario etiquetada.
 
 ## Comandos
 

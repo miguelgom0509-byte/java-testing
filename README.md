@@ -18,6 +18,28 @@ La aplicación está completa desde `version/04`; esta rama conserva esa funcion
 - `ProyectoFinalE2EIT`: un estudiante busca un curso, abre su temario, envía una solicitud de contacto y usa el gestor de tareas.
 - Documentación final con el mapa de las 16 semanas y las 16 ramas.
 
+## Evolución HTML y accesibilidad
+
+El HTML también crece de forma acumulativa sin cambiar IDs, clases, textos ni flujos usados por las pruebas. Las ramas `version/01` a `version/03` incorporan la base semántica, los metadatos sociales, los datos estructurados y los formularios accesibles; a partir de `version/04` cada rama añade una capa:
+
+| Rama | Capa HTML acumulada |
+|---|---|
+| `version/04` | `aria-current` en migas, foco al contenido, metadatos sociales, JSON-LD de organización y sitio, tarjetas etiquetadas y `aria-live` |
+| `version/05` | JSON-LD `CollectionPage` y `Course` |
+| `version/06` | `noindex` en la 404, `robots` explícito y `FAQPage` |
+| `version/07` | `aria-describedby`, `aria-required`, `inputmode` y `enterkeyhint` en formularios |
+| `version/08` | `aria-current` en filtros activos y aviso de catálogo vacío |
+| `version/09` | Regiones informativas, 404 y FAQ etiquetadas |
+| `version/10` | Separadores decorativos ocultos y regiones complementarias con título |
+| `version/11` | JSON-LD `WebPage`, `AboutPage`, `ContactPage` y `BreadcrumbList` |
+| `version/12` | `aria-live` en compartir y formularios con nombre accesible |
+| `version/13` | Organización enriquecida con GitHub y punto de contacto |
+| `version/14` | `ItemList` de fases de la ruta |
+| `version/15` | Contador y avisos del gestor de tareas accesibles |
+| `version/16` | `WebPage` en la portada y aviso de pestaña nueva en GitHub |
+
+Cada página conserva un único `h1`, el menú móvil mantiene `aria-expanded` y el pie no duplica enlaces. El detalle de cada capa está en `docs/versions/01-fundamentos.md` a `docs/versions/16-proyecto-final.md`.
+
 ## Niveles de prueba
 
 | Nivel | Tecnología | Qué cubre | Comando |
