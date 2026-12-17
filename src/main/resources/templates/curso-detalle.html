@@ -7,7 +7,7 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 	<section class="detalle-hero" aria-labelledby="titulo-curso">
 		<div class="detalle-hero-interna">
@@ -16,7 +16,7 @@
 				<span aria-hidden="true">/</span>
 				<a th:href="@{/cursos}">Cursos</a>
 				<span aria-hidden="true">/</span>
-				<span th:text="${curso.titulo}">Curso</span>
+				<span aria-current="page" th:text="${curso.titulo}">Curso</span>
 			</nav>
 
 			<div class="detalle-cabecera">
@@ -58,7 +58,7 @@
 		</div>
 	</section>
 
-	<section class="detalle-cuerpo">
+	<section class="detalle-cuerpo" aria-label="Información del curso">
 		<div class="detalle-grid">
 			<div class="detalle-contenido">
 				<section aria-labelledby="titulo-aprender">
@@ -209,6 +209,32 @@
 		</div>
 	</section>
 
+	<script type="application/ld+json" th:inline="javascript">
+	{
+		"@context": "https://schema.org",
+		"@type": "Course",
+		"name": /*[[${curso.titulo}]]*/ "Curso",
+		"description": /*[[${curso.descripcion}]]*/ "Descripción del curso",
+		"inLanguage": "es",
+		"provider": {
+			"@type": "Organization",
+			"name": "CodeLab",
+			"sameAs": "https://github.com/miguelgom0509-byte/java-testing"
+		},
+		"offers": {
+			"@type": "Offer",
+			"price": "0",
+			"priceCurrency": "EUR",
+			"availability": "https://schema.org/InStock"
+		},
+		"educationalLevel": /*[[${curso.nivel}]]*/ "Principiante",
+		"aggregateRating": {
+			"@type": "AggregateRating",
+			"ratingValue": [[${curso.rating}]],
+			"reviewCount": [[${curso.resenas}]]
+		}
+	}
+	</script>
 </main>
 
 <footer th:replace="~{fragmentos/layout :: pie}"></footer>

@@ -7,14 +7,14 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('ruta')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 	<section class="pagina-hero" aria-labelledby="titulo-ruta">
 		<div class="pagina-hero-interna">
 			<nav class="migas migas-claras" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span>Ruta</span>
+				<span aria-current="page">Ruta</span>
 			</nav>
 			<p class="seccion-etiqueta">Aprende con orden</p>
 			<h1 id="titulo-ruta">Tu ruta de aprendizaje</h1>
@@ -38,7 +38,7 @@
 					<h2 id="titulo-fases">De cero a tu primer proyecto</h2>
 					<p>Empieza por los fundamentos, elige una especialidad y termina construyendo una aplicación que puedes publicar.</p>
 				</div>
-				<ol class="ruta-fases">
+				<ol class="ruta-fases" aria-label="Fases de la ruta de aprendizaje">
 					<li class="fase">
 						<div class="fase-cabecera">
 							<span class="fase-numero">1</span>
@@ -104,9 +104,9 @@
 				</ol>
 			</div>
 
-			<aside class="ruta-cta" aria-label="Recomendaciones de la ruta">
+			<aside class="ruta-cta" aria-labelledby="titulo-cta-ruta">
 				<p class="seccion-etiqueta">¿Listo?</p>
-				<h2>Empieza hoy mismo</h2>
+				<h2 id="titulo-cta-ruta">Empieza hoy mismo</h2>
 				<p>Todos los cursos son gratuitos y puedes avanzar a tu ritmo. La constancia importa más que la velocidad.</p>
 				<a class="btn btn-primario btn-grande btn-bloque" th:href="@{/cursos}">Explorar cursos</a>
 				<a class="btn btn-fantasma btn-grande btn-bloque" th:href="@{/contacto}">Hablar con el equipo</a>

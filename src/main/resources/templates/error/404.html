@@ -1,27 +1,39 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Página no encontrada · CodeLab', 'La página que buscas no existe o cambió de lugar. Explora el catálogo de cursos o vuelve al inicio de CodeLab.')}"></head>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Página no encontrada · CodeLab</title>
+	<meta name="description" content="La página que buscas no existe o cambió de lugar. Explora el catálogo de cursos o vuelve al inicio de CodeLab.">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="author" content="CodeLab">
+	<meta name="theme-color" content="#1c1d1f">
+	<meta name="color-scheme" content="light">
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+	<script th:src="@{/js/app.js}" defer></script>
+</head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
 <header th:replace="~{fragmentos/layout :: cabecera('')}"></header>
 
-<main class="error-pagina" id="contenido">
+<main class="error-pagina" id="contenido" tabindex="-1" aria-labelledby="titulo-error">
 	<p class="error-codigo" aria-hidden="true">404</p>
 	<p class="seccion-etiqueta">Ruta no encontrada</p>
-	<h1>Página no encontrada</h1>
+	<h1 id="titulo-error">Página no encontrada</h1>
 	<p>El curso o la página que buscas no existe o cambió de lugar. Puedes volver al catálogo y seguir explorando.</p>
 	<div class="error-acciones">
 		<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Ver cursos</a>
 		<a class="btn btn-fantasma btn-grande" th:href="@{/}">Volver al inicio</a>
 	</div>
-	<div class="error-sugerencias">
+	<nav class="error-sugerencias" aria-label="Sugerencias de navegación">
 		<p>Quizá te interese:</p>
 		<a th:href="@{/cursos/java-desde-cero}">Java desde cero</a>
 		<a th:href="@{/ruta}">Ruta de aprendizaje</a>
 		<a th:href="@{/contacto}">Contacto</a>
-	</div>
+	</nav>
 </main>
 
 <footer th:replace="~{fragmentos/layout :: pie}"></footer>
