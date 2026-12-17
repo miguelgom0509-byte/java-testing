@@ -7,7 +7,7 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 	<section class="detalle-hero" aria-labelledby="titulo-curso">
 		<div class="detalle-hero-interna">
@@ -16,7 +16,7 @@
 				<span aria-hidden="true">/</span>
 				<a th:href="@{/cursos}">Cursos</a>
 				<span aria-hidden="true">/</span>
-				<span th:text="${curso.titulo}">Curso</span>
+				<span aria-current="page" th:text="${curso.titulo}">Curso</span>
 			</nav>
 
 			<div class="detalle-cabecera">
