@@ -23,6 +23,7 @@ Completar la aplicación con el gestor de tareas y el formulario de contacto, y 
 - `TareaServiceTest` con 6 pruebas.
 - `ContactoServiceTest` con 10 pruebas.
 - `CursoServiceTest` con 15 pruebas y las 2 pruebas de arranque.
+- HTML accesible para formularios y tareas: ayudas asociadas con `aria-describedby`, botones con nombre context (`aria-label`), regiones de estado vivas, datos estructurados JSON-LD y navegación del pie como `nav` etiquetado.
 
 ## Evolución respecto a la versión anterior
 

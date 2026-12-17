@@ -7,23 +7,23 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
-	<section class="detalle-cabecera">
+	<section class="detalle-cabecera" aria-labelledby="titulo-curso">
 		<div class="contenedor">
 			<nav class="migas" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
 				<a th:href="@{/cursos}">Cursos</a>
 				<span aria-hidden="true">/</span>
-				<span th:text="${curso.titulo}">Curso</span>
+				<span aria-current="page" th:text="${curso.titulo}">Curso</span>
 			</nav>
 
 			<div class="detalle-presentacion">
 				<div class="detalle-icono" aria-hidden="true" th:text="${curso.icono}">☕</div>
 				<div>
 					<p class="etiqueta" th:text="${curso.nivel}">Nivel</p>
-					<h1 th:text="${curso.titulo}">Curso</h1>
+					<h1 id="titulo-curso" th:text="${curso.titulo}">Curso</h1>
 					<p class="detalle-subtitulo" th:text="${curso.subtitulo}">Subtítulo</p>
 					<p class="detalle-descripcion" th:text="${curso.descripcion}">Descripción</p>
 					<div class="detalle-meta">
@@ -40,11 +40,11 @@
 		</div>
 	</section>
 
-	<section class="seccion">
+	<section class="seccion" aria-label="Contenido del curso">
 		<div class="contenedor detalle-grid">
 			<div class="detalle-contenido">
 				<h2>Lo que aprenderás</h2>
-				<ul class="checklist">
+				<ul class="checklist" aria-label="Lo que aprenderás">
 					<li th:each="aprendizaje : ${curso.aprendizajes}" th:text="${aprendizaje}">Aprendizaje</li>
 				</ul>
 
@@ -63,7 +63,7 @@
 				</div>
 			</div>
 
-			<aside class="detalle-lateral">
+			<aside class="detalle-lateral" aria-label="Instructor y requisitos">
 				<div class="panel">
 					<h2>Tu instructor</h2>
 					<p class="instructor-nombre" th:text="${curso.instructor}">Miguel Gómez</p>
