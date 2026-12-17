@@ -2,7 +2,8 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<article class="curso-card" th:fragment="tarjeta(curso)">
+<article class="curso-card" th:fragment="tarjeta(curso)"
+	th:attr="aria-labelledby=|titulo-curso-${curso.slug}|">
 	<div class="curso-miniatura" th:classappend="|miniatura-${curso.estilo}|">
 		<span class="curso-insignia" th:if="${!#strings.isEmpty(curso.insignia)}" th:text="${curso.insignia}">Popular</span>
 		<span class="curso-nivel" th:text="${curso.nivel}">Nivel</span>
@@ -10,7 +11,7 @@
 		<span class="curso-horas" th:text="|${curso.horas} h|">8 h</span>
 	</div>
 	<div class="curso-cuerpo">
-		<h3 th:text="${curso.titulo}">Curso</h3>
+		<h3 th:id="|titulo-curso-${curso.slug}|" th:text="${curso.titulo}">Curso</h3>
 		<p class="curso-subtitulo" th:text="${curso.subtitulo}">Subtítulo del curso.</p>
 		<p class="curso-descripcion" th:text="${curso.descripcion}">Descripción del curso.</p>
 		<div class="curso-rating">
@@ -28,7 +29,8 @@
 		<div class="curso-temas">
 			<span th:each="tema : ${curso.temas}" th:text="${tema}">Tema</span>
 		</div>
-		<a class="curso-enlace" th:href="@{/cursos/{slug}(slug=${curso.slug})}">Ver curso →</a>
+		<a class="curso-enlace" th:href="@{/cursos/{slug}(slug=${curso.slug})}"
+			th:aria-label="|Ver curso: ${curso.titulo}|">Ver curso →</a>
 	</div>
 </article>
 

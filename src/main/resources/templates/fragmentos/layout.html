@@ -5,7 +5,17 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title th:text="${titulo}">CodeLab</title>
 	<meta name="description" th:content="${descripcion}">
+	<meta name="author" content="CodeLab">
 	<meta name="theme-color" content="#1c1d1f">
+	<meta name="color-scheme" content="light">
+	<meta property="og:site_name" content="CodeLab">
+	<meta property="og:title" th:content="${titulo}">
+	<meta property="og:description" th:content="${descripcion}">
+	<meta property="og:type" content="website">
+	<meta property="og:locale" content="es_ES">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" th:content="${titulo}">
+	<meta name="twitter:description" th:content="${descripcion}">
 	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
 	<link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
@@ -17,14 +27,16 @@
 
 		<form class="buscador" role="search" method="get" th:action="@{/cursos}">
 			<label class="sr-only" for="buscador-global">Buscar cursos</label>
-			<input id="buscador-global" name="q" type="search" th:value="${busqueda}"
-				placeholder="Busca por curso, tecnología o instructor...">
+			<input id="buscador-global" name="q" type="search" inputmode="search" enterkeyhint="search"
+				th:value="${busqueda}" placeholder="Busca por curso, tecnología o instructor...">
 			<button type="submit">Buscar</button>
 		</form>
 
 		<nav class="nav-principal" aria-label="Navegación principal">
-			<a th:href="@{/cursos}" th:classappend="${seccion == 'cursos'} ? 'activo'">Cursos</a>
-			<a th:href="@{/contacto}" th:classappend="${seccion == 'contacto'} ? 'activo'">Contacto</a>
+			<a th:href="@{/cursos}" th:classappend="${seccion == 'cursos'} ? 'activo'"
+				th:attr="aria-current=${seccion == 'cursos' ? 'page' : null}">Cursos</a>
+			<a th:href="@{/contacto}" th:classappend="${seccion == 'contacto'} ? 'activo'"
+				th:attr="aria-current=${seccion == 'contacto' ? 'page' : null}">Contacto</a>
 		</nav>
 	</div>
 </header>
@@ -35,10 +47,10 @@
 			<p class="pie-marca">code<strong>lab</strong></p>
 			<p>Aprende programación construyendo aplicaciones reales.</p>
 		</div>
-		<div class="pie-enlaces">
+		<nav class="pie-enlaces" aria-label="Enlaces del pie de página">
 			<a th:href="@{/cursos}">Cursos</a>
 			<a th:href="@{/contacto}">Contacto</a>
-		</div>
+		</nav>
 		<p>© 2026 CodeLab · Versión 02</p>
 	</div>
 </footer>

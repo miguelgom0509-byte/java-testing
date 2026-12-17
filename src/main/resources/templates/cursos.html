@@ -7,17 +7,17 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
-	<section class="pagina-cabecera">
+	<section class="pagina-cabecera" aria-labelledby="titulo-catalogo">
 		<div class="contenedor">
 			<nav class="migas" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span>Cursos</span>
+				<span aria-current="page">Cursos</span>
 			</nav>
 			<p class="etiqueta">Catálogo completo</p>
-			<h1>Cursos de programación</h1>
+			<h1 id="titulo-catalogo">Cursos de programación</h1>
 			<p class="pagina-texto">Seis cursos, tres niveles y un objetivo: que termines escribiendo código real. Busca por tecnología, instructor o proyecto.</p>
 			<ul class="metricas" aria-label="Resumen del catálogo">
 				<li><strong th:text="${estadisticas.cursos}">6</strong><span>cursos</span></li>
@@ -27,13 +27,13 @@
 		</div>
 	</section>
 
-	<section class="seccion">
+	<section class="seccion" aria-label="Catálogo de cursos">
 		<div class="contenedor">
 			<div class="catalogo-herramientas">
 				<form class="catalogo-busqueda" method="get" th:action="@{/cursos}" role="search">
 					<label class="sr-only" for="busqueda-catalogo">Buscar cursos</label>
-					<input id="busqueda-catalogo" name="q" type="search" th:value="${busqueda}"
-						placeholder="Busca por curso, tecnología, instructor o proyecto...">
+					<input id="busqueda-catalogo" name="q" type="search" inputmode="search" enterkeyhint="search"
+						th:value="${busqueda}" placeholder="Busca por curso, tecnología, instructor o proyecto...">
 					<input type="hidden" name="nivel" th:if="${!#strings.isEmpty(nivelActivo)}" th:value="${nivelActivo}">
 					<button class="btn btn-primario" type="submit">Buscar</button>
 				</form>
@@ -47,7 +47,7 @@
 			</div>
 
 			<div class="resultado-cabecera">
-				<p class="resultado">
+				<p class="resultado" role="status" aria-live="polite">
 					<strong th:text="${#lists.size(cursos)}">6</strong>
 					<span th:text="${#lists.size(cursos) == 1} ? 'curso encontrado' : 'cursos encontrados'">cursos encontrados</span>
 				</p>
@@ -65,7 +65,7 @@
 				</th:block>
 			</div>
 
-			<div class="vacio" id="sin-resultados" th:if="${#lists.isEmpty(cursos)}">
+			<div class="vacio" id="sin-resultados" role="status" th:if="${#lists.isEmpty(cursos)}">
 				<h2>No encontramos ese curso</h2>
 				<p th:if="${busqueda == null}">No hay cursos para este nivel.</p>
 				<p th:if="${busqueda != null}">No hay resultados para <strong th:text="|“${busqueda}”|">“java”</strong>.</p>
