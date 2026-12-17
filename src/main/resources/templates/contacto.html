@@ -7,14 +7,14 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('contacto')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 	<section class="pagina-hero" aria-labelledby="titulo-contacto">
 		<div class="pagina-hero-interna">
 			<nav class="migas migas-claras" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span>Contacto</span>
+				<span aria-current="page">Contacto</span>
 			</nav>
 			<p class="seccion-etiqueta">Contacto</p>
 			<h1 id="titulo-contacto">Hablemos</h1>
@@ -34,7 +34,7 @@
 			<div class="contacto-principal">
 				<p class="seccion-etiqueta">Escríbenos</p>
 				<h2 id="titulo-formulario">Envíanos un mensaje</h2>
-				<p class="contacto-intro">Cuéntanos qué quieres aprender y te orientamos hacia el curso o la ruta que mejor encaje contigo.</p>
+				<p class="contacto-intro" id="contacto-intro">Cuéntanos qué quieres aprender y te orientamos hacia el curso o la ruta que mejor encaje contigo.</p>
 
 				<div class="alerta exito" id="mensaje-exito" role="status"
 					th:if="${mensaje}" th:text="${mensaje}"></div>
@@ -42,30 +42,34 @@
 				<div class="alerta error" id="mensaje-error" role="alert"
 					th:if="${!#lists.isEmpty(errores)}">
 					<strong>Revisa el formulario:</strong>
-					<ul class="errores-lista">
+					<ul class="errores-lista" aria-label="Errores del formulario">
 						<li th:each="error : ${errores}" th:text="${error}">Error</li>
 					</ul>
 				</div>
 
-				<form class="contacto-form" method="post" th:action="@{/contacto}" id="form-contacto">
+				<form class="contacto-form" method="post" th:action="@{/contacto}" id="form-contacto"
+					aria-labelledby="titulo-formulario" aria-describedby="contacto-intro">
 					<div class="campo">
 						<label for="nombre">Nombre</label>
 						<input id="nombre" name="nombre" type="text" maxlength="80" required
+							aria-required="true" enterkeyhint="next"
 							placeholder="Tu nombre" autocomplete="name" th:value="${nombre}">
 					</div>
 
 					<div class="campo">
 						<label for="email">Correo electrónico</label>
 						<input id="email" name="email" type="email" maxlength="120" required
+							aria-required="true" inputmode="email" autocapitalize="none" spellcheck="false"
 							placeholder="tu@correo.com" autocomplete="email" th:value="${email}">
 					</div>
 
 					<div class="campo">
 						<div class="campo-cabecera">
 							<label for="mensaje">Mensaje</label>
-							<span class="campo-ayuda">Mínimo 10 caracteres</span>
+							<span class="campo-ayuda" id="ayuda-mensaje">Mínimo 10 caracteres</span>
 						</div>
-						<textarea id="mensaje" name="mensaje" rows="7" maxlength="1000" required
+						<textarea id="mensaje" name="mensaje" rows="7" maxlength="1000" required aria-required="true"
+							aria-describedby="ayuda-mensaje"
 							placeholder="¿Qué te gustaría aprender? Cuéntanos tu objetivo y tu experiencia previa."
 							th:text="${mensaje}"></textarea>
 					</div>
@@ -100,7 +104,7 @@
 
 				<div class="lateral-card">
 					<h3>Antes de escribir</h3>
-					<div class="faq">
+					<div class="faq" role="group" aria-label="Preguntas frecuentes">
 						<details>
 							<summary>¿Los cursos tienen coste?</summary>
 							<p>No. Todo el contenido es gratuito y puedes avanzar a tu ritmo.</p>
@@ -125,6 +129,49 @@
 		</div>
 	</section>
 
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "¿Los cursos tienen coste?",
+				"acceptedAnswer": { "@type": "Answer", "text": "No. Todo el contenido es gratuito y puedes avanzar a tu ritmo." }
+			},
+			{
+				"@type": "Question",
+				"name": "¿Necesito experiencia previa?",
+				"acceptedAnswer": { "@type": "Answer", "text": "Depende del curso. Los de nivel principiante empiezan desde cero." }
+			},
+			{
+				"@type": "Question",
+				"name": "¿Recibo un certificado?",
+				"acceptedAnswer": { "@type": "Answer", "text": "Sí, al completar el proyecto final del curso." }
+			}
+		]
+	}
+	</script>
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "ContactPage",
+		"name": "Contacto · CodeLab",
+		"description": "Contacta con CodeLab para resolver dudas sobre los cursos de programación, la ruta de aprendizaje o el proyecto práctico.",
+		"inLanguage": "es",
+		"isPartOf": { "@id": "/#sitio" },
+		"mainEntity": {
+			"@type": "Organization",
+			"name": "CodeLab",
+			"contactPoint": {
+				"@type": "ContactPoint",
+				"email": "hola@codelab.dev",
+				"contactType": "customer support",
+				"availableLanguage": "es"
+			}
+		}
+	}
+	</script>
 </main>
 
 <footer th:replace="~{fragmentos/layout :: pie}"></footer>
