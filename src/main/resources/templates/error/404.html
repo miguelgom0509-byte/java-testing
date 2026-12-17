@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: headNoIndex('Página no encontrada · CodeLab', 'La página que buscas no existe o cambió de lugar. Explora el catálogo de cursos o vuelve al inicio de CodeLab.')}"></head>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Página no encontrada · CodeLab</title>
+	<meta name="description" content="La página que buscas no existe o cambió de lugar. Explora el catálogo de cursos o vuelve al inicio de CodeLab.">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="author" content="CodeLab">
+	<meta name="theme-color" content="#1c1d1f">
+	<meta name="color-scheme" content="light">
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+	<script th:src="@{/js/app.js}" defer></script>
+</head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
