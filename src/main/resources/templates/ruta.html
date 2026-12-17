@@ -7,14 +7,14 @@
 
 <header th:replace="~{fragmentos/layout :: cabecera('ruta')}"></header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 	<section class="pagina-hero" aria-labelledby="titulo-ruta">
 		<div class="pagina-hero-interna">
 			<nav class="migas migas-claras" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span>Ruta</span>
+				<span aria-current="page">Ruta</span>
 			</nav>
 			<p class="seccion-etiqueta">Aprende con orden</p>
 			<h1 id="titulo-ruta">Tu ruta de aprendizaje</h1>
