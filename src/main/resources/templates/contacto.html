@@ -39,7 +39,7 @@
 				<div class="alerta exito" id="mensaje-exito" role="status"
 					th:if="${mensaje}" th:text="${mensaje}"></div>
 
-				<div class="alerta error" id="mensaje-error" role="alert"
+				<div class="alerta error" id="mensaje-error" role="alert" tabindex="-1"
 					th:if="${!#lists.isEmpty(errores)}">
 					<strong>Revisa el formulario:</strong>
 					<ul class="errores-lista" aria-label="Errores del formulario">
@@ -67,9 +67,10 @@
 						<div class="campo-cabecera">
 							<label for="mensaje">Mensaje</label>
 							<span class="campo-ayuda" id="ayuda-mensaje">Mínimo 10 caracteres</span>
+							<span class="campo-contador" id="contador-mensaje" aria-live="polite">0/1000</span>
 						</div>
 						<textarea id="mensaje" name="mensaje" rows="7" maxlength="1000" required aria-required="true"
-							aria-describedby="ayuda-mensaje"
+							aria-describedby="ayuda-mensaje contador-mensaje"
 							placeholder="¿Qué te gustaría aprender? Cuéntanos tu objetivo y tu experiencia previa."
 							th:text="${mensaje}"></textarea>
 					</div>

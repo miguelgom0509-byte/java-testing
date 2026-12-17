@@ -28,6 +28,12 @@
 		<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Ver cursos</a>
 		<a class="btn btn-fantasma btn-grande" th:href="@{/}">Volver al inicio</a>
 	</div>
+	<form class="error-busqueda" th:action="@{/cursos}" method="get" role="search">
+		<label class="sr-only" for="busqueda-error">Buscar cursos</label>
+		<input id="busqueda-error" name="q" type="search" inputmode="search" enterkeyhint="search"
+			placeholder="¿Qué te gustaría aprender?">
+		<button class="btn btn-oscuro" type="submit">Buscar</button>
+	</form>
 	<nav class="error-sugerencias" aria-label="Sugerencias de navegación">
 		<p>Quizá te interese:</p>
 		<a th:href="@{/cursos/java-desde-cero}">Java desde cero</a>

@@ -59,6 +59,14 @@ El HTML también crece de forma acumulativa sin cambiar IDs, clases, textos ni f
 
 Cada página conserva un único `h1`, el menú móvil mantiene `aria-expanded` y el pie no duplica enlaces. El detalle de cada capa está en `docs/versions/01-fundamentos.md` a `docs/versions/16-proyecto-final.md`.
 
+### Acabado funcional
+
+- Menú móvil con cierre por `Escape`, clic fuera, bloqueo del scroll de fondo, foco atrapado mientras está abierto y accesos rápidos a catálogo y contacto.
+- Formulario de contacto con contador de caracteres en vivo que avisa cuando faltan los 10 mínimos y alertas de error enfocadas automáticamente.
+- Página 404 con buscador rápido y sugerencias, además de una página 500 amigable.
+- Botón de compartir con respaldo de portapapeles y aviso accesible del resultado.
+- Gestor de tareas adaptado a móvil en cuadrícula y áreas táctiles de al menos 44 px en filtros y menú.
+
 ## Niveles de prueba
 
 | Nivel | Tecnología | Qué cubre | Comando |
