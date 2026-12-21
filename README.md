@@ -81,7 +81,7 @@ Cada página conserva un único `h1`, el menú móvil mantiene `aria-expanded` y
 | TestNG | TestNG + DataProvider | 13 ejecuciones parametrizadas | `.\mvnw.cmd test -Ptestng` |
 | Base de datos | H2 + JdbcTemplate | CRUD, restricciones y consultas | `.\mvnw.cmd test` |
 
-La suite de esta rama suma **82 pruebas con navegador** (JUnit + E2E) en verde. Consulta `docs/versions/16-proyecto-final.md` para el detalle y la relación con el sílabo.
+La entrega final suma **95 ejecuciones en verde**: 63 pruebas JUnit (unitarias, integración y base de datos), 19 pruebas E2E con Selenium y 13 pruebas TestNG con DataProvider. Consulta `docs/versions/16-proyecto-final.md` para el detalle y la relación con el sílabo.
 
 ## Requisitos
 
@@ -143,6 +143,22 @@ Abre `http://localhost:8080`.
 
 - `docs/versions/16-proyecto-final.md` — alcance, comandos y checklist de esta semana.
 - `docs/silabo/README.md` — mapa completo de las 16 semanas y las ramas.
+- `docs/informe-completo-codelab.pdf` — informe completo del proyecto y de todas las ramas.
+- `docs/informe-mejoras-codelab.pdf` — informe de mejoras de la interfaz y accesibilidad.
+
+## Estado de las ramas
+
+| Rama | Estado y contenido |
+|---|---|
+| `version/01` … `version/16` | Las 16 ramas semanales publicadas; cada una es acumulativa y conserva las pruebas y la documentación anteriores. |
+| `main` | Entrega final integrada, documentación y corrección de caché de la cabecera. |
+| `desarrollo` | Guía de integración en `docs/ramas/desarrollo.md`, rebasada sobre `main`. |
+| `entrega` | Guía de presentación en `docs/ramas/entrega.md`, rebasada sobre `main`. |
+| `interface` | Línea de diseño previa, conservada sin modificaciones. |
+
+### Corrección de la cabecera
+
+Se eliminaron los enlaces duplicados del menú de navegación, se añadió una regla CSS defensiva para restos de plantillas antiguas en caché, se versionó el CSS como `estilos.css?v=16` y se configuró `Cache-Control: no-cache` para recursos estáticos. Si la aplicación sigue abierta en `localhost:8080` desde antes de la corrección, recarga con `Ctrl+F5` o reinicia la ejecución.
 
 ## Mapa de las 16 semanas
 
