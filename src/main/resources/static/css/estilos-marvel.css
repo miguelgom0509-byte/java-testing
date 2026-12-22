@@ -2931,6 +2931,65 @@ a:hover { color: var(--marvel-red-bright); }
 .miniatura-mistico { background: linear-gradient(135deg, #0d1b2a 0%, #4527a0 55%, #ff7043 100%); }
 .miniatura-simbionte { background: linear-gradient(135deg, #000000 0%, #263238 55%, var(--marvel-red) 100%); }
 
+/* =========================================================
+   Gradientes personalizados por personaje (18 héroes)
+   Cada gradiente usa los colores icónicos del personaje
+   ========================================================= */
+
+/* Spider-Man: Rojo y azul clásico de Queens */
+.miniatura-spider-man { background: linear-gradient(135deg, #e62429 0%, #1e3a5f 50%, #0d1b2a 100%); }
+
+/* Iron Man: Rojo y dorado de la armadura Mark */
+.miniatura-iron-man { background: linear-gradient(135deg, #e62429 0%, #c41e3a 40%, #ffd700 70%, #fff8e1 100%); }
+
+/* Capitán América: Rojo, blanco y azul patriótico */
+.miniatura-captain-america { background: linear-gradient(135deg, #e62429 0%, #ffffff 33%, #1e3a5f 66%, #0d1b2a 100%); }
+
+/* Thor: Azul asgardiano, dorado y relámpago */
+.miniatura-thor { background: linear-gradient(135deg, #1e3a5f 0%, #4527a0 35%, #ffd700 65%, #ff7043 100%); }
+
+/* Hulk: Verde gamma radiactivo con brillo */
+.miniatura-hulk { background: linear-gradient(135deg, #14401a 0%, #2e7d32 40%, #4caf50 60%, #c6ff00 100%); }
+
+/* Viuda Negra: Negro sigilo con acento rojo */
+.miniatura-black-widow { background: linear-gradient(135deg, #050505 0%, #1a1a2e 40%, #e62429 100%); }
+
+/* Lobezno: Amarillo/azul clásico + marrón adamantium */
+.miniatura-wolverine { background: linear-gradient(135deg, #ffd700 0%, #e62429 30%, #1e3a5f 60%, #3d2b1f 100%); }
+
+/* Doctor Extraño: Azul místico, dorado y naranja mágico */
+.miniatura-doctor-strange { background: linear-gradient(135deg, #0d1b2a 0%, #4527a0 40%, #ffd700 65%, #ff7043 100%); }
+
+/* Bruja Escarlata: Rojo caos y púrpura mágico */
+.miniatura-scarlet-witch { background: linear-gradient(135deg, #8e24aa 0%, #e62429 50%, #4a148c 100%); }
+
+/* Deadpool: Rojo mercenario y negro tactico */
+.miniatura-deadpool { background: linear-gradient(135deg, #e62429 0%, #b71c1c 40%, #050505 100%); }
+
+/* Capitana Marvel: Rojo, azul y dorado cósmico (binario) */
+.miniatura-captain-marvel { background: linear-gradient(135deg, #e62429 0%, #1e3a5f 45%, #ffd700 75%, #ffffff 100%); }
+
+/* Pantera Negra: Negro vibranium, plata y azul tecnológico */
+.miniatura-black-panther { background: linear-gradient(135deg, #050505 0%, #1a1a2e 35%, #c0c0c0 60%, #00bcd4 100%); }
+
+/* Tormenta: Blanco plateado, azul cielo y dorado real */
+.miniatura-storm { background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 25%, #00bcd4 55%, #ffd700 100%); }
+
+/* Gamora: Verde zen-whoberi y negro asesina */
+.miniatura-gamora { background: linear-gradient(135deg, #14401a 0%, #2e7d32 45%, #050505 100%); }
+
+/* Rocket Raccoon: Marrón pelaje, naranja armadura, negro espacio */
+.miniatura-rocket-raccoon { background: linear-gradient(135deg, #8d6e63 0%, #e62429 45%, #050505 100%); }
+
+/* Groot: Marrón corteza y verde vida */
+.miniatura-groot { background: linear-gradient(135deg, #8d6e63 0%, #5d4037 40%, #2e7d32 70%, #4caf50 100%); }
+
+/* Venom: Negro simbionte, blanco dientes, rojo lengua */
+.miniatura-venom { background: linear-gradient(135deg, #050505 0%, #1a1a1a 40%, #ffffff 60%, #e62429 100%); }
+
+/* Ant-Man: Rojo hormiga, negro traje, gris tecnología Pym */
+.miniatura-ant-man { background: linear-gradient(135deg, #e62429 0%, #b71c1c 35%, #050505 60%, #808080 100%); }
+
 .curso-miniatura::before {
   z-index: 2;
   pointer-events: none;

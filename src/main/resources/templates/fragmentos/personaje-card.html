@@ -4,7 +4,7 @@
 
 <article class="curso-card" th:fragment="tarjeta(personaje)"
 	th:attr="aria-labelledby=|titulo-personaje-${personaje.slug}|">
-	<div class="curso-miniatura" th:classappend="|miniatura-${personaje.estilo}|">
+	<div class="curso-miniatura" th:classappend="|miniatura-${personaje.estilo} miniatura-${personaje.slug}|">
 		<span class="curso-insignia" th:if="${!#strings.isEmpty(personaje.rareza)}" th:text="${personaje.rareza}">Legendario</span>
 		<span class="curso-nivel" th:text="${personaje.universo}">Universo</span>
 		<span class="curso-retrato" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">S</span>

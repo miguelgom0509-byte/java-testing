@@ -20,7 +20,7 @@
 			</nav>
 
 			<div class="detalle-cabecera">
-				<div class="detalle-icono" th:classappend="|miniatura-${personaje.estilo}|">
+				<div class="detalle-icono" th:classappend="|miniatura-${personaje.estilo} miniatura-${personaje.slug}|">
 					<span class="detalle-icono-inicial" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">S</span>
 					<img class="detalle-icono-img" th:src="${personaje.imagenUrl}"
 						th:alt="|Ilustración de ${personaje.alias} (${personaje.nombre})|"

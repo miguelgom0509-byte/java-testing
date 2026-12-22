@@ -33,7 +33,7 @@
 
 			<aside class="hero-tarjeta" aria-label="Personaje destacado" th:with="destacado=${personajes[0]}">
 				<span class="hero-tarjeta-badge" th:text="${destacado.rareza}">Legendario</span>
-				<div class="hero-miniatura" th:classappend="|miniatura-${destacado.estilo}|">
+				<div class="hero-miniatura" th:classappend="|miniatura-${destacado.estilo} miniatura-${destacado.slug}|">
 					<span class="hero-miniatura-inicial" aria-hidden="true" th:text="${#strings.substring(destacado.alias, 0, 1)}">S</span>
 					<img class="hero-miniatura-img" th:src="${destacado.imagenUrl}"
 						th:alt="|Ilustración de ${destacado.alias} (${destacado.nombre})|"
