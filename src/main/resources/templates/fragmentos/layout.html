@@ -7,8 +7,8 @@
 	<meta name="description" th:content="${descripcion}">
 	<meta name="author" content="Marvel Catalog">
 	<meta name="robots" content="index, follow">
-	<meta name="theme-color" content="#e62429">
-	<meta name="color-scheme" content="light">
+	<meta name="theme-color" content="#050506">
+	<meta name="color-scheme" content="dark">
 	<meta property="og:site_name" content="Marvel Catalog">
 	<meta property="og:title" th:content="${titulo}">
 	<meta property="og:description" th:content="${descripcion}">
@@ -20,9 +20,9 @@
 	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Oswald:wght@400;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Oswald:wght@400;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=20)}">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap"></noscript>
+	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=22)}">
 	<script th:src="@{/js/app.js}" defer></script>
 	<script type="application/ld+json">
 	{
@@ -59,9 +59,9 @@
 <header th:fragment="cabecera(seccion)" class="cabecera">
 	<div class="cabecera-interna">
 		<a class="marca" th:href="@{/}" aria-label="Marvel Catalog, inicio">
-			<span class="marca-icono" aria-hidden="true">M</span>
-			<span class="marca-texto">Marvel <strong>Catalog</strong></span>
-			<span class="marca-version" aria-hidden="true">v20</span>
+			<img class="marca-logo" th:src="@{/img/marvel-logo.svg}" alt="" width="89" height="36">
+			<span class="marca-texto">Catalog</span>
+			<span class="marca-version" aria-hidden="true">v22</span>
 		</a>
 
 		<form class="buscador" role="search" method="get" th:action="@{/personajes}">
@@ -101,8 +101,8 @@
 	<div class="pie-interna">
 		<div class="pie-columna pie-presentacion">
 			<div class="pie-marca">
-				<span class="marca-icono" aria-hidden="true">M</span>
-				<span>Marvel <strong>Catalog</strong></span>
+				<img class="marca-logo" th:src="@{/img/marvel-logo.svg}" alt="Marvel" width="84" height="34">
+				<span class="pie-marca-texto">Catalog</span>
 			</div>
 			<p>El catálogo definitivo de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes y estadísticas oficiales.</p>
 			<a class="pie-enlace-destacado" href="https://github.com/miguelgom0509-byte/java-testing"
@@ -116,7 +116,6 @@
 			<a th:href="@{/personajes(universo='Marvel 616')}">Marvel 616</a>
 			<a th:href="@{/personajes(universo='Cosmico')}">Cósmicos</a>
 			<a th:href="@{/personajes(universo='Mutante')}">Mutantes</a>
-			<a th:href="@{/personajes(universo='Tecnologico')}">Tecnológicos</a>
 			<a th:href="@{/personajes(universo='Mistico')}">Místicos</a>
 		</nav>
 
@@ -139,7 +138,7 @@
 	<div class="pie-legal">
 		<p>© 2026 Marvel Catalog. Proyecto educativo Java Testing. Personajes © Marvel Entertainment, LLC.</p>
 		<p>Datos con fines educativos y de demostración.</p>
-		<p class="pie-diseno">Diseño v20 · Tema Marvel Catalog</p>
+		<p class="pie-diseno">Diseño v22 · Tema Marvel Catalog metálico</p>
 	</div>
 </footer>
 

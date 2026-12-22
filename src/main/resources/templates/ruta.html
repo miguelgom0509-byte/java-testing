@@ -24,7 +24,7 @@
 			</p>
 			<ul class="hero-metricas pagina-metricas" aria-label="Resumen del multiverso">
 				<li><strong th:text="${estadisticas.totalPersonajes}">18</strong><span>personajes catalogados</span></li>
-				<li><strong>6</strong><span>universos principales</span></li>
+				<li><strong th:text="${#lists.size(servicio.universos())}">6</strong><span>universos principales</span></li>
 				<li><strong>12+</strong><span>arcos argumentales</span></li>
 			</ul>
 		</div>
@@ -106,20 +106,20 @@
 						<div class="fase-cabecera">
 							<span class="fase-numero">4</span>
 							<div>
-								<p class="seccion-etiqueta">Tecnología y magia</p>
-								<h2>Tecnológico y Místico · Stark, Wakanda, Kamar-Taj</h2>
+								<p class="seccion-etiqueta">Mística y artes ocultas</p>
+								<h2>Místico · Kamar-Taj, Hechiceros, Entidades</h2>
 							</div>
 						</div>
 						<p>
-							La intersección de ciencia y hechicería: Stark Industries, vibranium de Wakanda,
-							Kamar-Taj, el Ojo de Agamotto, la Armadura Iron Man, la Pantera Negra.
+							El dominio de las artes místicas: Kamar-Taj, el Ojo de Agamotto, la Dimensión Oscura,
+							Entidades (Dormammu, Shuma-Gorath), el Sanctum Sanctorum y el Hechicero Supremo.
 						</p>
 						<div class="curso-temas fase-temas">
-							<span>Stark Tech</span><span>Vibranium</span><span>Artes Místicas</span><span>Kamar-Taj</span>
+							<span>Kamar-Taj</span><span>Ojo de Agamotto</span><span>Dimensión Oscura</span><span>Entidades Místicas</span>
 						</div>
 						<div class="fase-pie">
-							<span class="fase-duracion">Personajes: Iron Man, Pantera Negra, Doctor Extraño, Shuri, Wong</span>
-							<a class="curso-enlace" th:href="@{/personajes(universo='Tecnologico')}">Explorar Tech/Místico →</a>
+							<span class="fase-duracion">Personajes: Doctor Extraño, Wong, Barón Mordo, Clea, Anciano</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='Mistico')}">Explorar Místico →</a>
 						</div>
 					</li>
 

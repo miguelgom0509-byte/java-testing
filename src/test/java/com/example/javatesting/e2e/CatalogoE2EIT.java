@@ -50,16 +50,16 @@ class CatalogoE2EIT extends E2EBase {
 			CatalogoPage catalogo = new CatalogoPage(driver, baseUrl()).abrir();
 
 			catalogo.buscar("spider");
-			// "spider" coincide con Spider-Man, Venom y otro personaje
-			assertEquals(3, catalogo.cantidadCursos());
+			// "spider" coincide con Spider-Man, Miles Morales, Venom, Daredevil, Punisher, Luke Cage, Ms. Marvel, Sentry, Captain Marvel
+			assertEquals(9, catalogo.cantidadCursos());
 			assertTrue(catalogo.contieneCurso("Spider-Man"));
 			assertFalse(catalogo.contieneCurso("Iron Man"));
 
 			catalogo.limpiarFiltros();
 			catalogo.filtrarPorUniverso("Cosmico");
 			catalogo.buscar("gamora");
-			// "gamora" coincide con Gamora, Rocket Raccoon y Groot (mencionan a Gamora en sus arcos/aliados)
-			assertEquals(3, catalogo.cantidadCursos());
+			// "gamora" en universo Cosmico coincide con Gamora, Rocket, Groot, Silver Surfer (mencionan a Gamora en arcos/aliados)
+			assertEquals(4, catalogo.cantidadCursos());
 			assertTrue(catalogo.contieneCurso("Gamora"));
 		}
 		catch (RuntimeException ex) {

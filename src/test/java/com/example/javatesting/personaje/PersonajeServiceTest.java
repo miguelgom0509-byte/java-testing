@@ -17,7 +17,7 @@ class PersonajeServiceTest {
 
 	@Test
 	void listaDieciochoPersonajes() {
-		assertEquals(18, service.listar().size());
+		assertEquals(34, service.listar().size());
 	}
 
 	@Test
@@ -39,14 +39,14 @@ class PersonajeServiceTest {
 	void filtraPorUniversoSinImportarMayusculasNiEspacios() {
 		List<Personaje> personajes = service.listarPorUniverso("  marvel 616 ");
 
-		assertEquals(8, personajes.size());
+		assertEquals(20, personajes.size());
 		assertTrue(personajes.stream().allMatch(p -> p.universo().equals("Marvel 616")));
 	}
 
 	@Test
 	void devuelveTodosLosPersonajesCuandoElUniversoEstaVacio() {
-		assertEquals(18, service.listarPorUniverso(null).size());
-		assertEquals(18, service.listarPorUniverso("   ").size());
+		assertEquals(34, service.listarPorUniverso(null).size());
+		assertEquals(34, service.listarPorUniverso("   ").size());
 	}
 
 	@Test
@@ -101,17 +101,17 @@ class PersonajeServiceTest {
 	void buscaPorCreadorYEquipo() {
 		// "stan lee" no está en el contenido buscable (creador no está en contenido())
 		assertEquals(0, service.buscar(null, "stan lee").size());
-		// "vengadores" está en equipos/afiliacion de muchos personajes (18)
-		assertEquals(18, service.buscar(null, "vengadores").size());
+		// "vengadores" está en equipos/afiliacion de muchos personajes (33)
+		assertEquals(33, service.buscar(null, "vengadores").size());
 		// "guardianes" está en equipos de varios personajes cósmicos
-		assertEquals(9, service.buscar(null, "guardianes").size());
+		assertEquals(13, service.buscar(null, "guardianes").size());
 	}
 
 	@Test
 	void combinaUniversoYTextoDeBusqueda() {
 		List<Personaje> personajes = service.buscar("Marvel 616", "stark");
 
-		assertEquals(1, personajes.size());
+		assertEquals(3, personajes.size());
 		assertTrue(personajes.stream().allMatch(p -> p.universo().equals("Marvel 616")));
 	}
 
@@ -119,7 +119,7 @@ class PersonajeServiceTest {
 	void calculaLasEstadisticasDelCatalogo() {
 		Estadisticas estadisticas = service.estadisticas();
 
-		assertEquals(18, estadisticas.totalPersonajes());
+		assertEquals(34, estadisticas.totalPersonajes());
 		assertEquals(service.listar().stream().mapToInt(Personaje::apariciones).sum(), estadisticas.totalApariciones());
 		assertTrue(estadisticas.popularidadMedia() >= 9.0 && estadisticas.popularidadMedia() <= 10.0);
 	}

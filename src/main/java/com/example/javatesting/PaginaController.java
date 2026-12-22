@@ -30,6 +30,7 @@ public class PaginaController {
 	@GetMapping("/ruta")
 	public String ruta(Model model) {
 		model.addAttribute("estadisticas", personajeService.estadisticas());
+		model.addAttribute("servicio", personajeService);
 		return "ruta";
 	}
 

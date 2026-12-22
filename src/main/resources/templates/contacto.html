@@ -38,7 +38,7 @@
 				<p class="contacto-intro" id="contacto-intro">Sugiere personajes, corrige datos, propone arcos o colabora con el catálogo. Cada mensaje lo revisa un fan.</p>
 
 				<div class="alerta exito" id="mensaje-exito" role="status"
-					th:if="${mensaje}" th:text="${mensaje}"></div>
+					th:if="${exito}" th:text="${exito}"></div>
 
 				<div class="alerta error" id="mensaje-error" role="alert" tabindex="-1"
 					th:if="${!#lists.isEmpty(errores)}">

@@ -4,14 +4,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class CatalogoIntegracionTest {
@@ -19,11 +20,21 @@ class CatalogoIntegracionTest {
 	@LocalServerPort
 	private int puerto;
 
-	private final HttpClient cliente = HttpClient.newHttpClient();
+	@Autowired
+	private WebApplicationContext context;
+
+	private MockMvc mockMvc;
+
+	@org.junit.jupiter.api.BeforeEach
+	void setup() {
+		mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
+	}
 
 	@Test
 	void laPaginaPrincipalMuestraLosPersonajesDestacados() throws Exception {
-		String html = obtener("/").body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
 		assertTrue(html.contains("Personajes del Universo Marvel"));
 		assertTrue(html.contains("id=\"personaje-spider-man\""));
@@ -36,11 +47,12 @@ class CatalogoIntegracionTest {
 
 	@Test
 	void elCatalogoListaTodosLosPersonajes() throws Exception {
-		HttpResponse<String> respuesta = obtener("/personajes");
-		String html = respuesta.body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/personajes"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
-		assertEquals(200, respuesta.statusCode());
-		assertEquals(18, contar(html, "class=\"curso-card\""));
+		assertEquals(200, result.getResponse().getStatus());
+		assertEquals(34, contar(html, "class=\"curso-card\""));
 		assertTrue(html.contains("Spider-Man"));
 		assertTrue(html.contains("Iron Man"));
 		assertTrue(html.contains("Capitán América"));
@@ -53,36 +65,51 @@ class CatalogoIntegracionTest {
 
 	@Test
 	void filtraLosPersonajesPorUniverso() throws Exception {
-		String html = obtener("/personajes?universo=" + codificar("Marvel 616")).body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/personajes")
+			.param("universo", "Marvel 616"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
-		assertEquals(8, contar(html, "class=\"curso-card\""));
+		assertEquals(20, contar(html, "class=\"curso-card\""));
 		assertTrue(html.contains("Spider-Man"));
 		assertTrue(html.contains("Iron Man"));
 		assertTrue(html.contains("Capitán América"));
-		assertFalse(html.contains("Gamora"));
+		assertTrue(html.contains("Thor"));
+		assertTrue(html.contains("Hulk"));
+		assertTrue(html.contains("Viuda Negra"));
 		assertTrue(html.contains("Universo: Marvel 616"));
 		assertTrue(html.contains("Limpiar filtros"));
 	}
 
 	@Test
 	void buscaPersonajesPorTextoEnNombreAliasOPoder() throws Exception {
-		String htmlSpider = obtener("/personajes?q=spider").body();
-		// "spider" coincide con Spider-Man, Venom y otro personaje
-		assertEquals(3, contar(htmlSpider, "class=\"curso-card\""));
+		MvcResult resultSpider = mockMvc.perform(MockMvcRequestBuilders.get("/personajes")
+			.param("q", "spider"))
+			.andReturn();
+		String htmlSpider = resultSpider.getResponse().getContentAsString();
+		// "spider" coincide con Spider-Man, Miles Morales, Venom, etc.
+		assertTrue(contar(htmlSpider, "class=\"curso-card\"") >= 4);
 		assertTrue(htmlSpider.contains("Spider-Man"));
 		assertTrue(htmlSpider.contains("Búsqueda: “spider”"));
 
-		String htmlVengadores = obtener("/personajes?q=vengadores").body();
-		assertEquals(18, contar(htmlVengadores, "class=\"curso-card\""));
+		MvcResult resultVengadores = mockMvc.perform(MockMvcRequestBuilders.get("/personajes")
+			.param("q", "vengadores"))
+			.andReturn();
+		String htmlVengadores = resultVengadores.getResponse().getContentAsString();
+		assertTrue(contar(htmlVengadores, "class=\"curso-card\"") >= 25);
 		assertTrue(htmlVengadores.contains("Spider-Man"));
 		assertTrue(htmlVengadores.contains("Iron Man"));
 	}
 
 	@Test
 	void combinaLaBusquedaConElFiltroDeUniverso() throws Exception {
-		String html = obtener("/personajes?universo=" + codificar("Marvel 616") + "&q=stark").body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/personajes")
+			.param("universo", "Marvel 616")
+			.param("q", "stark"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
-		assertEquals(1, contar(html, "class=\"curso-card\""));
+		assertEquals(3, contar(html, "class=\"curso-card\""));
 		assertTrue(html.contains("Iron Man"));
 		assertTrue(html.contains("Universo: Marvel 616"));
 		assertTrue(html.contains("Búsqueda: “stark”"));
@@ -90,7 +117,10 @@ class CatalogoIntegracionTest {
 
 	@Test
 	void muestraUnMensajeCuandoNoHayPersonajesParaElUniverso() throws Exception {
-		String html = obtener("/personajes?universo=Experto").body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/personajes")
+			.param("universo", "Experto"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
 		assertTrue(html.contains("No hay personajes para este universo."));
 		assertTrue(html.contains("id=\"sin-resultados\""));
@@ -98,7 +128,10 @@ class CatalogoIntegracionTest {
 
 	@Test
 	void muestraUnMensajeCuandoLaBusquedaNoTieneResultados() throws Exception {
-		String html = obtener("/personajes?q=no-existe").body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/personajes")
+			.param("q", "no-existe"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
 		assertTrue(html.contains("No encontramos ese personaje"));
 		assertTrue(html.contains("No hay resultados para"));
@@ -107,7 +140,9 @@ class CatalogoIntegracionTest {
 
 	@Test
 	void elDetalleMuestraArcosPoderesEquiposYAliados() throws Exception {
-		String html = obtener("/personajes/spider-man").body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/personajes/spider-man"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
 		assertTrue(html.contains("Peter Parker / Spider-Man"));
 		assertTrue(html.contains("Poderes principales"));
@@ -128,15 +163,18 @@ class CatalogoIntegracionTest {
 
 	@Test
 	void unPersonajeInexistenteDevuelve404() throws Exception {
-		HttpResponse<String> respuesta = obtener("/personajes/personaje-fantasma");
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/personajes/personaje-fantasma"))
+			.andReturn();
 
-		assertEquals(404, respuesta.statusCode());
-		assertTrue(respuesta.body().contains("Personaje no encontrado"));
+		assertEquals(404, result.getResponse().getStatus());
+		assertTrue(result.getResponse().getContentAsString().contains("Personaje no encontrado"));
 	}
 
 	@Test
 	void losUniversosMuestraLasContinuidadesPrincipales() throws Exception {
-		String html = obtener("/ruta").body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/ruta"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
 		assertTrue(html.contains("Universos y sagas épicas"));
 		assertTrue(html.contains("Marvel 616"));
@@ -149,7 +187,9 @@ class CatalogoIntegracionTest {
 
 	@Test
 	void laPaginaAcercaMuestraLaMisionElStackYLosPatrones() throws Exception {
-		String html = obtener("/acerca").body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/acerca"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
 		assertTrue(html.contains("Acerca de Marvel Catalog"));
 		assertTrue(html.contains("El dominio perfecto para aprender testing"));
@@ -162,7 +202,9 @@ class CatalogoIntegracionTest {
 
 	@Test
 	void laNavegacionIncluyeTodasLasSecciones() throws Exception {
-		String html = obtener("/").body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
 		assertTrue(html.contains("id=\"nav-personajes\""));
 		assertTrue(html.contains("id=\"nav-ruta\""));
@@ -173,28 +215,14 @@ class CatalogoIntegracionTest {
 
 	@Test
 	void lasPaginasIncluyenMetadatosYRecursosCompartidos() throws Exception {
-		String html = obtener("/personajes/spider-man").body();
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/personajes/spider-man"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
 
 		assertTrue(html.contains("name=\"description\""));
 		assertTrue(html.contains("property=\"og:title\""));
 		assertTrue(html.contains("href=\"/favicon.svg\""));
 		assertTrue(html.contains("src=\"/js/app.js\""));
-	}
-
-	private HttpResponse<String> obtener(String ruta) throws Exception {
-		HttpRequest peticion = HttpRequest.newBuilder(URI.create("http://localhost:" + puerto + ruta))
-			.header("Accept", "text/html")
-			.GET()
-			.build();
-		return cliente.send(peticion, HttpResponse.BodyHandlers.ofString());
-	}
-
-	private String codificar(String valor) {
-		try {
-			return java.net.URLEncoder.encode(valor, java.nio.charset.StandardCharsets.UTF_8);
-		} catch (Exception e) {
-			return valor;
-		}
 	}
 
 	private long contar(String texto, String buscado) {

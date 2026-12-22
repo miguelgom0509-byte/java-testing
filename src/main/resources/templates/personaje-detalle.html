@@ -20,7 +20,7 @@
 			</nav>
 
 			<div class="detalle-cabecera">
-				<div class="detalle-icono" th:classappend="|miniatura-${personaje.estilo}|">
+				<div class="detalle-icono" th:classappend="|miniatura-${personaje.estilo} miniatura-${personaje.slug}|">
 					<span class="detalle-icono-inicial" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">S</span>
 					<img class="detalle-icono-img" th:src="${personaje.imagenUrl}"
 						th:alt="|Ilustración de ${personaje.alias} (${personaje.nombre})|"
@@ -88,9 +88,15 @@
 				<section aria-labelledby="titulo-equipos">
 					<p class="seccion-etiqueta">Equipos y afiliaciones</p>
 					<h2 id="titulo-equipos">Equipos principales</h2>
-					<ul class="checklist checklist-doble">
-						<li th:each="equipo : ${personaje.equipos}" th:text="${equipo}">Equipo</li>
-					</ul>
+					<div class="equipos-lista" role="list" aria-label="Equipos del personaje">
+						<span th:each="equipo : ${personaje.equipos}" class="equipo-item" role="listitem">
+							<span class="equipo-logo" th:attr="title=${equipo}" role="img" th:aria-label="|Logo de ${equipo}|">
+								<img th:src="@{/img/teams/{slug}(slug=${#strings.toLowerCase(#strings.replace(equipo, ' ', '-'))} + '.png')}" th:alt="|Logo de ${equipo}|" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+								<span class="equipo-fallback" style="display:none;" th:text="${#strings.substring(equipo, 0, 3).toUpperCase()}">AVG</span>
+							</span>
+							<span th:text="${equipo}">Equipo</span>
+						</span>
+					</div>
 				</section>
 
 				<section aria-labelledby="titulo-aliados">
