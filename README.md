@@ -20,9 +20,10 @@ La aplicación conserva el recorrido formativo de 16 semanas: las ramas `version
 
 ## Tema visual Marvel Catalog
 
-El diseño se apoya en un único CSS versionado (`src/main/resources/static/css/estilos-marvel.css`, cargado como `?v=20`) con caché desactivada desde `application.properties`:
+El diseño se apoya en un único CSS versionado (`src/main/resources/static/css/estilos-marvel.css`, cargado como `?v=21`) con caché desactivada desde `application.properties`:
 
-- **Paleta heroica**: rojo Marvel (`#e62429`), azul oscuro (`#1e3a5f`), dorado (`#ffd700`) y neutros profundos.
+- **Tema oscuro con fondo negro**: fondo base `#050506` con halos sutiles rojo y azul, superficies elevadas `#121218`, bordes `#24242d` y tipografía clara de alto contraste.
+- **Paleta heroica**: rojo Marvel (`#e62429`), azul oscuro (`#1e3a5f`), azul brillante para enlaces (`#74a9ff`), dorado (`#ffd700`) y rojo luminoso para textos de acento (`#ff5c61`).
 - **Tipografía de cómic**: `Bangers`, `Bebas Neue` y `Oswald` para títulos; `Roboto` para cuerpo; `JetBrains Mono` para código.
 - **Retratos de personajes**: imágenes remotas de Fandom (`static.wikia.nocookie.net`) renderizadas con `<img>` reales, `loading="lazy"`, `decoding="async"`, texto alternativo descriptivo y degradados de respaldo por estilo de personaje.
 - **Tarjetas estilo ficha**: miniatura en formato retrato, insignia de rareza, universo, año de debut, rating, poderes y datos de afiliación.
@@ -60,7 +61,7 @@ La entrega final suma **100 ejecuciones en verde**: **63** pruebas JUnit (unitar
 
 Abre `http://localhost:8080`.
 
-Si cambias CSS o plantillas y ya tenías la aplicación abierta, recarga con `Ctrl+F5` o reinicia la ejecución: el CSS está versionado (`?v=20`) y se sirve con `Cache-Control: no-cache`.
+Si cambias CSS o plantillas y ya tenías la aplicación abierta, recarga con `Ctrl+F5` o reinicia la ejecución: el CSS está versionado (`?v=21`) y se sirve con `Cache-Control: no-cache`.
 
 ## Endpoints
 

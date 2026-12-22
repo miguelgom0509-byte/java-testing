@@ -7,8 +7,8 @@
 	<meta name="description" th:content="${descripcion}">
 	<meta name="author" content="Marvel Catalog">
 	<meta name="robots" content="index, follow">
-	<meta name="theme-color" content="#e62429">
-	<meta name="color-scheme" content="light">
+	<meta name="theme-color" content="#050506">
+	<meta name="color-scheme" content="dark">
 	<meta property="og:site_name" content="Marvel Catalog">
 	<meta property="og:title" th:content="${titulo}">
 	<meta property="og:description" th:content="${descripcion}">
@@ -22,7 +22,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Oswald:wght@400;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Oswald:wght@400;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=20)}">
+	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=21)}">
 	<script th:src="@{/js/app.js}" defer></script>
 	<script type="application/ld+json">
 	{
@@ -61,7 +61,7 @@
 		<a class="marca" th:href="@{/}" aria-label="Marvel Catalog, inicio">
 			<span class="marca-icono" aria-hidden="true">M</span>
 			<span class="marca-texto">Marvel <strong>Catalog</strong></span>
-			<span class="marca-version" aria-hidden="true">v20</span>
+			<span class="marca-version" aria-hidden="true">v21</span>
 		</a>
 
 		<form class="buscador" role="search" method="get" th:action="@{/personajes}">
@@ -139,7 +139,7 @@
 	<div class="pie-legal">
 		<p>© 2026 Marvel Catalog. Proyecto educativo Java Testing. Personajes © Marvel Entertainment, LLC.</p>
 		<p>Datos con fines educativos y de demostración.</p>
-		<p class="pie-diseno">Diseño v20 · Tema Marvel Catalog</p>
+		<p class="pie-diseno">Diseño v21 · Tema Marvel Catalog</p>
 	</div>
 </footer>
 
