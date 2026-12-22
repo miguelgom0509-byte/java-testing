@@ -67,6 +67,21 @@ Cada página conserva un único `h1`, el menú móvil mantiene `aria-expanded` y
 - Botón de compartir con respaldo de portapapeles y aviso accesible del resultado.
 - Gestor de tareas adaptado a móvil en cuadrícula y áreas táctiles de al menos 44 px en filtros y menú.
 
+### Tema Marvel Catalog (nuevo en main)
+
+A partir de esta versión, la rama `main` incluye un tema visual completo inspirado en catálogos de personajes de cómic (estilo Marvel):
+
+- **Paleta heroica**: rojo Marvel (`#e62429`), azul oscuro (`#1e3a5f`), dorado (`#ffd700`) y neutros profundos.
+- **Tipografía de cómic**: fuentes `Bangers`, `Bebas Neue`, `Oswald` para encabezados; `Roboto` para cuerpo; `JetBrains Mono` para código.
+- **Tarjetas estilo ficha de personaje**: miniatura con icono animado, badges de nivel e insignia, rating con estrellas, chips de temáticas y pie con instructor.
+- **Efectos dinámicos**: animaciones de entrada escalonadas, *hover* con elevación y brillo, *badges* flotantes, iconos que "respiran".
+- **Paneles de temario** tipo `<details>` con numeración circular, meta y lista de lecciones animada.
+- **Inscripción lateral** con precio destacado ("Gratis"), métricas y lista de incluidos.
+- **Responsive mobile-first**: grid de una columna en móvil, dos en tablet, varias en desktop; áreas táctiles ≥ 44 px.
+- **Accesibilidad**: foco visible (`outline` dorado), `prefers-reduced-motion` desactiva animaciones, `prefers-contrast: high` refuerza bordes, *skip link*, regiones `aria-live`.
+- **Impresión**: oculta decoraciones, fuerza colores sólidos.
+- **Caché control**: CSS versionado (`?v=17`) + `Cache-Control: no-cache` para evitar plantillas antiguas en caché.
+
 ## Niveles de prueba
 
 | Nivel | Tecnología | Qué cubre | Comando |
