@@ -27,7 +27,7 @@ class ProyectoFinalE2EIT extends E2EBase {
 
 			CatalogoPage catalogo = inicio.buscar("gamora");
 			assertEquals("Personajes de Marvel", catalogo.titulo());
-			assertEquals(3, catalogo.cantidadCursos());
+			assertEquals(4, catalogo.cantidadCursos());
 			assertTrue(catalogo.contieneCurso("Gamora"));
 
 			PersonajeDetallePage detalle = catalogo.abrirPersonaje("gamora");
