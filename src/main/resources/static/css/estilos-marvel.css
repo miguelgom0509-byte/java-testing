@@ -30,10 +30,18 @@
   --marvel-gray-800: #dedee6;
   --marvel-gray-900: #f5f5f8;
 
-  /* Tipografía estilo cómic */
-  --font-display: 'Bangers', 'Bebas Neue', 'Oswald', system-ui, sans-serif;
-  --font-body: 'Roboto', 'Inter', system-ui, sans-serif;
+  /* Tipografía editorial con carácter de cómic */
+  --font-display: 'Oswald', 'Bebas Neue', 'Anton', system-ui, sans-serif;
+  --font-hero: 'Anton', 'Oswald', 'Bebas Neue', system-ui, sans-serif;
+  --font-body: 'Inter', 'Roboto', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Acabados metálicos (cromo, oro y acero cepillado) */
+  --metal-chrome: linear-gradient(180deg, #ffffff 0%, #eef2f9 24%, #bac4d5 46%, #909baf 51%, #e2e9f4 60%, #ffffff 80%, #b0bacb 100%);
+  --metal-gold: linear-gradient(180deg, #fffbe6 0%, #ffe169 24%, #d7a514 47%, #9a7208 52%, #ffd700 63%, #fff4b0 82%, #c99a10 100%);
+  --metal-red: linear-gradient(180deg, #ff8f93 0%, #f02d33 22%, #c41d22 46%, #7e0c10 52%, #d72227 66%, #ff6a6e 100%);
+  --metal-steel: linear-gradient(180deg, #252a35 0%, #171a23 45%, #0c0e14 52%, #151822 100%);
+  --metal-edge: linear-gradient(90deg, #5c6374 0%, #f6f8fc 22%, #8e97a9 42%, #e62429 50%, #8e97a9 58%, #f6f8fc 78%, #5c6374 100%);
 
   /* Espaciado y radios */
   --space-xs: 4px;
@@ -216,7 +224,8 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.68;
+  letter-spacing: 0.002em;
   color: var(--marvel-gray-900);
   background: var(--marvel-bg);
   background-image:
@@ -225,6 +234,7 @@ body {
     linear-gradient(180deg, #07070a 0%, var(--marvel-bg) 55%, #08080c 100%);
   min-height: 100vh;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
 /* Patrón sutil de puntos estilo cómic */
@@ -266,12 +276,18 @@ body::before {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.14;
+  letter-spacing: 0.01em;
   color: var(--marvel-gray-900);
   margin: 0 0 var(--space-md);
+  text-wrap: balance;
 }
 
+h1, .hero h1, .pagina-hero h1, .detalle-texto h1 {
+  font-family: var(--font-hero);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
 h1 { font-size: clamp(2.5rem, 6vw, 4rem); text-transform: uppercase; }
 h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); text-transform: uppercase; }
 h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
@@ -300,7 +316,7 @@ h2.page-title {
   border: 1px solid var(--marvel-red);
 }
 
-p { margin: 0 0 var(--space-md); color: var(--marvel-gray-800); }
+p { margin: 0 0 var(--space-md); color: var(--marvel-gray-800); text-wrap: pretty; }
 a { color: var(--marvel-blue-bright); text-decoration: none; transition: color var(--transition-fast); }
 a:hover { color: var(--marvel-red-bright); }
 
@@ -4091,6 +4107,350 @@ a:hover { color: var(--marvel-red-bright); }
   background: var(--marvel-white);
 }
 
+/* =========================================================
+   v22 — Tipografía editorial, logo Marvel y acabado metálico
+   ========================================================= */
+
+/* Marca con logo oficial local de Marvel */
+.marca { gap: var(--space-md); }
+.marca-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  padding: 2px;
+  border: 2px solid #d6ddea;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #3d4454 0%, #11131a 52%, #2b303d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.6),
+    0 2px 0 #000,
+    0 6px 18px rgba(0,0,0,0.55),
+    0 0 18px rgba(230,36,41,0.28);
+  transition: transform var(--transition-bounce), box-shadow var(--transition-base);
+}
+.marca:hover .marca-logo {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.75),
+    0 4px 0 #000,
+    0 10px 24px rgba(0,0,0,0.6),
+    0 0 24px rgba(230,36,41,0.45);
+}
+.marca-texto {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  background: var(--metal-chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.75));
+}
+.marca-version {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #1a1300;
+  background: var(--metal-gold);
+  border: 1px solid rgba(255,255,255,0.65);
+  padding: 3px 8px;
+  margin-left: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(0,0,0,0.35), 0 2px 0 #000;
+}
+
+/* Cabecera de acero cepillado con filo cromado */
+.cabecera {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #232834 0%, #141720 44%, #0a0c11 52%, #151821 100%);
+  border-bottom: 4px solid #303646;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.22),
+    inset 0 -1px 0 rgba(0,0,0,0.85),
+    0 8px 28px rgba(0,0,0,0.6);
+}
+.cabecera::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 4px;
+  background: var(--metal-edge);
+  pointer-events: none;
+}
+.nav-principal a {
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+.nav-principal a::after {
+  height: 3px;
+  background: linear-gradient(90deg, #8e97a9 0%, #ffffff 35%, #e62429 50%, #ffffff 65%, #8e97a9 100%);
+}
+.nav-principal a:hover,
+.nav-principal a.activo {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(230,36,41,0.10));
+  text-shadow: 0 1px 1px rgba(0,0,0,0.7);
+}
+
+/* Buscador y botones con relieve metálico */
+.buscador input {
+  background: linear-gradient(180deg, #0b0d13 0%, #151925 100%);
+  border-color: #4b5265;
+  color: var(--marvel-gray-900);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.buscador input:focus {
+  border-color: #cfd7e6;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.65), 0 0 0 3px rgba(230,36,41,0.28), 0 0 18px rgba(230,36,41,0.25);
+}
+.buscador-btn {
+  background: var(--metal-red);
+  border: 1px solid rgba(255,255,255,0.38);
+  color: var(--marvel-on-color);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -2px 0 rgba(0,0,0,0.4), 0 3px 0 #000;
+}
+.buscador-btn:hover {
+  background: linear-gradient(180deg, #ffacb0 0%, #ff4a50 24%, #dc2429 48%, #b0181d 52%, #e72b30 68%, #ff8b8f 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -2px 0 rgba(0,0,0,0.4), 0 4px 0 #000, 0 0 20px rgba(230,36,41,0.4);
+}
+
+.btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.55);
+}
+.btn-primario {
+  background: linear-gradient(180deg, #ff8b8f 0%, #ee3138 20%, #c91e23 48%, #9f1418 52%, #d92328 66%, #ff6f73 100%);
+  border-color: #f1b6b8;
+  color: var(--marvel-on-color);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -2px 0 rgba(0,0,0,0.35), 0 4px 0 #000, 0 10px 28px rgba(0,0,0,0.55), 0 0 22px rgba(230,36,41,0.35);
+}
+.btn-primario:hover {
+  background: linear-gradient(180deg, #ffa7ab 0%, #f6444a 22%, #d92429 50%, #b3171c 54%, #e72b30 68%, #ff8589 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -2px 0 rgba(0,0,0,0.35), 0 6px 0 #000, 0 14px 32px rgba(0,0,0,0.6), 0 0 26px rgba(230,36,41,0.45);
+}
+.btn-oscuro {
+  background: linear-gradient(180deg, #5c657a 0%, #2d3343 30%, #1a1f2a 52%, #242a38 70%, #434c60 100%);
+  border-color: #c5cddc;
+  color: var(--marvel-on-color);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -2px 0 rgba(0,0,0,0.55), 0 4px 0 #000, 0 10px 26px rgba(0,0,0,0.55);
+}
+.btn-oscuro:hover {
+  background: linear-gradient(180deg, #7b859c 0%, #3f475b 30%, #262c3a 52%, #333b4d 70%, #5a657c 100%);
+  border-color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -2px 0 rgba(0,0,0,0.55), 0 6px 0 #000, 0 14px 30px rgba(0,0,0,0.6);
+}
+.btn-fantasma {
+  color: #e9eef8;
+  border-color: #aeb8ca;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 3px 0 #000;
+}
+.btn-fantasma:hover {
+  background: linear-gradient(180deg, #6b758a 0%, #363d4e 50%, #252a38 100%);
+  color: var(--marvel-on-color);
+  border-color: #f2f5fa;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 5px 0 #000, 0 12px 26px rgba(0,0,0,0.55);
+}
+
+/* Portadas y fichas con chapa de acero y brillo direccional */
+.pagina-hero,
+.hero,
+.detalle-hero {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% -10%, rgba(230,36,41,0.20) 0%, transparent 58%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 8px),
+    linear-gradient(180deg, #1b1f2a 0%, #10131b 46%, #07080c 100%);
+  border-bottom: 4px solid #3f4657;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(0,0,0,0.8), 0 8px 26px rgba(0,0,0,0.5);
+}
+
+/* Titulares con cromo pulido y acentos dorados */
+.pagina-hero h1,
+.catalogo-hero h1,
+.hero h1,
+.detalle-texto h1,
+.seccion-cabecera h2,
+.demo-cabecera h2,
+.catalogo-ayuda h2,
+.cta-final-interna h2,
+.error-codigo {
+  background: var(--metal-chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.85)) drop-shadow(0 0 18px rgba(180,195,225,0.12));
+}
+.hero h1 em {
+  background: var(--metal-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(60,40,0,0.85));
+}
+.hero-etiqueta,
+.seccion-etiqueta {
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+}
+.hero-etiqueta {
+  color: #ff8a8d;
+}
+
+/* Cifras y sellos en oro metálico */
+.hero-metricas strong,
+.pagina-metricas strong,
+.dato strong,
+.resultado strong,
+.hero-tarjeta-rating strong {
+  background: var(--metal-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.8));
+}
+.curso-insignia,
+.insignia,
+.hero-tarjeta-badge,
+.detalle-badge-suave {
+  background: var(--metal-gold) !important;
+  color: var(--marvel-black) !important;
+  border-color: #f5e6a6 !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(0,0,0,0.35), 0 3px 0 #000, 0 0 16px rgba(255,215,0,0.25);
+}
+
+/* Tarjetas y paneles con bisel metálico y textura cepillada */
+.curso-card,
+.beneficio-card,
+.demo-principal,
+.lateral-card,
+.testimonio-card,
+.dato,
+.fase,
+.modulo,
+.ruta-paso,
+.hero-tarjeta {
+  background-color: var(--marvel-white);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0) 28%);
+  border-color: #3b4252;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.13),
+    inset 0 -1px 0 rgba(0,0,0,0.65),
+    var(--shadow-panel);
+}
+.curso-card:hover,
+.beneficio-card:hover,
+.dato:hover,
+.hero-tarjeta:hover {
+  border-color: #dfe6f2;
+}
+.campo input,
+.campo textarea,
+.formulario input {
+  border-color: #454c5e;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.08);
+}
+.seccion-cabecera,
+.demo-cabecera,
+.temario-cabecera {
+  border-bottom-color: #454c5e;
+}
+
+/* Pie de acero con filo cromado y marca metálica */
+.pie {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.016) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #11141c 0%, #07080b 55%, #0c0e14 100%);
+  border-top: 1px solid #3c4353;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.pie::before {
+  height: 4px;
+  background: var(--metal-edge);
+}
+.pie-marca { gap: var(--space-md); }
+.pie-marca .marca-logo {
+  height: 34px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 2px 0 #000, 0 6px 16px rgba(0,0,0,0.55);
+}
+.pie-marca .pie-marca-texto {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: var(--metal-chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.8));
+}
+.pie-columna h2 {
+  letter-spacing: 0.12em;
+  color: #ffe28a;
+}
+
+@media (min-width: 1101px) {
+  .cabecera-interna {
+    flex-wrap: nowrap;
+    gap: var(--space-md);
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+  .marca { flex-shrink: 0; gap: 10px; }
+  .marca-logo { height: 34px; }
+  .marca-texto { font-size: 1.25rem; letter-spacing: 0.09em; white-space: nowrap; }
+  .marca-version { padding: 2px 6px; font-size: 0.58rem; }
+  .buscador { flex: 1 1 220px; min-width: 220px; max-width: 380px; }
+  .nav-principal { flex-wrap: nowrap; gap: 0; flex-shrink: 0; }
+  .nav-principal a {
+    padding: 8px 9px;
+    font-size: 0.8rem;
+    letter-spacing: 0.045em;
+    white-space: nowrap;
+  }
+  .acciones-cabecera { flex-shrink: 0; gap: 6px; }
+  .acciones-cabecera .btn {
+    padding: 9px 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .acciones-cabecera { display: none; }
+  .buscador { max-width: 520px; }
+}
+
+@media (max-width: 1100px) {
+  .nav-principal {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px),
+      var(--metal-steel);
+    border-bottom-color: #aeb7c9;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 16px 34px rgba(0,0,0,0.65);
+  }
+}
+
+@media (max-width: 700px) {
+  .marca { gap: var(--space-sm); }
+  .marca-logo { height: 30px; padding: 1px; border-width: 1px; }
+  .marca-texto { font-size: 1.2rem; letter-spacing: 0.08em; }
+  .marca-version { padding: 2px 6px; }
+  .pie-marca .marca-logo { height: 30px; }
+}
+
 @media print {
   :root {
     --marvel-white: #ffffff;
@@ -4145,9 +4505,18 @@ a:hover { color: var(--marvel-red-bright); }
 
   a { color: var(--marvel-gray-900) !important; text-decoration: underline; }
 
-  .marca-texto { -webkit-text-fill-color: var(--marvel-black); }
+  .marca-texto, .pie-marca-texto, .pagina-hero h1, .catalogo-hero h1,
+  .detalle-texto h1, .seccion-cabecera h2, .demo-cabecera h2,
+  .catalogo-ayuda h2, .cta-final-interna h2, .hero-etiqueta, .seccion-etiqueta,
+  .hero h1 em {
+    background: none !important;
+    -webkit-text-fill-color: #000000 !important;
+    color: #000000 !important;
+    filter: none !important;
+  }
+  .marca-logo { box-shadow: none; }
   .hero-metricas strong, .pagina-metricas strong,
-  .curso-rating strong, .resultado strong { -webkit-text-fill-color: var(--marvel-black); }
+  .curso-rating strong, .resultado strong { -webkit-text-fill-color: var(--marvel-black) !important; }
   .inscripcion-precio { color: var(--marvel-gray-900) !important; text-shadow: none; }
 }
 
@@ -4178,6 +4547,15 @@ a:hover { color: var(--marvel-red-bright); }
   }
   .btn { border-width: 4px; }
   .curso-card, .modulo, .fase, .beneficio-card { border-width: 4px; }
+  .pagina-hero h1, .catalogo-hero h1, .hero h1, .detalle-texto h1,
+  .seccion-cabecera h2, .demo-cabecera h2, .catalogo-ayuda h2,
+  .cta-final-interna h2, .marca-texto, .pie-marca-texto, .error-codigo {
+    background: none !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    filter: none !important;
+  }
+  .hero h1 em { background: none !important; -webkit-text-fill-color: var(--marvel-gold) !important; color: var(--marvel-gold) !important; filter: none !important; }
 }
 
 /* Reduced motion */
