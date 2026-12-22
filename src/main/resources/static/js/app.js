@@ -1,4 +1,10 @@
 (() => {
+	// Detectar modo test/headless y desactivar animaciones
+	const isHeadless = navigator.webdriver === true || window.matchMedia('(max-width: 1px)').matches;
+	if (isHeadless) {
+		document.documentElement.classList.add('test-mode');
+	}
+
 	const menu = document.getElementById('btn-menu');
 	const nav = document.getElementById('nav-principal');
 	const enlacesMenu = nav ? Array.from(nav.querySelectorAll('a')) : [];

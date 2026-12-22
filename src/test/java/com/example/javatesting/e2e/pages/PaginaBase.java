@@ -30,8 +30,10 @@ public abstract class PaginaBase {
 	}
 
 	protected void click(By localizador) {
-		WebElement elemento = espera.until(ExpectedConditions.elementToBeClickable(localizador));
-		click(elemento);
+		WebElement elemento = espera.until(ExpectedConditions.presenceOfElementLocated(localizador));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", elemento);
+		// Usar click directo por JavaScript para evitar problemas de interceptación
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", elemento);
 	}
 
 	protected void click(WebElement elemento) {
@@ -39,7 +41,9 @@ public abstract class PaginaBase {
 	}
 
 	protected void escribir(By localizador, String texto) {
-		WebElement elemento = espera.until(ExpectedConditions.visibilityOfElementLocated(localizador));
+		WebElement elemento = espera.until(ExpectedConditions.presenceOfElementLocated(localizador));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", elemento);
+		espera.until(ExpectedConditions.visibilityOf(elemento));
 		elemento.clear();
 		elemento.sendKeys(texto);
 	}

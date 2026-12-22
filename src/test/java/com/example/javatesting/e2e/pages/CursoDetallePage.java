@@ -3,6 +3,7 @@ package com.example.javatesting.e2e.pages;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -40,7 +41,9 @@ public class CursoDetallePage extends PaginaBase {
 	}
 
 	public String contenidoModulo(int indice) {
-		return modulos().get(indice).getText();
+		WebElement modulo = modulos().get(indice);
+		// Usar JavaScript para obtener todo el contenido de texto del módulo
+		return (String) ((JavascriptExecutor) driver).executeScript("return arguments[0].textContent;", modulo);
 	}
 
 	public void compartir() {

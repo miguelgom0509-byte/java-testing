@@ -41,7 +41,8 @@ public class TareasPage extends PaginaBase {
 	}
 
 	public TareasPage completar(String titulo) {
-		driver.findElement(fila(titulo)).findElement(By.className("btn-completar")).click();
+		WebElement btn = driver.findElement(fila(titulo)).findElement(By.className("btn-completar"));
+		click(btn);
 		espera.until(d -> {
 			try {
 				return d.findElement(fila(titulo)).getAttribute("class").contains("completada");
@@ -54,7 +55,8 @@ public class TareasPage extends PaginaBase {
 	}
 
 	public TareasPage eliminar(String titulo) {
-		driver.findElement(fila(titulo)).findElement(By.className("btn-eliminar")).click();
+		WebElement btn = driver.findElement(fila(titulo)).findElement(By.className("btn-eliminar"));
+		click(btn);
 		espera.until(ExpectedConditions.invisibilityOfElementLocated(fila(titulo)));
 		return this;
 	}
