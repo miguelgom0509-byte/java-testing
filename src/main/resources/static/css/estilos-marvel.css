@@ -2990,6 +2990,156 @@ a:hover { color: var(--marvel-red-bright); }
 /* Ant-Man: Rojo hormiga, negro traje, gris tecnología Pym */
 .miniatura-ant-man { background: linear-gradient(135deg, #e62429 0%, #b71c1c 35%, #050505 60%, #808080 100%); }
 
+/* Blade: Rojo sangre, negro vampiro, plata armas */
+.miniatura-blade { background: linear-gradient(135deg, #e62429 0%, #8b0000 40%, #050505 70%, #c0c0c0 100%); }
+
+/* Black Knight: Negro ébano, dorado espada, plateado armadura */
+.miniatura-black-knight { background: linear-gradient(135deg, #050505 0%, #1a1a2e 40%, #ffd700 70%, #c0c0c0 100%); }
+
+/* Hércules: Dorado olímpico, rojo griego, blanco mármol */
+.miniatura-hercules { background: linear-gradient(135deg, #ffd700 0%, #e62429 40%, #ffffff 80%, #f5f5f5 100%); }
+
+/* Namor: Azul atlante, verde mar, dorado real */
+.miniatura-namor { background: linear-gradient(135deg, #006994 0%, #004d7a 40%, #00bcd4 60%, #ffd700 100%); }
+
+/* Sentry: Dorado solar, blanco radiante, negro vacío */
+.miniatura-sentry { background: linear-gradient(135deg, #ffd700 0%, #fff8e1 50%, #050505 100%); }
+
+/* =========================================================
+   Logos de equipos / afiliaciones (Team Logos)
+   ========================================================= */
+
+.equipo-logo,
+.afiliacion-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--marvel-white);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.4);
+  transition: transform var(--transition-bounce), box-shadow var(--transition-base);
+  flex-shrink: 0;
+}
+.equipo-logo img,
+.afiliacion-logo img {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+}
+.equipo-logo:hover,
+.afiliacion-logo:hover {
+  transform: scale(1.15);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.4), 0 6px 20px rgba(0,0,0,0.5), 0 0 24px rgba(230,36,41,0.3);
+}
+
+.equipos-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.equipo-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--marvel-gray-700);
+  transition: all var(--transition-base);
+}
+.equipo-item:hover {
+  background: linear-gradient(180deg, rgba(230,36,41,0.15), rgba(230,36,41,0.05));
+  border-color: rgba(230,36,41,0.4);
+  color: var(--marvel-red-bright);
+  transform: translateY(-2px);
+}
+.equipo-item .equipo-logo { width: 28px; height: 28px; }
+.equipo-item .equipo-logo img { width: 18px; height: 18px; }
+
+/* Grid de equipos para página de equipos */
+.equipos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+.equipo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-xl);
+  background: var(--marvel-white);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0) 28%);
+  border: 3px solid #3b4252;
+  border-radius: var(--radius-panel);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.13),
+    inset 0 -1px 0 rgba(0,0,0,0.65),
+    var(--shadow-panel);
+  transition: all var(--transition-bounce);
+  overflow: hidden;
+}
+.equipo-card:hover {
+  border-color: #dfe6f2;
+  transform: translateY(-6px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset 0 -1px 0 rgba(0,0,0,0.7),
+    var(--shadow-panel-hover),
+    0 0 32px rgba(230,36,41,0.15);
+}
+.equipo-card .equipo-logo-grande {
+  width: 100px;
+  height: 100px;
+  margin-bottom: var(--space-md);
+  background: linear-gradient(180deg, #1a1d26 0%, #0d0f14 100%);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.6), 0 4px 16px rgba(0,0,0,0.4);
+  padding: 12px;
+}
+.equipo-card .equipo-logo-grande img { width: 76px; height: 76px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6)); }
+.equipo-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0 0 var(--space-xs);
+  background: var(--metal-chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.75));
+}
+.equipo-card .equipo-universo {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #1a1300;
+  background: var(--metal-gold);
+  border: 1px solid rgba(255,255,255,0.65);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(0,0,0,0.35), 0 2px 0 #000;
+}
+.equipo-card .equipo-miembros {
+  font-size: 0.85rem;
+  color: var(--marvel-gray-600);
+  margin-top: var(--space-sm);
+  line-height: 1.5;
+}
+
 .curso-miniatura::before {
   z-index: 2;
   pointer-events: none;

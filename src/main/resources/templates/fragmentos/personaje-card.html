@@ -30,6 +30,15 @@
 			<span aria-hidden="true">·</span>
 			<span th:text="|Afiliación: ${personaje.afiliacion}|">Equipo</span>
 		</div>
+		<div class="equipos-lista" th:if="${!#lists.isEmpty(personaje.equipos)}" aria-label="Equipos del personaje">
+			<span th:each="equipo : ${personaje.equipos}" class="equipo-item">
+				<span class="equipo-logo" th:attr="title=${equipo}" role="img" th:aria-label="|Logo de ${equipo}|">
+					<img th:src="@{/img/teams/{slug}(slug=${#strings.toLowerCase(#strings.replace(equipo, ' ', '-'))})}.svg" th:alt="|Logo de ${equipo}|" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+					<span class="equipo-fallback" style="display:none;" th:text="${#strings.substring(equipo, 0, 3).toUpperCase()}">AVG</span>
+				</span>
+				<span th:text="${equipo}">Equipo</span>
+			</span>
+		</div>
 		<div class="curso-temas">
 			<span th:each="poder : ${personaje.poderes}" th:text="${poder}">Poder</span>
 		</div>

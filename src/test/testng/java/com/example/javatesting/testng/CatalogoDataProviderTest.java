@@ -51,13 +51,13 @@ public class CatalogoDataProviderTest {
 	@DataProvider(name = "busquedas")
 	public Object[][] busquedas() {
 		return new Object[][] {
-				{ "spider", null, 3 },
-				{ "tony stark", null, 1 },
+				{ "spider", null, 9 },
+				{ "tony stark", null, 3 },
 				{ "steve rogers", null, 1 },
 				{ "thor odinson", null, 1 },
 				{ "bruce banner", null, 1 },
-				{ "marvel 616", "Marvel 616", 8 },
-				{ "cosmico", "Cosmico", 4 },
+				{ "marvel 616", "Marvel 616", 20 },
+				{ "cosmico", "Cosmico", 6 },
 				{ "mutante", "Mutante", 4 },
 				{ "noexiste", null, 0 } };
 	}
@@ -71,7 +71,7 @@ public class CatalogoDataProviderTest {
 	@Test(description = "Las estadísticas resumen el catálogo")
 	public void calculaEstadisticas() {
 		var estadisticas = servicio.estadisticas();
-		assertEquals(estadisticas.totalPersonajes(), 18);
+		assertEquals(estadisticas.totalPersonajes(), 34);
 		assertTrue(estadisticas.totalApariciones() > 0);
 		assertTrue(estadisticas.popularidadMedia() >= 9.0);
 	}
