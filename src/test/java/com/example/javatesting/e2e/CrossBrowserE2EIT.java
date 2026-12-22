@@ -14,8 +14,8 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 
 import com.example.javatesting.e2e.pages.CatalogoPage;
 import com.example.javatesting.e2e.pages.ContactoPage;
-import com.example.javatesting.e2e.pages.CursoDetallePage;
 import com.example.javatesting.e2e.pages.InicioPage;
+import com.example.javatesting.e2e.pages.PersonajeDetallePage;
 
 /**
  * Pruebas E2E que se ejecutan con Chrome, Edge y Firefox. Cada navegador usa su
@@ -29,20 +29,20 @@ class CrossBrowserE2EIT {
 
 	@ParameterizedTest(name = "{0}")
 	@MethodSource("navegadores")
-	void navegaPorElCatalogoYAbraUnCurso(String navegador) {
+	void navegaPorElCatalogoYAbraUnPersonaje(String navegador) {
 		Assumptions.assumeTrue(DriverFactory.disponible(navegador), navegador + " no está instalado");
 		WebDriver driver = DriverFactory.crear(navegador);
 		try {
 			String baseUrl = baseUrl();
 			InicioPage inicio = new InicioPage(driver, baseUrl).abrir();
-			assertTrue(inicio.tituloDocumento().contains("CodeLab"));
+			assertTrue(inicio.tituloDocumento().contains("Marvel Catalog"));
 
 			CatalogoPage catalogo = inicio.irACursos();
-			assertEquals("Cursos de programación", catalogo.titulo());
+			assertEquals("Personajes de Marvel", catalogo.titulo());
 
-			CursoDetallePage detalle = catalogo.abrirCurso("java-desde-cero");
-			assertEquals("Java desde cero", detalle.titulo());
-			assertTrue(detalle.fuente().contains("Temario"));
+			PersonajeDetallePage detalle = catalogo.abrirPersonaje("spider-man");
+			assertEquals("Peter Parker / Spider-Man", detalle.titulo());
+			assertTrue(detalle.fuente().contains("Arcos argumentales"));
 		}
 		finally {
 			driver.quit();

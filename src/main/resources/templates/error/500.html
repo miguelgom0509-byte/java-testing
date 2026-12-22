@@ -3,14 +3,14 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Algo no funcionó · CodeLab</title>
-	<meta name="description" content="No pudimos completar tu solicitud por un problema interno. Vuelve al inicio o explora el catálogo de cursos de CodeLab mientras lo solucionamos.">
+	<title>Error interno · Marvel Catalog</title>
+	<meta name="description" content="Error interno del servidor en Marvel Catalog. Inténtalo de nuevo en unos minutos o contacta con el equipo si el problema persiste.">
 	<meta name="robots" content="noindex, nofollow">
-	<meta name="author" content="CodeLab">
-	<meta name="theme-color" content="#1c1d1f">
+	<meta name="author" content="Marvel Catalog">
+	<meta name="theme-color" content="#e62429">
 	<meta name="color-scheme" content="light">
 	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
-	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=17)}">
+	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=18)}">
 	<script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
@@ -21,17 +21,18 @@
 
 <main class="error-pagina" id="contenido" tabindex="-1" aria-labelledby="titulo-error">
 	<p class="error-codigo" aria-hidden="true">500</p>
-	<p class="seccion-etiqueta">Error interno</p>
-	<h1 id="titulo-error">Algo no funcionó</h1>
-	<p>No pudimos completar tu solicitud. Vuelve a intentarlo en unos minutos; mientras tanto puedes seguir explorando el catálogo.</p>
+	<p class="seccion-etiqueta">Error del servidor</p>
+	<h1 id="titulo-error">Algo salió mal en el Multiverso</h1>
+	<p>No pudimos completar tu solicitud. Nuestro equipo técnico (Tony Stark y Shuri) ya está investigando. Inténtalo de nuevo en unos minutos.</p>
 	<div class="error-acciones">
 		<a class="btn btn-primario btn-grande" th:href="@{/}">Volver al inicio</a>
-		<a class="btn btn-fantasma btn-grande" th:href="@{/cursos}">Ver cursos</a>
+		<a class="btn btn-fantasma btn-grande" th:href="@{/personajes}">Ver personajes</a>
 	</div>
 	<nav class="error-sugerencias" aria-label="Sugerencias de navegación">
-		<p>Quizá te interese:</p>
-		<a th:href="@{/ruta}">Ruta de aprendizaje</a>
-		<a th:href="@{/contacto}">Contacto</a>
+		<p>Mientras tanto, puedes:</p>
+		<a th:href="@{/personajes}">Explorar el catálogo</a>
+		<a th:href="@{/ruta}">Ver universos</a>
+		<a th:href="@{/contacto}">Reportar el error</a>
 	</nav>
 </main>
 

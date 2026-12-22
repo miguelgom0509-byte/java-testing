@@ -10,8 +10,8 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import com.example.javatesting.curso.Curso;
-import com.example.javatesting.curso.CursoService;
+import com.example.javatesting.personaje.Personaje;
+import com.example.javatesting.personaje.PersonajeService;
 
 /**
  * Demostración de TestNG con DataProvider: el mismo caso se ejecuta con varios
@@ -19,56 +19,61 @@ import com.example.javatesting.curso.CursoService;
  */
 public class CatalogoDataProviderTest {
 
-	private CursoService servicio;
+	private PersonajeService servicio;
 
 	@BeforeClass
 	public void prepararServicio() {
-		servicio = new CursoService();
+		servicio = new PersonajeService();
 	}
 
-	@DataProvider(name = "cursos")
-	public Object[][] cursos() {
+	@DataProvider(name = "personajes")
+	public Object[][] personajes() {
 		return new Object[][] {
-				{ "java-desde-cero", "Java desde cero", "Principiante" },
-				{ "python-para-datos", "Python para datos", "Intermedio" },
-				{ "desarrollo-web-full-stack", "Desarrollo Web Full Stack", "Avanzado" },
-				{ "sql-y-bases-de-datos", "SQL y bases de datos", "Intermedio" },
-				{ "testing-automatizado", "Testing automatizado", "Intermedio" },
-				{ "git-y-github", "Git y GitHub", "Principiante" } };
+				{ "spider-man", "Peter Parker", "Spider-Man", "Marvel 616" },
+				{ "iron-man", "Tony Stark", "Iron Man", "Marvel 616" },
+				{ "captain-america", "Steve Rogers", "Capitán América", "Marvel 616" },
+				{ "thor", "Thor Odinson", "Thor", "Marvel 616" },
+				{ "hulk", "Bruce Banner", "Hulk", "Marvel 616" },
+				{ "black-widow", "Natasha Romanoff", "Viuda Negra", "Marvel 616" },
+				{ "wolverine", "James Howlett / Logan", "Lobezno", "Mutante" },
+				{ "scarlet-witch", "Wanda Maximoff", "Bruja Escarlata", "Mutante" } };
 	}
 
-	@Test(dataProvider = "cursos", description = "Cada curso se recupera por su slug")
-	public void recuperaCadaCurso(String slug, String titulo, String nivel) {
-		Curso curso = servicio.buscarPorSlug(slug);
-		assertEquals(curso.titulo(), titulo);
-		assertEquals(curso.nivel(), nivel);
-		assertFalse(curso.temario().isEmpty());
+	@Test(dataProvider = "personajes", description = "Cada personaje se recupera por su slug")
+	public void recuperaCadaPersonaje(String slug, String nombre, String alias, String universo) {
+		Personaje personaje = servicio.buscarPorSlug(slug);
+		assertEquals(personaje.nombre(), nombre);
+		assertEquals(personaje.alias(), alias);
+		assertEquals(personaje.universo(), universo);
+		assertFalse(personaje.arcos().isEmpty());
 	}
 
 	@DataProvider(name = "busquedas")
 	public Object[][] busquedas() {
 		return new Object[][] {
-				{ "java", null, 3 },
-				{ "python", null, 1 },
-				{ "datos", null, 3 },
-				{ "testing", "Intermedio", 1 },
-				{ "testing", "Principiante", 0 },
+				{ "spider", null, 3 },
+				{ "tony stark", null, 1 },
+				{ "steve rogers", null, 1 },
+				{ "thor odinson", null, 1 },
+				{ "bruce banner", null, 1 },
+				{ "marvel 616", "Marvel 616", 8 },
+				{ "cosmico", "Cosmico", 4 },
+				{ "mutante", "Mutante", 4 },
 				{ "noexiste", null, 0 } };
 	}
 
-	@Test(dataProvider = "busquedas", description = "La búsqueda combina texto y nivel")
-	public void buscaPorTextoYNivel(String texto, String nivel, int esperados) {
-		List<Curso> resultados = servicio.buscar(nivel, texto);
+	@Test(dataProvider = "busquedas", description = "La búsqueda combina texto y universo")
+	public void buscaPorTextoYUniverso(String texto, String universo, int esperados) {
+		List<Personaje> resultados = servicio.buscar(universo, texto);
 		assertEquals(resultados.size(), esperados);
 	}
 
 	@Test(description = "Las estadísticas resumen el catálogo")
 	public void calculaEstadisticas() {
 		var estadisticas = servicio.estadisticas();
-		assertEquals(estadisticas.cursos(), 6);
-		assertTrue(estadisticas.estudiantes() > 0);
-		assertTrue(estadisticas.horas() > 0);
-		assertTrue(estadisticas.rating() >= 4.0);
+		assertEquals(estadisticas.totalPersonajes(), 18);
+		assertTrue(estadisticas.totalApariciones() > 0);
+		assertTrue(estadisticas.popularidadMedia() >= 9.0);
 	}
 
 }

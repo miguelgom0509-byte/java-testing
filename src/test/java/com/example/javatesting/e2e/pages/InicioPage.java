@@ -19,8 +19,8 @@ public class InicioPage extends PaginaBase {
 	}
 
 	public CatalogoPage irACursos() {
-		click(By.id("nav-cursos"));
-		espera.until(ExpectedConditions.urlContains("/cursos"));
+		click(By.id("nav-personajes"));
+		espera.until(ExpectedConditions.urlContains("/personajes"));
 		return new CatalogoPage(driver, baseUrl);
 	}
 
@@ -39,7 +39,7 @@ public class InicioPage extends PaginaBase {
 	public CatalogoPage buscar(String texto) {
 		escribir(By.id("buscador-global"), texto);
 		click(By.cssSelector(".buscador-btn"));
-		espera.until(ExpectedConditions.urlContains("/cursos"));
+		espera.until(ExpectedConditions.urlContains("/personajes"));
 		return new CatalogoPage(driver, baseUrl);
 	}
 

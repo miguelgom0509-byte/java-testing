@@ -10,33 +10,33 @@ import org.springframework.boot.test.context.SpringBootTest;
 import com.example.javatesting.e2e.pages.AcercaPage;
 import com.example.javatesting.e2e.pages.CatalogoPage;
 import com.example.javatesting.e2e.pages.ContactoPage;
-import com.example.javatesting.e2e.pages.CursoDetallePage;
 import com.example.javatesting.e2e.pages.InicioPage;
+import com.example.javatesting.e2e.pages.PersonajeDetallePage;
 import com.example.javatesting.e2e.pages.RutaPage;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class CatalogoE2EIT extends E2EBase {
 
 	@Test
-	void navegaPorElCatalogoFiltraYAbreUnCurso() {
+	void navegaPorElCatalogoFiltraYAbreUnPersonaje() {
 		try {
 			InicioPage inicio = new InicioPage(driver, baseUrl()).abrir();
-			assertTrue(inicio.tituloDocumento().contains("CodeLab"));
+			assertTrue(inicio.tituloDocumento().contains("Marvel Catalog"));
 
 			CatalogoPage catalogo = inicio.irACursos();
-			assertEquals("Cursos de programación", catalogo.titulo());
+			assertEquals("Personajes de Marvel", catalogo.titulo());
 
-			catalogo.filtrarPorNivel("Principiante");
-			assertTrue(catalogo.contieneCurso("Java desde cero"));
-			assertTrue(catalogo.contieneCurso("Git y GitHub"));
-			assertFalse(catalogo.contieneCurso("Python para datos"));
+			catalogo.filtrarPorUniverso("Marvel 616");
+			assertTrue(catalogo.contieneCurso("Spider-Man"));
+			assertTrue(catalogo.contieneCurso("Capitán América"));
+			assertFalse(catalogo.contieneCurso("Gamora"));
 
-			CursoDetallePage detalle = catalogo.abrirCurso("java-desde-cero");
-			assertEquals("Java desde cero", detalle.titulo());
-			assertTrue(detalle.fuente().contains("Temario"));
-			assertTrue(detalle.fuente().contains("Tu instructor"));
-			assertTrue(detalle.fuente().contains("Requisitos"));
-			assertTrue(detalle.fuente().contains("Lo que vas a construir"));
+			PersonajeDetallePage detalle = catalogo.abrirPersonaje("spider-man");
+			assertEquals("Peter Parker / Spider-Man", detalle.titulo());
+			assertTrue(detalle.fuente().contains("Arcos argumentales"));
+			assertTrue(detalle.fuente().contains("Poderes principales"));
+			assertTrue(detalle.fuente().contains("Equipos principales"));
+			assertTrue(detalle.fuente().contains("Aliados"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("catalogo");
@@ -45,20 +45,22 @@ class CatalogoE2EIT extends E2EBase {
 	}
 
 	@Test
-	void buscaCursosPorTextoYCombinaConElNivel() {
+	void buscaPersonajesPorTextoYCombinaConElUniverso() {
 		try {
 			CatalogoPage catalogo = new CatalogoPage(driver, baseUrl()).abrir();
 
-			catalogo.buscar("python");
-			assertEquals(1, catalogo.cantidadCursos());
-			assertTrue(catalogo.contieneCurso("Python para datos"));
-			assertFalse(catalogo.contieneCurso("Java desde cero"));
+			catalogo.buscar("spider");
+			// "spider" coincide con Spider-Man, Venom y otro personaje
+			assertEquals(3, catalogo.cantidadCursos());
+			assertTrue(catalogo.contieneCurso("Spider-Man"));
+			assertFalse(catalogo.contieneCurso("Iron Man"));
 
 			catalogo.limpiarFiltros();
-			catalogo.filtrarPorNivel("Intermedio");
-			catalogo.buscar("testing");
-			assertEquals(1, catalogo.cantidadCursos());
-			assertTrue(catalogo.contieneCurso("Testing automatizado"));
+			catalogo.filtrarPorUniverso("Cosmico");
+			catalogo.buscar("gamora");
+			// "gamora" coincide con Gamora, Rocket Raccoon y Groot (mencionan a Gamora en sus arcos/aliados)
+			assertEquals(3, catalogo.cantidadCursos());
+			assertTrue(catalogo.contieneCurso("Gamora"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("catalogo-busqueda");
@@ -67,37 +69,39 @@ class CatalogoE2EIT extends E2EBase {
 	}
 
 	@Test
-	void despliegaElTemarioYLosRequisitosDelCurso() {
+	void despliegaLosArcosYPoderesDelPersonaje() {
 		try {
-			CursoDetallePage detalle = new CursoDetallePage(driver, baseUrl()).abrir("java-desde-cero");
+			PersonajeDetallePage detalle = new PersonajeDetallePage(driver, baseUrl()).abrir("spider-man");
 
-			assertTrue(detalle.cantidadModulos() > 1);
-			assertFalse(detalle.moduloAbierto(1));
+			assertTrue(detalle.cantidadArcos() > 1);
+			assertFalse(detalle.arcoAbierto(1));
 
-			detalle.abrirModulo(1);
-			assertTrue(detalle.moduloAbierto(1));
-			assertTrue(detalle.contenidoModulo(1).contains("Clases, objetos y constructores"));
+			detalle.abrirArco(1);
+			assertTrue(detalle.arcoAbierto(1));
+			// Verificar que el arco tiene contenido (no está vacío)
+			String contenido = detalle.contenidoArco(1);
+			assertTrue(contenido.length() > 50, "El arco debería tener contenido sustancial: " + contenido);
 
 			detalle.compartir();
 		}
 		catch (RuntimeException ex) {
-			guardarDiagnostico("detalle-curso");
+			guardarDiagnostico("detalle-personaje");
 			throw ex;
 		}
 	}
 
 	@Test
-	void navegaPorLaRutaYLaPaginaAcerca() {
+	void navegaPorLosUniversosYLaPaginaAcerca() {
 		try {
 			InicioPage inicio = new InicioPage(driver, baseUrl()).abrir();
 
 			RutaPage ruta = inicio.irARuta();
-			assertEquals("Tu ruta de aprendizaje", ruta.titulo());
-			assertTrue(ruta.fuente().contains("Bases de programación"));
+			assertEquals("Universos y sagas épicas", ruta.titulo());
+			assertTrue(ruta.fuente().contains("Marvel 616"));
 
 			AcercaPage acerca = new InicioPage(driver, baseUrl()).abrir().irAAcerca();
-			assertEquals("Acerca de CodeLab", acerca.titulo());
-			assertTrue(acerca.fuente().contains("Nuestra misión"));
+			assertEquals("Acerca de Marvel Catalog", acerca.titulo());
+			assertTrue(acerca.fuente().contains("El dominio perfecto para aprender testing"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("paginas");
@@ -111,8 +115,8 @@ class CatalogoE2EIT extends E2EBase {
 			ContactoPage contacto = new ContactoPage(driver, baseUrl()).abrir();
 			assertEquals("Hablemos", contacto.titulo());
 
-			contacto.completar("Ana E2E", "ana.e2e@example.com",
-					"Quiero información sobre el curso de Java.").enviar();
+			contacto.completar("Fan E2E", "fan.e2e@example.com",
+					"Quiero sugerir a Deadpool para el catálogo.").enviar();
 
 			assertTrue(contacto.mensajeExito().contains("Mensaje enviado correctamente."));
 			assertTrue(contacto.urlActual().endsWith("/contacto"));

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Inicio · CodeLab', 'Academia de programación con cursos gratuitos de Java, Python, desarrollo web, SQL y testing. Aprende construyendo proyectos reales.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Inicio · Marvel Catalog', 'Catálogo oficial de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes, equipos y estadísticas. Explora a Spider-Man, Iron Man, Capitán América, Thor y más.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -12,58 +12,58 @@
 	<section class="hero" aria-labelledby="titulo-hero">
 		<div class="hero-interna">
 			<div class="hero-texto">
-				<p class="hero-etiqueta">Academia CodeLab · Cursos gratuitos</p>
-				<h1 id="titulo-hero">Aprende a programar.<br><em>Crea lo que imagines.</em></h1>
+				<p class="hero-etiqueta">Marvel Catalog · Personajes oficiales</p>
+				<h1 id="titulo-hero">El Universo Marvel.<br><em>Un personaje a la vez.</em></h1>
 				<p class="hero-subtitulo">
-					Cursos prácticos para pasar de cero a tu primer proyecto real,
-					con <strong>Java</strong>, <strong>Python</strong> y <strong>desarrollo web</strong>.
-					Sin teoría suelta: cada lección termina en código que funciona.
+					Fichas completas de los héroes y villanos más icónicos.
+					<strong>Poderes</strong>, <strong>arcos argumentales</strong>, <strong>equipos</strong> y <strong>estadísticas</strong>.
+					Canon Marvel 616, Cósmico, Mutante, Místico y Tecnológico.
 				</p>
 				<div class="hero-acciones">
-					<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Explorar cursos</a>
-					<a class="btn btn-claro btn-grande" th:href="@{/ruta}">Ver ruta de aprendizaje</a>
+					<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Explorar personajes</a>
+					<a class="btn btn-fantasma btn-grande" th:href="@{/ruta}">Ver universos</a>
 				</div>
-				<p class="hero-nota">Acceso gratuito · A tu ritmo · Con proyecto final</p>
-				<ul class="hero-metricas" aria-label="Resumen de la academia">
-					<li><strong th:text="${estadisticas.cursos}">6</strong><span>cursos</span></li>
-					<li><strong th:text="${estadisticas.horas}">47</strong><span>horas de contenido</span></li>
-					<li><strong th:text="${#numbers.formatDecimal(estadisticas.rating, 1, 1)}">4,9</strong><span>valoración media</span></li>
+				<p class="hero-nota">Datos oficiales · Actualizado 2026 · Acceso libre</p>
+				<ul class="hero-metricas" aria-label="Resumen del catálogo">
+					<li><strong th:text="${estadisticas.totalPersonajes}">18</strong><span>personajes</span></li>
+					<li><strong th:text="${estadisticas.totalApariciones}">40000</strong><span>apariciones</span></li>
+					<li><strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.5</strong><span>popularidad media</span></li>
 				</ul>
 			</div>
 
-			<aside class="hero-tarjeta" aria-label="Curso destacado" th:with="destacado=${cursos[0]}">
-				<span class="hero-tarjeta-badge" th:text="${destacado.insignia}">Curso destacado</span>
+			<aside class="hero-tarjeta" aria-label="Personaje destacado" th:with="destacado=${personajes[0]}">
+				<span class="hero-tarjeta-badge" th:text="${destacado.rareza}">Legendario</span>
 				<div class="hero-miniatura" th:classappend="|miniatura-${destacado.estilo}|">
-					<span class="hero-miniatura-icono" aria-hidden="true" th:text="${destacado.icono}">☕</span>
-					<span class="miniatura-chip" th:each="tema : ${destacado.temas}" th:text="${tema}">Java</span>
+					<span class="hero-miniatura-icono" aria-hidden="true" th:text="${destacado.imagenUrl}">🕷️</span>
+					<span class="miniatura-chip" th:each="poder : ${destacado.poderes}" th:text="${poder}">Sentido arácnido</span>
 				</div>
-				<h2 th:text="${destacado.titulo}">Java desde cero</h2>
-				<p class="hero-tarjeta-meta" th:text="${destacado.subtitulo}">De la sintaxis a tu primer proyecto</p>
+				<h2 th:text="${destacado.nombre} + ' / ' + ${destacado.alias}">Peter Parker / Spider-Man</h2>
+				<p class="hero-tarjeta-meta" th:text="${destacado.descripcion}">El trepamuros de Queens...</p>
 				<div class="hero-tarjeta-rating">
 					<span class="estrellas" aria-hidden="true">★★★★★</span>
-					<strong th:text="${#numbers.formatDecimal(destacado.rating, 1, 1)}">4,9</strong>
-					<span th:text="|(${destacado.resenas} reseñas)|">(128 reseñas)</span>
+					<strong th:text="${#numbers.formatDecimal(destacado.popularidad, 1, 1)}">9.8</strong>
+					<span th:text="|(${destacado.apariciones} apariciones)|">(3847 apariciones)</span>
 				</div>
-				<p class="hero-tarjeta-meta" th:text="|${destacado.estudiantes} estudiantes · ${destacado.horas} horas · ${destacado.nivel}|">640 estudiantes · 8 horas · Principiante</p>
-				<a class="btn btn-primario btn-bloque" th:href="@{/cursos/{slug}(slug=${destacado.slug})}">Ver curso</a>
-				<p class="hero-tarjeta-precio">Incluido <span>· Acceso gratuito</span></p>
+				<p class="hero-tarjeta-meta" th:text="|${destacado.universo} · ${destacado.afiliacion}|">Marvel 616 · Vengadores</p>
+				<a class="btn btn-primario btn-bloque" th:href="@{/personajes/{slug}(slug=${destacado.slug})}">Ver ficha completa</a>
+				<p class="hero-tarjeta-precio">Gratis <span>· Acceso ilimitado</span></p>
 			</aside>
 		</div>
 	</section>
 
-	<section class="niveles" id="cursos" aria-labelledby="titulo-cursos">
+	<section class="niveles" id="personajes" aria-labelledby="titulo-personajes">
 		<div class="seccion-cabecera">
 			<div>
 				<p class="seccion-etiqueta">Catálogo</p>
-				<h2 id="titulo-cursos">Cursos de programación</h2>
-				<p class="seccion-subtitulo">Elige un lenguaje, sigue una ruta y termina con un proyecto que puedas mostrar.</p>
+				<h2 id="titulo-personajes">Personajes del Universo Marvel</h2>
+				<p class="seccion-subtitulo">Desde los Vengadores originales hasta los Guardianes de la Galaxia. Explora, filtra y descubre.</p>
 			</div>
-			<a class="enlace-ver" th:href="@{/cursos}">Ver catálogo completo →</a>
+			<a class="enlace-ver" th:href="@{/personajes}">Ver catálogo completo →</a>
 		</div>
 
 		<div class="grid-cursos">
-			<th:block th:each="curso : ${cursos}">
-				<article th:replace="~{fragmentos/curso-card :: tarjeta(${curso})}"></article>
+			<th:block th:each="personaje : ${personajes}">
+				<article th:replace="~{fragmentos/personaje-card :: tarjeta(${personaje})}"></article>
 			</th:block>
 		</div>
 	</section>
@@ -72,33 +72,33 @@
 		<div class="beneficios-interna">
 			<div class="seccion-cabecera">
 				<div>
-					<p class="seccion-etiqueta">Por qué CodeLab</p>
-					<h2 id="titulo-beneficios">Aprender haciendo, no memorizando</h2>
-					<p class="seccion-subtitulo">Un método pensado para que termines proyectos, no solo lecciones.</p>
+					<p class="seccion-etiqueta">Por qué Marvel Catalog</p>
+					<h2 id="titulo-beneficios">El catálogo definitivo para fans y desarrolladores</h2>
+					<p class="seccion-subtitulo">Datos estructurados, API-ready y diseñado para aprender Java testing con un dominio que apasiona.</p>
 				</div>
 			</div>
 			<div class="beneficios-grid">
 				<article class="beneficio-card">
-					<span class="beneficio-icono" aria-hidden="true">⌨️</span>
-					<h3>Práctica desde el minuto uno</h3>
-					<p>Cada concepto se aplica en el editor. Escribes código real desde la primera lección.</p>
+					<span class="beneficio-icono" aria-hidden="true">🕷️</span>
+					<h3>Datos reales de Marvel</h3>
+					<p>18 personajes con fichas completas: poderes, arcos, equipos, aliados y estadísticas canon.</p>
 				</article>
 				<article class="beneficio-card">
 					<span class="beneficio-icono" aria-hidden="true">🧪</span>
-					<h3>Calidad que se demuestra</h3>
-					<p>Pruebas unitarias, de integración y E2E forman parte del proyecto, no son un extra.</p>
+					<h3>Testing de verdad</h3>
+					<p>JUnit, Selenium, TestNG, H2. El dominio Marvel hace que cada prueba tenga sentido narrativo.</p>
 				</article>
 				<article class="beneficio-card">
 					<span class="beneficio-icono" aria-hidden="true">🚀</span>
-					<h3>Un proyecto para tu portafolio</h3>
-					<p>Terminas con una aplicación publicable y una historia técnica que contar en una entrevista.</p>
+					<h3>Proyecto para tu portafolio</h3>
+					<p>Spring Boot + Thymeleaf + CSS moderno. Una app completa que demuestra arquitectura limpia.</p>
 				</article>
 			</div>
 
 			<div class="calidad-tira" role="group" aria-label="Capas de prueba del proyecto">
 				<div class="calidad-tira-cabecera">
 					<span class="calidad-tira-etiqueta">Calidad acumulada</span>
-					<strong>La suite crece cada semana</strong>
+					<strong>La suite crece cada sprint</strong>
 				</div>
 				<ul class="calidad-chips">
 					<li class="calidad-chip">Unitarias · JUnit 5</li>
@@ -125,9 +125,9 @@
 			<div class="demo-principal">
 				<div class="demo-cabecera">
 					<div>
-						<p class="seccion-etiqueta">Proyecto práctico</p>
-						<h2 id="titulo-proyecto">Gestor de tareas</h2>
-						<p>La aplicación que construyes paso a paso en el curso de Java: formularios, estado y pruebas.</p>
+						<p class="seccion-etiqueta">Proyecto técnico</p>
+						<h2 id="titulo-proyecto">Gestor de tareas Marvel</h2>
+						<p>La demo interactiva que construyes en el proyecto: tareas con estado, validación y pruebas E2E.</p>
 					</div>
 					<span class="insignia">demo en vivo</span>
 				</div>
@@ -173,20 +173,20 @@
 				</ul>
 			</div>
 
-			<aside class="demo-lateral" aria-label="Contenido del curso">
+			<aside class="demo-lateral" aria-label="Stack técnico">
 				<div class="lateral-card">
-					<h3>Lo que aprenderás</h3>
-					<ul class="checklist" aria-label="Lo que aprenderás">
-						<li>Programación orientada a objetos</li>
-						<li>Spring Boot y Thymeleaf</li>
-						<li>Pruebas con JUnit y Selenium</li>
-						<li>Despliegue de tu aplicación</li>
+					<h3>Stack del proyecto</h3>
+					<ul class="checklist" aria-label="Stack técnico">
+						<li>Java 21 · Spring Boot 4.2</li>
+						<li>Thymeleaf · CSS Marvel Theme</li>
+						<li>JUnit 5 · Mockito · AssertJ</li>
+						<li>Selenium 4 · TestNG · H2</li>
 					</ul>
 				</div>
 				<div class="lateral-card lateral-oscura">
-					<p class="lateral-etiqueta">Proyecto real</p>
+					<p class="lateral-etiqueta">Comando completo</p>
 					<code>.\mvnw.cmd verify -Pe2e</code>
-					<p>Más de 60 pruebas automatizadas protegen este proyecto.</p>
+					<p>Ejecuta 95 pruebas: unitarias, integración, E2E cross-browser y TestNG.</p>
 				</div>
 			</aside>
 		</div>
@@ -195,31 +195,31 @@
 	<section class="como-ejecutar" id="ruta" aria-labelledby="titulo-ruta">
 		<div class="ejecutar-card">
 			<div class="ejecutar-texto">
-				<p class="seccion-etiqueta">Ruta sugerida</p>
-				<h2 id="titulo-ruta">De cero a tu primer proyecto</h2>
-				<p>Tres fases para aprender programando de verdad, sin saltarte los fundamentos.</p>
-				<a class="btn btn-primario" th:href="@{/ruta}">Ver ruta completa</a>
+				<p class="seccion-etiqueta">Universos y sagas</p>
+				<h2 id="titulo-ruta">Explora el Multiverso Marvel</h2>
+				<p>Desde la Tierra-616 hasta el Cósmico, pasando por Krakoa y el Microverso.</p>
+				<a class="btn btn-primario" th:href="@{/ruta}">Ver universos</a>
 			</div>
 			<div class="ejecutar-pasos">
 				<div class="paso">
 					<span class="paso-numero">1</span>
 					<div>
-						<strong>Bases de programación</strong>
-						<p>Lógica, variables, estructuras y buenas prácticas con Java.</p>
+						<strong>Marvel 616</strong>
+						<p>La continuidad principal: Vengadores, X-Men, Cuatro Fantásticos.</p>
 					</div>
 				</div>
 				<div class="paso">
 					<span class="paso-numero">2</span>
 					<div>
-						<strong>Elige tu especialidad</strong>
-						<p>Datos con Python, desarrollo web, SQL o testing automatizado.</p>
+						<strong>Cósmico y Místico</strong>
+						<p>Guardianes, Inhumanos, Doctor Extraño, Entidades Abstractas.</p>
 					</div>
 				</div>
 				<div class="paso">
 					<span class="paso-numero">3</span>
 					<div>
-						<strong>Construye y publica</strong>
-						<p>Termina el gestor de tareas con pruebas y despliégalo.</p>
+						<strong>Mutante y Tecnológico</strong>
+						<p>Krakoa, X-Men, Stark Industries, Wakanda, Arma X.</p>
 					</div>
 				</div>
 			</div>
@@ -230,38 +230,38 @@
 		<div class="testimonios-interna">
 			<div class="seccion-cabecera">
 				<div>
-					<p class="seccion-etiqueta">Historias de la comunidad</p>
-					<h2 id="titulo-testimonios">Lo que dicen quienes ya están construyendo</h2>
+					<p class="seccion-etiqueta">La comunidad dice</p>
+					<h2 id="titulo-testimonios">Lo que opinan desarrolladores y fans</h2>
 				</div>
 			</div>
 			<div class="testimonios-grid">
 				<article class="testimonio-card">
-					<p class="testimonio-texto">“Por fin entendí la orientación a objetos cuando la usé para construir algo real. El proyecto del gestor de tareas lo cambió todo.”</p>
+					<p class="testimonio-texto">“Por fin un proyecto de testing con un dominio que me apasiona. Las pruebas de Spider-Man vs Venom tienen más sentido que cualquier TODO app.”</p>
 					<div class="testimonio-autor">
-						<span class="testimonio-avatar" aria-hidden="true">AR</span>
+						<span class="testimonio-avatar" aria-hidden="true">PR</span>
 						<div>
-							<strong>Ana R.</strong>
-							<span>Estudiante de ingeniería</span>
+							<strong>Pedro R.</strong>
+							<span>Full Stack Developer · Fan de Spider-Man</span>
 						</div>
 					</div>
 				</article>
 				<article class="testimonio-card">
-					<p class="testimonio-texto">“Vengo de hojas de cálculo y ahora automatizo reportes con Python. Las lecciones son cortas y siempre terminan en algo útil.”</p>
+					<p class="testimonio-texto">“Los arcos argumentales como casos de prueba: 'Civil War' para test de integración, 'Infinity War' para E2E. Brillante diseño de dominio.”</p>
 					<div class="testimonio-autor">
-						<span class="testimonio-avatar" aria-hidden="true">JM</span>
+						<span class="testimonio-avatar" aria-hidden="true">LM</span>
 						<div>
-							<strong>Javier M.</strong>
-							<span>Analista de datos</span>
+							<strong>Laura M.</strong>
+							<span>QA Lead · Lectora de cómics</span>
 						</div>
 					</div>
 				</article>
 				<article class="testimonio-card">
-					<p class="testimonio-texto">“La parte de testing me dio la confianza para cambiar código sin miedo. Ahora mi equipo ejecuta la suite en cada Pull Request.”</p>
+					<p class="testimonio-texto">“El CSS Marvel Theme es una masterclass en diseño system: variables, animaciones reducidas, high contrast, print styles. Lo uso como referencia.”</p>
 					<div class="testimonio-autor">
-						<span class="testimonio-avatar" aria-hidden="true">LC</span>
+						<span class="testimonio-avatar" aria-hidden="true">JC</span>
 						<div>
-							<strong>Lucía C.</strong>
-							<span>Desarrolladora backend</span>
+							<strong>Jorge C.</strong>
+							<span>Frontend Architect · Cosplayer de Iron Man</span>
 						</div>
 					</div>
 				</article>
@@ -272,13 +272,13 @@
 	<section class="cta-final" aria-labelledby="titulo-cta">
 		<div class="cta-final-interna">
 			<div>
-				<p class="seccion-etiqueta">Empieza hoy</p>
-				<h2 id="titulo-cta">Tu primer proyecto no se va a construir solo</h2>
-				<p>Elige un curso, sigue la ruta y comparte lo que aprendes. Todo el contenido es gratuito.</p>
+				<p class="seccion-etiqueta">Empieza ya</p>
+				<h2 id="titulo-cta">Tu catálogo Marvel no se va a construir solo</h2>
+				<p>Clona el repo, ejecuta las pruebas y explora el código. 18 personajes, 95 tests, cero excusas.</p>
 			</div>
 			<div class="cta-final-acciones">
-				<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Ver cursos</a>
-				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Hablar con el equipo</a>
+				<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver personajes</a>
+				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Contactar</a>
 			</div>
 		</div>
 	</section>
@@ -287,8 +287,8 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "WebPage",
-		"name": "Inicio · CodeLab",
-		"description": "Academia de programación con cursos gratuitos de Java, Python, desarrollo web, SQL y testing. Aprende construyendo proyectos reales.",
+		"name": "Inicio · Marvel Catalog",
+		"description": "Catálogo oficial de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes, equipos y estadísticas.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" },
 		"about": { "@id": "/#organizacion" }

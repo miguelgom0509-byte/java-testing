@@ -34,12 +34,12 @@ class NavegacionE2EIT extends E2EBase {
 	@Test
 	void muestraUnaPagina404Amigable() {
 		try {
-			Pagina404Page pagina = new Pagina404Page(driver, baseUrl()).abrir("/cursos/curso-que-no-existe");
+			Pagina404Page pagina = new Pagina404Page(driver, baseUrl()).abrir("/personajes/personaje-que-no-existe");
 
-			assertEquals("Página no encontrada", pagina.titulo());
+			assertEquals("Personaje no encontrado", pagina.titulo());
 			assertEquals("404", pagina.codigo());
 			assertTrue(pagina.ofreceVolverAlInicio());
-			assertTrue(pagina.fuente().contains("Ruta de aprendizaje"));
+			assertTrue(pagina.fuente().contains("Universos y sagas"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("pagina-404");
@@ -57,9 +57,9 @@ class NavegacionE2EIT extends E2EBase {
 			ContactoPage contacto = new ContactoPage(driver, baseUrl());
 			assertEquals("Hablemos", contacto.titulo());
 
-			contacto.clickEnPie("Todos los cursos");
-			espera.until(ExpectedConditions.urlContains("/cursos"));
-			assertEquals("Cursos de programación", new CatalogoPage(driver, baseUrl()).titulo());
+			contacto.clickEnPie("Todos los personajes");
+			espera.until(ExpectedConditions.urlContains("/personajes"));
+			assertEquals("Personajes de Marvel", new CatalogoPage(driver, baseUrl()).titulo());
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("pie-pagina");
@@ -77,9 +77,9 @@ class NavegacionE2EIT extends E2EBase {
 			assertTrue(catalogo.menuAbierto());
 			assertEquals("true", catalogo.ariaMenu());
 
-			catalogo.clickEnMenu("Ruta");
+			catalogo.clickEnMenu("Universos");
 			espera.until(ExpectedConditions.urlContains("/ruta"));
-			assertEquals("Tu ruta de aprendizaje", new RutaPage(driver, baseUrl()).titulo());
+			assertEquals("Universos y sagas épicas", new RutaPage(driver, baseUrl()).titulo());
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("menu-movil");
@@ -91,7 +91,7 @@ class NavegacionE2EIT extends E2EBase {
 	void marcaLaSeccionActivaEnLaNavegacion() {
 		try {
 			CatalogoPage catalogo = new CatalogoPage(driver, baseUrl()).abrir();
-			assertTrue(catalogo.navegacionActiva("nav-cursos"));
+			assertTrue(catalogo.navegacionActiva("nav-personajes"));
 
 			RutaPage ruta = new RutaPage(driver, baseUrl()).abrir();
 			assertTrue(ruta.navegacionActiva("nav-ruta"));

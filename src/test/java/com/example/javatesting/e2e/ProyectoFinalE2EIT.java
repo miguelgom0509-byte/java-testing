@@ -8,37 +8,37 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import com.example.javatesting.e2e.pages.CatalogoPage;
 import com.example.javatesting.e2e.pages.ContactoPage;
-import com.example.javatesting.e2e.pages.CursoDetallePage;
 import com.example.javatesting.e2e.pages.InicioPage;
+import com.example.javatesting.e2e.pages.PersonajeDetallePage;
 import com.example.javatesting.e2e.pages.TareasPage;
 
 /**
- * Prueba de aceptación del proyecto final: un estudiante busca un curso, lo
- * consulta, envía una solicitud y usa el gestor de tareas.
+ * Prueba de aceptación del proyecto final: un fan busca un personaje, lo
+ * consulta, envía una sugerencia y usa el gestor de tareas.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class ProyectoFinalE2EIT extends E2EBase {
 
 	@Test
-	void recorridoCompletoDeUnEstudiante() {
+	void recorridoCompletoDeUnFan() {
 		try {
 			InicioPage inicio = new InicioPage(driver, baseUrl()).abrir();
-			assertTrue(inicio.tituloDocumento().contains("CodeLab"));
+			assertTrue(inicio.tituloDocumento().contains("Marvel Catalog"));
 
-			CatalogoPage catalogo = inicio.buscar("python");
-			assertEquals("Cursos de programación", catalogo.titulo());
-			assertEquals(1, catalogo.cantidadCursos());
-			assertTrue(catalogo.contieneCurso("Python para datos"));
+			CatalogoPage catalogo = inicio.buscar("gamora");
+			assertEquals("Personajes de Marvel", catalogo.titulo());
+			assertEquals(3, catalogo.cantidadCursos());
+			assertTrue(catalogo.contieneCurso("Gamora"));
 
-			CursoDetallePage detalle = catalogo.abrirCurso("python-para-datos");
-			assertEquals("Python para datos", detalle.titulo());
-			detalle.abrirModulo(1);
-			assertTrue(detalle.moduloAbierto(1));
-			assertTrue(detalle.contenidoModulo(1).contains("Datos con Pandas"));
+			PersonajeDetallePage detalle = catalogo.abrirPersonaje("gamora");
+			assertEquals("Gamora Zen Whoberi Ben Titan / La mujer más letal de la galaxia", detalle.titulo());
+			detalle.abrirArco(0);
+			assertTrue(detalle.arcoAbierto(0));
+			assertTrue(detalle.contenidoArco(0).contains("Zen-Whoberi"));
 
 			ContactoPage contacto = new ContactoPage(driver, baseUrl()).abrir();
-			contacto.completar("Estudiante Final", "final@example.com",
-					"Quiero empezar la ruta de Python.").enviar();
+			contacto.completar("Fan Final", "final@example.com",
+					"Quiero sugerir a Rocket para el catálogo.").enviar();
 			assertTrue(contacto.mensajeExito().contains("Mensaje enviado correctamente."));
 
 			TareasPage tareas = new TareasPage(driver, baseUrl()).abrir();

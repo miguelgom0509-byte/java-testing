@@ -1,4 +1,4 @@
-package com.example.javatesting.curso;
+package com.example.javatesting.personaje;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -8,39 +8,39 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
-@RequestMapping("/cursos")
-public class CursoController {
+@RequestMapping("/personajes")
+public class PersonajeController {
 
-	private final CursoService service;
+	private final PersonajeService service;
 
-	public CursoController(CursoService service) {
+	public PersonajeController(PersonajeService service) {
 		this.service = service;
 	}
 
 	@GetMapping
-	public String catalogo(@RequestParam(name = "nivel", required = false) String nivel,
+	public String catalogo(@RequestParam(name = "universo", required = false) String universo,
 			@RequestParam(name = "q", required = false) String q, Model model) {
-		String nivelActivo = (nivel == null) ? "" : nivel.trim();
+		String universoActivo = (universo == null) ? "" : universo.trim();
 		String busqueda = (q == null || q.isBlank()) ? null : q.trim();
-		model.addAttribute("cursos", service.buscar(nivelActivo, busqueda));
-		model.addAttribute("niveles", service.niveles());
-		model.addAttribute("nivelActivo", nivelActivo);
+		model.addAttribute("personajes", service.buscar(universoActivo, busqueda));
+		model.addAttribute("universos", service.universos());
+		model.addAttribute("universoActivo", universoActivo);
 		model.addAttribute("busqueda", busqueda);
-		model.addAttribute("hayFiltros", busqueda != null || !nivelActivo.isEmpty());
+		model.addAttribute("hayFiltros", busqueda != null || !universoActivo.isEmpty());
 		model.addAttribute("estadisticas", service.estadisticas());
-		return "cursos";
+		return "personajes";
 	}
 
 	@GetMapping("/{slug}")
 	public String detalle(@PathVariable String slug, Model model) {
-		Curso curso = service.buscarPorSlug(slug);
-		model.addAttribute("curso", curso);
+		Personaje personaje = service.buscarPorSlug(slug);
+		model.addAttribute("personaje", personaje);
 		model.addAttribute("relacionados", service.listar()
 			.stream()
 			.filter(otro -> !otro.slug().equals(slug))
 			.limit(2)
 			.toList());
-		return "curso-detalle";
+		return "personaje-detalle";
 	}
 
 }

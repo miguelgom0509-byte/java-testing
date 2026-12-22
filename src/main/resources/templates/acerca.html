@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Acerca de CodeLab', 'CodeLab es una academia práctica de programación: cursos gratuitos de Java, Python, web, SQL y testing con proyectos reales y pruebas automatizadas.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Acerca de Marvel Catalog', 'Marvel Catalog: el catálogo definitivo de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes, equipos y estadísticas. Proyecto educativo Java Testing con Spring Boot, Thymeleaf y 95 pruebas automatizadas.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -16,11 +16,11 @@
 				<span aria-hidden="true">/</span>
 				<span aria-current="page">Acerca</span>
 			</nav>
-			<p class="seccion-etiqueta">Quiénes somos</p>
-			<h1 id="titulo-acerca">Acerca de CodeLab</h1>
+			<p class="seccion-etiqueta">El proyecto</p>
+			<h1 id="titulo-acerca">Acerca de Marvel Catalog</h1>
 			<p class="pagina-hero-texto">
-				Una academia pequeña con una idea grande: aprender programación
-				construyendo cosas reales desde el primer día.
+				Un catálogo de personajes Marvel construido como proyecto educativo de testing en Java.
+				18 personajes, 6 universos, 12+ arcos argumentales y 95 pruebas automatizadas.
 			</p>
 		</div>
 	</section>
@@ -29,39 +29,37 @@
 		<div class="acerca-interna">
 			<div class="acerca-texto">
 				<p class="seccion-etiqueta">Nuestra misión</p>
-				<h2 id="titulo-mision">Menos teoría suelta, más proyectos terminados</h2>
+				<h2 id="titulo-mision">El dominio perfecto para aprender testing</h2>
 				<p>
-					CodeLab nace de la práctica: cada curso termina con una aplicación que
-					funciona, se prueba y se puede publicar. Creemos que se aprende mejor
-					cuando el código resuelve un problema concreto.
+					Marvel Catalog nace como proyecto formativo: un dominio rico (personajes, poderes, arcos, equipos, universos)
+					que permite demostrar patrones reales de testing —unitario, integración, E2E, BDD— con datos que importan.
 				</p>
 				<p>
-					Este sitio es además un laboratorio de pruebas: el gestor de tareas está
-					cubierto con pruebas unitarias, de integración y E2E para que veas cómo
-					se protege una aplicación de verdad.
+					Cada ficha es un aggregate root. Cada arco es un value object. Cada universo es un bounded context.
+					El testing no es un extra: es la forma en que validamos que el canon se respeta.
 				</p>
 				<div class="acerca-enlaces">
-					<a class="btn btn-primario" th:href="@{/cursos}">Ver los cursos</a>
-					<a class="btn btn-fantasma" th:href="@{/ruta}">Conocer la ruta</a>
+					<a class="btn btn-primario" th:href="@{/personajes}">Explorar catálogo</a>
+					<a class="btn btn-fantasma" th:href="@{/ruta}">Ver universos</a>
 				</div>
 			</div>
 
-			<aside class="acerca-datos" aria-label="Datos de CodeLab">
+			<aside class="acerca-datos" aria-label="Estadísticas de Marvel Catalog">
 				<div class="dato">
-					<strong th:text="${estadisticas.cursos}">6</strong>
-					<span>cursos prácticos</span>
+					<strong th:text="${estadisticas.totalPersonajes}">18</strong>
+					<span>personajes</span>
 				</div>
 				<div class="dato">
-					<strong th:text="${estadisticas.estudiantes}">3490</strong>
-					<span>estudiantes</span>
+					<strong th:text="${estadisticas.totalApariciones}">40000+</strong>
+					<span>apariciones totales</span>
 				</div>
 				<div class="dato">
-					<strong th:text="${estadisticas.horas}">47</strong>
-					<span>horas de contenido</span>
+					<strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.5</strong>
+					<span>popularidad media</span>
 				</div>
 				<div class="dato">
-					<strong>100%</strong>
-					<span>gratuito</span>
+					<strong>95</strong>
+					<span>pruebas automatizadas</span>
 				</div>
 			</aside>
 		</div>
@@ -71,26 +69,26 @@
 		<div class="valores-interna">
 			<div class="seccion-cabecera">
 				<div>
-					<p class="seccion-etiqueta">Cómo enseñamos</p>
-					<h2 id="titulo-valores">Tres principios</h2>
-					<p class="seccion-subtitulo">La misma filosofía en cada curso, sin excepciones.</p>
+					<p class="seccion-etiqueta">Principios de diseño</p>
+					<h2 id="titulo-valores">Tres pilares</h2>
+					<p class="seccion-subtitulo">Lo que guía cada decisión de arquitectura y testing.</p>
 				</div>
 			</div>
 			<div class="valores-grid">
 				<article class="valor-card">
-					<span class="valor-icono" aria-hidden="true">⌨️</span>
-					<h3>Práctica primero</h3>
-					<p>Cada concepto se aplica en el editor. Menos diapositivas, más commits.</p>
+					<span class="valor-icono" aria-hidden="true">🕷️</span>
+					<h3>Dominio rico, tests expresivos</h3>
+					<p>Personajes, arcos, universos: el lenguaje del negocio dicta los nombres de las pruebas.</p>
 				</article>
 				<article class="valor-card">
 					<span class="valor-icono" aria-hidden="true">🧪</span>
-					<h3>Calidad desde el inicio</h3>
-					<p>Las pruebas no son un extra: forman parte de cada proyecto del curso.</p>
+					<h3>Pirámide de testing real</h3>
+					<p>Unitarias rápidas (servicios), integración (controladores), E2E críticas (flujos de usuario).</p>
 				</article>
 				<article class="valor-card">
 					<span class="valor-icono" aria-hidden="true">🚀</span>
-					<h3>Proyectos publicables</h3>
-					<p>Terminas con aplicaciones que puedes mostrar en tu portafolio.</p>
+					<h3>CSS como design system</h3>
+					<p>Variables, tokens, movimiento reducido, alto contraste, impresión. El tema Marvel es mantenible.</p>
 				</article>
 			</div>
 		</div>
@@ -99,30 +97,37 @@
 	<section class="historia" aria-labelledby="titulo-historia">
 		<div class="historia-interna">
 			<div>
-				<p class="seccion-etiqueta">Cómo trabajamos</p>
-				<h2 id="titulo-historia">Un método, tres momentos</h2>
-				<p class="historia-texto">No vendemos humo: cada curso se construye, se prueba y se explica como si fuera código de producción.</p>
+				<p class="seccion-etiqueta">Stack técnico</p>
+				<h2 id="titulo-historia">Tecnologías del proyecto</h2>
+				<p class="historia-texto">Elegidas por robustez, comunidad y curva de aprendizaje para el perfil formativo.</p>
 			</div>
-			<ol class="historia-pasos" aria-label="Momentos del método de trabajo">
+			<ol class="historia-pasos" aria-label="Capas tecnológicas">
 				<li>
 					<span class="historia-numero">01</span>
 					<div>
-						<strong>Construimos el proyecto</strong>
-						<p>Primero escribimos la aplicación. Después decidimos qué merece enseñarse.</p>
+						<strong>Backend</strong>
+						<p>Java 21 · Spring Boot 4.2 · Thymeleaf · Maven Wrapper · H2 (test) / PostgreSQL (prod)</p>
 					</div>
 				</li>
 				<li>
 					<span class="historia-numero">02</span>
 					<div>
-						<strong>Lo cubrimos con pruebas</strong>
-						<p>Cada curso incluye una suite que demuestra que el código sigue funcionando.</p>
+						<strong>Testing</strong>
+						<p>JUnit 5 · Mockito · AssertJ · Spring Boot Test · TestNG (DataProvider) · Selenium 4 · Page Object Model</p>
 					</div>
 				</li>
 				<li>
 					<span class="historia-numero">03</span>
 					<div>
-						<strong>Lo explicamos sin atajos</strong>
-						<p>Decisiones, errores y alternativas. Queremos que entiendas el porqué.</p>
+						<strong>Frontend &amp; CSS</strong>
+						<p>CSS custom properties · Design tokens · Mobile-first · prefers-reduced-motion · print styles · Google Fonts (Bangers, Bebas Neue, Oswald, Roboto, JetBrains Mono)</p>
+					</div>
+				</li>
+				<li>
+					<span class="historia-numero">04</span>
+					<div>
+						<strong>Calidad &amp; CI</strong>
+						<p>GitHub Actions · Maven profiles · Cross-browser (Chrome, Edge, Firefox) · Headless mode · Screenshots on failure</p>
 					</div>
 				</li>
 			</ol>
@@ -132,21 +137,21 @@
 	<section class="stack" aria-labelledby="titulo-stack">
 		<div class="stack-interna">
 			<div>
-				<p class="seccion-etiqueta">Tecnologías</p>
-				<h2 id="titulo-stack">Con las que vas a trabajar</h2>
-				<p class="seccion-subtitulo">Herramientas actuales, explicadas desde lo esencial.</p>
+				<p class="seccion-etiqueta">Patrones de arquitectura</p>
+				<h2 id="titulo-stack">Aplicados en el código</h2>
+				<p class="seccion-subtitulo">No son teoría: cada uno resuelve un problema real del dominio Marvel.</p>
 			</div>
-			<div class="stack-chips" role="group" aria-label="Tecnologías del programa">
-				<span>Java 21</span>
-				<span>Spring Boot 4</span>
-				<span>Thymeleaf</span>
-				<span>Python</span>
-				<span>JavaScript</span>
-				<span>SQL</span>
-				<span>JUnit</span>
-				<span>Selenium</span>
-				<span>Git</span>
-				<span>Maven</span>
+			<div class="stack-chips" role="group" aria-label="Patrones aplicados">
+				<span>Aggregate Root (Personaje)</span>
+				<span>Value Object (ArcoArgumental)</span>
+				<span>Repository Pattern (PersonajeService)</span>
+				<span>Page Object Model (E2E)</span>
+				<span>DataProvider (TestNG)</span>
+				<span>Bounded Context (Universos)</span>
+				<span>Domain Events (futuro)</span>
+				<span>CQRS (lectura/escritura)</span>
+				<span>Event Sourcing (futuro)</span>
+				<span>Feature Flags (futuro)</span>
 			</div>
 		</div>
 	</section>
@@ -154,13 +159,13 @@
 	<section class="cta-final" aria-labelledby="titulo-cta-acerca">
 		<div class="cta-final-interna">
 			<div>
-				<p class="seccion-etiqueta">Siguiente paso</p>
-				<h2 id="titulo-cta-acerca">Aprende con un proyecto entre manos</h2>
-				<p>Elige un curso y comprueba el método desde la primera lección.</p>
+				<p class="seccion-etiqueta">Código abierto</p>
+				<h2 id="titulo-cta-acerca">El catálogo es tuyo para aprender</h2>
+				<p>Clona el repo, ejecuta las pruebas, añade tu personaje favorito. Todo MIT.</p>
 			</div>
 			<div class="cta-final-acciones">
-				<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Explorar cursos</a>
-				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Hablar con el equipo</a>
+				<a class="btn btn-primario btn-grande" href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Colaborar</a>
 			</div>
 		</div>
 	</section>
@@ -169,8 +174,8 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "AboutPage",
-		"name": "Acerca de CodeLab",
-		"description": "CodeLab es una academia práctica de programación: cursos gratuitos de Java, Python, web, SQL y testing con proyectos reales y pruebas automatizadas.",
+		"name": "Acerca de Marvel Catalog",
+		"description": "Marvel Catalog: catálogo de personajes del Universo Marvel como proyecto educativo de testing en Java con Spring Boot, Thymeleaf y 95 pruebas automatizadas.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" },
 		"about": { "@id": "/#organizacion" }

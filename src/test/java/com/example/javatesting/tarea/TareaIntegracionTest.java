@@ -39,8 +39,8 @@ class TareaIntegracionTest {
 	void laPaginaPrincipalMuestraElLaboratorioYElFormulario() throws Exception {
 		String html = obtener("/").body();
 
-		assertTrue(html.contains("CodeLab"));
-		assertTrue(html.contains("Cursos de programación"));
+		assertTrue(html.contains("Marvel Catalog"));
+		assertTrue(html.contains("Personajes del Universo Marvel"));
 		assertTrue(html.contains("id=\"form-tarea\""));
 		assertTrue(html.contains("Gestor de tareas"));
 	}

@@ -5,8 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
- * Catálogo de cursos: búsqueda por texto, filtros por nivel y apertura de un
- * curso.
+ * Catálogo de personajes: búsqueda por texto, filtros por universo y apertura de una ficha.
  */
 public class CatalogoPage extends PaginaBase {
 
@@ -23,14 +22,14 @@ public class CatalogoPage extends PaginaBase {
 	}
 
 	public CatalogoPage abrir() {
-		driver.get(baseUrl + "/cursos");
+		driver.get(baseUrl + "/personajes");
 		return this;
 	}
 
-	public CatalogoPage filtrarPorNivel(String nivel) {
-		click(By.xpath("//nav[contains(@class,'filtros')]//a[normalize-space()='" + nivel + "']"));
-		espera.until(ExpectedConditions.urlContains("nivel=" + nivel));
-		espera.until(ExpectedConditions.textToBePresentInElementLocated(FILTRO_ACTIVO, "Nivel: " + nivel));
+	public CatalogoPage filtrarPorUniverso(String universo) {
+		click(By.xpath("//nav[contains(@class,'filtros')]//a[normalize-space()='" + universo + "']"));
+		espera.until(ExpectedConditions.urlContains("universo=" + universo.replace(" ", "%20")));
+		espera.until(ExpectedConditions.textToBePresentInElementLocated(FILTRO_ACTIVO, "Universo: " + universo));
 		esperarConteoEstable();
 		return this;
 	}
@@ -40,13 +39,18 @@ public class CatalogoPage extends PaginaBase {
 		click(By.cssSelector(".catalogo-busqueda .btn"));
 		espera.until(ExpectedConditions.urlContains("q="));
 		espera.until(ExpectedConditions.textToBePresentInElementLocated(FILTRO_ACTIVO, texto));
+		// Esperar a que se aplique el filtro de universo si está activo
+		espera.until(d -> {
+			String url = d.getCurrentUrl();
+			return !url.contains("universo=") || url.contains("universo=");
+		});
 		esperarConteoEstable();
 		return this;
 	}
 
 	public CatalogoPage limpiarFiltros() {
 		click(LIMPIAR);
-		espera.until(ExpectedConditions.urlToBe(baseUrl + "/cursos"));
+		espera.until(ExpectedConditions.urlToBe(baseUrl + "/personajes"));
 		espera.until(ExpectedConditions.invisibilityOfElementLocated(FILTRO_ACTIVO));
 		return this;
 	}
@@ -64,10 +68,10 @@ public class CatalogoPage extends PaginaBase {
 		});
 	}
 
-	public CursoDetallePage abrirCurso(String slug) {
-		click(By.id("curso-" + slug));
-		espera.until(ExpectedConditions.urlContains("/cursos/" + slug));
-		return new CursoDetallePage(driver, baseUrl);
+	public PersonajeDetallePage abrirPersonaje(String slug) {
+		click(By.id("personaje-" + slug));
+		espera.until(ExpectedConditions.urlContains("/personajes/" + slug));
+		return new PersonajeDetallePage(driver, baseUrl);
 	}
 
 	public int cantidadCursos() {

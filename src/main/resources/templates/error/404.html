@@ -3,14 +3,14 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Página no encontrada · CodeLab</title>
-	<meta name="description" content="La página que buscas no existe o cambió de lugar. Explora el catálogo de cursos o vuelve al inicio de CodeLab.">
+	<title>Personaje no encontrado · Marvel Catalog</title>
+	<meta name="description" content="El personaje que buscas no existe en el catálogo o cambió de slug. Explora los 18 personajes disponibles o busca por nombre, alias o poder.">
 	<meta name="robots" content="noindex, nofollow">
-	<meta name="author" content="CodeLab">
-	<meta name="theme-color" content="#1c1d1f">
+	<meta name="author" content="Marvel Catalog">
+	<meta name="theme-color" content="#e62429">
 	<meta name="color-scheme" content="light">
 	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
-	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=17)}">
+	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=18)}">
 	<script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
@@ -21,24 +21,27 @@
 
 <main class="error-pagina" id="contenido" tabindex="-1" aria-labelledby="titulo-error">
 	<p class="error-codigo" aria-hidden="true">404</p>
-	<p class="seccion-etiqueta">Ruta no encontrada</p>
-	<h1 id="titulo-error">Página no encontrada</h1>
-	<p>El curso o la página que buscas no existe o cambió de lugar. Puedes volver al catálogo y seguir explorando.</p>
+	<p class="seccion-etiqueta">Personaje no encontrado</p>
+	<h1 id="titulo-error">Personaje no encontrado</h1>
+	<p>El héroe o villano que buscas no existe en nuestra base de datos o su slug cambió. Tal vez esté en otra Tierra del Multiverso.</p>
 	<div class="error-acciones">
-		<a class="btn btn-primario btn-grande" th:href="@{/cursos}">Ver cursos</a>
+		<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver todos los personajes</a>
 		<a class="btn btn-fantasma btn-grande" th:href="@{/}">Volver al inicio</a>
 	</div>
-	<form class="error-busqueda" th:action="@{/cursos}" method="get" role="search">
-		<label class="sr-only" for="busqueda-error">Buscar cursos</label>
+	<form class="error-busqueda" th:action="@{/personajes}" method="get" role="search">
+		<label class="sr-only" for="busqueda-error">Buscar personaje</label>
 		<input id="busqueda-error" name="q" type="search" inputmode="search" enterkeyhint="search"
-			placeholder="¿Qué te gustaría aprender?">
+			placeholder="Busca por nombre, alias, poder o universo...">
 		<button class="btn btn-oscuro" type="submit">Buscar</button>
 	</form>
 	<nav class="error-sugerencias" aria-label="Sugerencias de navegación">
-		<p>Quizá te interese:</p>
-		<a th:href="@{/cursos/java-desde-cero}">Java desde cero</a>
-		<a th:href="@{/ruta}">Ruta de aprendizaje</a>
-		<a th:href="@{/contacto}">Contacto</a>
+		<p>Quizá busques a:</p>
+		<a th:href="@{/personajes/spider-man}">Spider-Man</a>
+		<a th:href="@{/personajes/iron-man}">Iron Man</a>
+		<a th:href="@{/personajes/captain-america}">Capitán América</a>
+		<a th:href="@{/personajes/thor}">Thor</a>
+		<a th:href="@{/personajes/hulk}">Hulk</a>
+		<a th:href="@{/personajes/wolverine}">Lobezno</a>
 	</nav>
 </main>
 

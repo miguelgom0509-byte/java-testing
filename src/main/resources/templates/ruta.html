@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Ruta de aprendizaje · CodeLab', 'Ruta de aprendizaje en tres fases: fundamentos de programación, especialización y proyecto final con Java, Python, web, SQL y testing.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Universos y sagas · Marvel Catalog', 'Explora el Multiverso Marvel: Tierra-616, Cósmico, Místico, Mutante, Tecnológico y más. Sagas épicas, eventos crossover y líneas temporales alternativas.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -14,49 +14,49 @@
 			<nav class="migas migas-claras" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span aria-current="page">Ruta</span>
+				<span aria-current="page">Universos</span>
 			</nav>
-			<p class="seccion-etiqueta">Aprende con orden</p>
-			<h1 id="titulo-ruta">Tu ruta de aprendizaje</h1>
+			<p class="seccion-etiqueta">El Multiverso Marvel</p>
+			<h1 id="titulo-ruta">Universos y sagas épicas</h1>
 			<p class="pagina-hero-texto">
-				No necesitas saber por dónde empezar. Sigue estas tres fases, practica con
-				código real y termina con un proyecto completo que puedas mostrar.
+				Desde la Tierra-616 hasta el Lejano Futuro. Explora las continuidades, eventos crossover
+				y líneas temporales que definen la historia de Marvel.
 			</p>
-			<ul class="hero-metricas pagina-metricas" aria-label="Resumen de la ruta">
-				<li><strong>3</strong><span>fases</span></li>
-				<li><strong th:text="${estadisticas.cursos}">6</strong><span>cursos</span></li>
-				<li><strong>1</strong><span>proyecto final</span></li>
+			<ul class="hero-metricas pagina-metricas" aria-label="Resumen del multiverso">
+				<li><strong th:text="${estadisticas.totalPersonajes}">18</strong><span>personajes catalogados</span></li>
+				<li><strong>6</strong><span>universos principales</span></li>
+				<li><strong>12+</strong><span>arcos argumentales</span></li>
 			</ul>
 		</div>
 	</section>
 
-	<section class="ruta" aria-labelledby="titulo-fases">
+	<section class="ruta" aria-labelledby="titulo-universos">
 		<div class="ruta-interna">
 			<div>
 				<div class="ruta-intro">
-					<p class="seccion-etiqueta">El camino completo</p>
-					<h2 id="titulo-fases">De cero a tu primer proyecto</h2>
-					<p>Empieza por los fundamentos, elige una especialidad y termina construyendo una aplicación que puedes publicar.</p>
+					<p class="seccion-etiqueta">Continuidades principales</p>
+					<h2 id="titulo-universos">Los mundos de Marvel</h2>
+					<p>Cada universo tiene su propia historia, héroes y leyes físicas. Aquí están los pilares del Multiverso.</p>
 				</div>
-				<ol class="ruta-fases" aria-label="Fases de la ruta de aprendizaje">
+				<ol class="ruta-fases" aria-label="Universos del Multiverso Marvel">
 					<li class="fase">
 						<div class="fase-cabecera">
 							<span class="fase-numero">1</span>
 							<div>
-								<p class="seccion-etiqueta">Fase 1 · Fundamentos</p>
-								<h2>Bases de programación</h2>
+								<p class="seccion-etiqueta">Tierra Principal</p>
+								<h2>Marvel 616 · La continuidad principal</h2>
 							</div>
 						</div>
 						<p>
-							Aprende lógica, variables, condicionales, bucles y funciones.
-							Es la base de cualquier lenguaje y de cualquier proyecto.
+							El universo original donde nacieron los Vengadores, los X-Men, los Cuatro Fantásticos
+							y la mayoría de héroes icónicos. Aquí ocurren Civil War, Secret Invasion, Dinastía de M.
 						</p>
 						<div class="curso-temas fase-temas">
-							<span>Lógica</span><span>Variables</span><span>Funciones</span><span>POO</span>
+							<span>Vengadores</span><span>X-Men</span><span>Spider-Man</span><span>Cuatro Fantásticos</span>
 						</div>
 						<div class="fase-pie">
-							<span class="fase-duracion">Sugerido: 4–5 semanas</span>
-							<a class="curso-enlace" th:href="@{/cursos/java-desde-cero}">Empezar con Java →</a>
+							<span class="fase-duracion">Personajes: Spider-Man, Iron Man, Capitán América, Thor, Hulk, Viuda Negra, Lobezno, Bruja Escarlata</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='Marvel 616')}">Explorar 616 →</a>
 						</div>
 					</li>
 
@@ -64,20 +64,20 @@
 						<div class="fase-cabecera">
 							<span class="fase-numero">2</span>
 							<div>
-								<p class="seccion-etiqueta">Fase 2 · Especialización</p>
-								<h2>Elige tu camino</h2>
+								<p class="seccion-etiqueta">Más allá de la Tierra</p>
+								<h2>Cósmico · Guardianes, Inhumanos, Entidades</h2>
 							</div>
 						</div>
 						<p>
-							Profundiza en datos con Python, construye interfaces con desarrollo web
-							o domina bases de datos y testing automatizado.
+							El lado espacial de Marvel: Imperios Kree/Skrull/Shi'ar, Nova Corps, Guardianes de la Galaxia,
+							Entidades Abstractas (Eternidad, Infinidad, Muerte, Oblivión) y el Tribunal Viviente.
 						</p>
 						<div class="curso-temas fase-temas">
-							<span>Python</span><span>Web</span><span>SQL</span><span>Testing</span>
+							<span>Guardianes</span><span>Inhumanos</span><span>Nova Corps</span><span>Entidades Abstractas</span>
 						</div>
 						<div class="fase-pie">
-							<span class="fase-duracion">Sugerido: 6–7 semanas</span>
-							<a class="curso-enlace" th:href="@{/cursos}">Ver cursos →</a>
+							<span class="fase-duracion">Personajes: Gamora, Rocket, Groot, Silver Surfer, Thanos, Adam Warlock</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='Cosmico')}">Explorar Cósmico →</a>
 						</div>
 					</li>
 
@@ -85,34 +85,76 @@
 						<div class="fase-cabecera">
 							<span class="fase-numero">3</span>
 							<div>
-								<p class="seccion-etiqueta">Fase 3 · Proyecto</p>
-								<h2>Construye y publica</h2>
+								<p class="seccion-etiqueta">Homo Superior</p>
+								<h2>Mutante · Krakoa, X-Men, La Patrulla-X</h2>
 							</div>
 						</div>
 						<p>
-							Une todo en el gestor de tareas: Spring Boot, Thymeleaf, pruebas con
-							JUnit y Selenium, y despliegue final.
+							La nación mutante de Krakoa, la resurrección por Los Cinco, el Consejo Silencioso,
+							la era de Krakoa y la caída. Magneto, Xavier, Apocalipsis, Fénix Oscura.
 						</p>
 						<div class="curso-temas fase-temas">
-							<span>Spring Boot</span><span>JUnit</span><span>Selenium</span>
+							<span>Krakoa</span><span>X-Men</span><span>Consejo Silencioso</span><span>Fénix</span>
 						</div>
 						<div class="fase-pie">
-							<span class="fase-duracion">Sugerido: 3–4 semanas</span>
-							<a class="curso-enlace" th:href="@{/} + '#proyecto'">Ver el proyecto →</a>
+							<span class="fase-duracion">Personajes: Tormenta, Lobezno, Magneto, Cíclope, Jean Grey, Emma Frost</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='Mutante')}">Explorar Mutante →</a>
+						</div>
+					</li>
+
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">4</span>
+							<div>
+								<p class="seccion-etiqueta">Tecnología y magia</p>
+								<h2>Tecnológico y Místico · Stark, Wakanda, Kamar-Taj</h2>
+							</div>
+						</div>
+						<p>
+							La intersección de ciencia y hechicería: Stark Industries, vibranium de Wakanda,
+							Kamar-Taj, el Ojo de Agamotto, la Armadura Iron Man, la Pantera Negra.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Stark Tech</span><span>Vibranium</span><span>Artes Místicas</span><span>Kamar-Taj</span>
+						</div>
+						<div class="fase-pie">
+							<span class="fase-duracion">Personajes: Iron Man, Pantera Negra, Doctor Extraño, Shuri, Wong</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='Tecnologico')}">Explorar Tech/Místico →</a>
+						</div>
+					</li>
+
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">5</span>
+							<div>
+								<p class="seccion-etiqueta">Líneas alternativas</p>
+								<h2>What If... y Tierras alternativas</h2>
+							</div>
+						</div>
+						<p>
+							Realidades divergentes: Tierra-1610 (Ultimate), Tierra-199999 (MCU), Tierra-2149 (Marvel Zombies),
+							Tierra-807128 (Old Man Logan). El Multiverso es infinito.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Ultimate</span><span>MCU</span><span>Zombies</span><span>Old Man Logan</span>
+						</div>
+						<div class="fase-pie">
+							<span class="fase-duracion">Explora variaciones de tus héroes favoritos</span>
+							<a class="curso-enlace" th:href="@{/personajes}">Ver todos los personajes →</a>
 						</div>
 					</li>
 				</ol>
 			</div>
 
 			<aside class="ruta-cta" aria-labelledby="titulo-cta-ruta">
-				<p class="seccion-etiqueta">¿Listo?</p>
-				<h2 id="titulo-cta-ruta">Empieza hoy mismo</h2>
-				<p>Todos los cursos son gratuitos y puedes avanzar a tu ritmo. La constancia importa más que la velocidad.</p>
-				<a class="btn btn-primario btn-grande btn-bloque" th:href="@{/cursos}">Explorar cursos</a>
-				<a class="btn btn-fantasma btn-grande btn-bloque" th:href="@{/contacto}">Hablar con el equipo</a>
+				<p class="seccion-etiqueta">Eventos crossover</p>
+				<h2 id="titulo-cta-ruta">Sagas que lo cambiaron todo</h2>
+				<p>Secret Wars, Infinity Gauntlet, Civil War, Dinastía de M, Guerra de los Reinos, Empyre.</p>
+				<a class="btn btn-primario btn-grande btn-bloque" th:href="@{/personajes}">Explorar personajes</a>
+				<a class="btn btn-fantasma btn-grande btn-bloque" th:href="@{/contacto}">Sugerir saga</a>
 				<div class="ruta-cta-nota">
-					<strong>Consejo</strong>
-					<p>No saltes de curso en curso. Termina uno, publica el proyecto y después amplía.</p>
+					<strong>Lectura recomendada</strong>
+					<p>Empieza por 'Infinity Gauntlet' (1991) para entender el Cósmico, luego 'Civil War' (2006) para 616.</p>
 				</div>
 			</aside>
 		</div>
@@ -121,24 +163,24 @@
 	<section class="ruta-resultados" aria-labelledby="titulo-resultados-ruta">
 		<div class="ruta-resultados-interna">
 			<div>
-				<p class="seccion-etiqueta">Al terminar</p>
-				<h2 id="titulo-resultados-ruta">Qué vas a poder demostrar</h2>
+				<p class="seccion-etiqueta">Para coleccionistas y lectores</p>
+				<h2 id="titulo-resultados-ruta">Cómo navegar el Multiverso</h2>
 			</div>
 			<div class="ruta-resultados-grid">
 				<div class="resultado-item">
-					<span aria-hidden="true">⌨️</span>
-					<strong>Escribir código con criterio</strong>
-					<p>Estructuras claras, nombres legibles y decisiones explicadas.</p>
+					<span aria-hidden="true">📚</span>
+					<strong>Orden de lectura</strong>
+					<p>Guías por evento, personaje y universo para no perderte.</p>
 				</div>
 				<div class="resultado-item">
-					<span aria-hidden="true">🧪</span>
-					<strong>Probar lo que construyes</strong>
-					<p>Pruebas unitarias, de integración y E2E dentro del build.</p>
+					<span aria-hidden="true">🔗</span>
+					<strong>Conexiones</strong>
+					<p>Cómo cada arco afecta a otros universos y personajes.</p>
 				</div>
 				<div class="resultado-item">
-					<span aria-hidden="true">🌍</span>
-					<strong>Publicar una aplicación</strong>
-					<p>Un proyecto real desplegado y listo para tu portafolio.</p>
+					<span aria-hidden="true">🎬</span>
+					<strong>Adaptaciones MCU</strong>
+					<p>Diferencias entre cómics y películas para cada saga.</p>
 				</div>
 			</div>
 		</div>
@@ -148,8 +190,8 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "WebPage",
-		"name": "Ruta de aprendizaje · CodeLab",
-		"description": "Ruta de aprendizaje en tres fases: fundamentos de programación, especialización y proyecto final con Java, Python, web, SQL y testing.",
+		"name": "Universos y sagas · Marvel Catalog",
+		"description": "Explora el Multiverso Marvel: Tierra-616, Cósmico, Místico, Mutante, Tecnológico y más. Sagas épicas y eventos crossover.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" }
 	}
@@ -158,12 +200,15 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "ItemList",
-		"name": "Fases de la ruta de aprendizaje de CodeLab",
-		"numberOfItems": 3,
+		"name": "Universos del Multiverso Marvel",
+		"numberOfItems": 6,
 		"itemListElement": [
-			{ "@type": "ListItem", "position": 1, "name": "Bases de programación" },
-			{ "@type": "ListItem", "position": 2, "name": "Elige tu camino" },
-			{ "@type": "ListItem", "position": 3, "name": "Construye y publica" }
+			{ "@type": "ListItem", "position": 1, "name": "Marvel 616 · Continuidad Principal" },
+			{ "@type": "ListItem", "position": 2, "name": "Cósmico · Guardianes y Entidades" },
+			{ "@type": "ListItem", "position": 3, "name": "Mutante · Krakoa y X-Men" },
+			{ "@type": "ListItem", "position": 4, "name": "Tecnológico y Místico · Stark, Wakanda, Kamar-Taj" },
+			{ "@type": "ListItem", "position": 5, "name": "What If... y Tierras Alternativas" },
+			{ "@type": "ListItem", "position": 6, "name": "Eventos Crossover · Secret Wars, Infinity Gauntlet, Civil War" }
 		]
 	}
 	</script>
