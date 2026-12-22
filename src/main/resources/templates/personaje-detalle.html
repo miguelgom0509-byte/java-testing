@@ -21,7 +21,11 @@
 
 			<div class="detalle-cabecera">
 				<div class="detalle-icono" th:classappend="|miniatura-${personaje.estilo}|">
-					<span aria-hidden="true" th:text="${personaje.imagenUrl}">🕷️</span>
+					<span class="detalle-icono-inicial" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">S</span>
+					<img class="detalle-icono-img" th:src="${personaje.imagenUrl}"
+						th:alt="|Ilustración de ${personaje.alias} (${personaje.nombre})|"
+						width="400" height="560" decoding="async" fetchpriority="high"
+						onerror="this.hidden=true">
 				</div>
 				<div class="detalle-texto">
 					<div class="detalle-badges">

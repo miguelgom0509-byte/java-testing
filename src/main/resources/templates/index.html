@@ -34,17 +34,23 @@
 			<aside class="hero-tarjeta" aria-label="Personaje destacado" th:with="destacado=${personajes[0]}">
 				<span class="hero-tarjeta-badge" th:text="${destacado.rareza}">Legendario</span>
 				<div class="hero-miniatura" th:classappend="|miniatura-${destacado.estilo}|">
-					<span class="hero-miniatura-icono" aria-hidden="true" th:text="${destacado.imagenUrl}">🕷️</span>
-					<span class="miniatura-chip" th:each="poder : ${destacado.poderes}" th:text="${poder}">Sentido arácnido</span>
+					<span class="hero-miniatura-inicial" aria-hidden="true" th:text="${#strings.substring(destacado.alias, 0, 1)}">S</span>
+					<img class="hero-miniatura-img" th:src="${destacado.imagenUrl}"
+						th:alt="|Ilustración de ${destacado.alias} (${destacado.nombre})|"
+						width="400" height="560" decoding="async" fetchpriority="high"
+						onerror="this.hidden=true">
 				</div>
 				<h2 th:text="${destacado.nombre} + ' / ' + ${destacado.alias}">Peter Parker / Spider-Man</h2>
-				<p class="hero-tarjeta-meta" th:text="${destacado.descripcion}">El trepamuros de Queens...</p>
+				<p class="hero-tarjeta-meta hero-tarjeta-descripcion" th:text="${destacado.descripcion}">El trepamuros de Queens...</p>
 				<div class="hero-tarjeta-rating">
 					<span class="estrellas" aria-hidden="true">★★★★★</span>
 					<strong th:text="${#numbers.formatDecimal(destacado.popularidad, 1, 1)}">9.8</strong>
 					<span th:text="|(${destacado.apariciones} apariciones)|">(3847 apariciones)</span>
 				</div>
-				<p class="hero-tarjeta-meta" th:text="|${destacado.universo} · ${destacado.afiliacion}|">Marvel 616 · Vengadores</p>
+				<p class="hero-tarjeta-meta hero-tarjeta-universo" th:text="|${destacado.universo} · ${destacado.afiliacion}|">Marvel 616 · Vengadores</p>
+				<ul class="hero-miniatura-chips" aria-label="Poderes destacados">
+					<li class="miniatura-chip" th:each="poder : ${destacado.poderes}" th:text="${poder}">Sentido arácnido</li>
+				</ul>
 				<a class="btn btn-primario btn-bloque" th:href="@{/personajes/{slug}(slug=${destacado.slug})}">Ver ficha completa</a>
 				<p class="hero-tarjeta-precio">Gratis <span>· Acceso ilimitado</span></p>
 			</aside>
