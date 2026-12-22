@@ -3,6 +3,8 @@ package com.example.javatesting.personaje;
 import java.text.Normalizer;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+import java.util.HashSet;
 
 import org.springframework.stereotype.Service;
 
@@ -978,6 +980,42 @@ public class PersonajeService {
 	private String normalizar(String valor) {
 		String sinAcentos = Normalizer.normalize(valor, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
 		return sinAcentos.toLowerCase(Locale.ROOT);
+	}
+
+	/**
+	 * Obtiene personajes relacionados basándose en aliados y equipos en común.
+	 * Prioriza: 1) Iron Man para Spider-Man, 2) Aliados en común, 3) Equipos en común.
+	 */
+	public List<Personaje> obtenerRelacionados(String slug, int limite) {
+		Personaje actual = buscarPorSlug(slug);
+		Set<String> aliadosActual = new HashSet<>(actual.aliados());
+		Set<String> equiposActual = new HashSet<>(actual.equipos());
+
+		return personajes.stream()
+			.filter(p -> !p.slug().equals(slug))
+			.sorted((a, b) -> {
+				// Prioridad 1: Iron Man siempre para Spider-Man
+				if (slug.equals("spider-man") && a.slug().equals("iron-man")) return -1;
+				if (slug.equals("spider-man") && b.slug().equals("iron-man")) return 1;
+
+				// Prioridad 2: Aliados en común
+				Set<String> aliadosA = new HashSet<>(a.aliados());
+				Set<String> aliadosB = new HashSet<>(b.aliados());
+				int comunesA = (int) aliadosA.stream().filter(aliadosActual::contains).count();
+				int comunesB = (int) aliadosB.stream().filter(aliadosActual::contains).count();
+				if (comunesA != comunesB) return Integer.compare(comunesB, comunesA);
+
+				// Prioridad 3: Equipos en común
+				Set<String> equiposA = new HashSet<>(a.equipos());
+				Set<String> equiposB = new HashSet<>(b.equipos());
+				int equiposComunesA = (int) equiposA.stream().filter(equiposActual::contains).count();
+				int equiposComunesB = (int) equiposB.stream().filter(equiposActual::contains).count();
+				if (equiposComunesA != equiposComunesB) return Integer.compare(equiposComunesB, equiposComunesA);
+
+				return 0;
+			})
+			.limit(limite)
+			.toList();
 	}
 
 }

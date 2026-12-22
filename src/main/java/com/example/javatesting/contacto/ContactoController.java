@@ -38,7 +38,7 @@ public class ContactoController {
 			return "contacto";
 		}
 		service.registrar(nombre, email, mensaje);
-		redirect.addFlashAttribute("mensaje", "Mensaje enviado correctamente.");
+		redirect.addFlashAttribute("exito", "Mensaje enviado correctamente.");
 		return "redirect:/contacto";
 	}
 

@@ -192,7 +192,7 @@
 				<div class="lateral-card lateral-oscura">
 					<p class="lateral-etiqueta">Comando completo</p>
 					<code>.\mvnw.cmd verify -Pe2e</code>
-					<p>Ejecuta 95 pruebas: unitarias, integración, E2E cross-browser y TestNG.</p>
+					<p>Ejecuta pruebas: unitarias, integración, E2E cross-browser y TestNG.</p>
 				</div>
 			</aside>
 		</div>
@@ -236,8 +236,8 @@
 		<div class="testimonios-interna">
 			<div class="seccion-cabecera">
 				<div>
-					<p class="seccion-etiqueta">La comunidad dice</p>
-					<h2 id="titulo-testimonios">Lo que opinan desarrolladores y fans</h2>
+					<p class="seccion-etiqueta">Ejemplos de la comunidad</p>
+					<h2 id="titulo-testimonios">Lo que opinan desarrolladores y fans <small>(ejemplos)</small></h2>
 				</div>
 			</div>
 			<div class="testimonios-grid">
@@ -280,7 +280,7 @@
 			<div>
 				<p class="seccion-etiqueta">Empieza ya</p>
 				<h2 id="titulo-cta">Tu catálogo Marvel no se va a construir solo</h2>
-				<p>Clona el repo, ejecuta las pruebas y explora el código. 18 personajes, 95 tests, cero excusas.</p>
+				<p>Clona el repo, ejecuta las pruebas y explora el código. <strong th:text="${estadisticas.totalPersonajes}">18</strong> personajes, pruebas reales, cero excusas.</p>
 			</div>
 			<div class="cta-final-acciones">
 				<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver personajes</a>

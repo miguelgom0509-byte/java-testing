@@ -35,11 +35,7 @@ public class PersonajeController {
 	public String detalle(@PathVariable String slug, Model model) {
 		Personaje personaje = service.buscarPorSlug(slug);
 		model.addAttribute("personaje", personaje);
-		model.addAttribute("relacionados", service.listar()
-			.stream()
-			.filter(otro -> !otro.slug().equals(slug))
-			.limit(2)
-			.toList());
+		model.addAttribute("relacionados", service.obtenerRelacionados(slug, 2));
 		return "personaje-detalle";
 	}
 
