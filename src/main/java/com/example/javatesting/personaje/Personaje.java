@@ -24,4 +24,8 @@ public record Personaje(String slug, String nombre, String alias, String descrip
 		return arcos.stream().mapToInt(ArcoArgumental::capitulos).sum();
 	}
 
+	public String logoEquipo(String equipo) {
+		return EquipoLogos.ruta(equipo);
+	}
+
 }

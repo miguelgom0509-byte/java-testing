@@ -10,7 +10,7 @@ La aplicación conserva el recorrido formativo de 16 semanas: las ramas `version
 
 - **Portada**: hero con personaje destacado, estadísticas del catálogo, tira de calidad, bloques de proyecto y gestor de tareas en vivo.
 - **Catálogo** (`/personajes`): búsqueda por nombre, alias, poder, equipo o universo, filtros por universo, contador de resultados y estado vacío accesible.
-- **Ficha de personaje** (`/personajes/{slug}`): retrato remoto, biografía, poderes, estadísticas de combate, arcos argumentales en `<details>` y personajes relacionados.
+- **Ficha de personaje** (`/personajes/{slug}`): retrato local, biografía, poderes, estadísticas de combate, arcos argumentales en `<details>` y personajes relacionados.
 - **Universos y sagas** (`/ruta`): recorrido por las fases del catálogo con resultados de cada universo.
 - **Proyecto** (`/acerca`): misión, valores, historia y stack tecnológico.
 - **Contacto** (`/contacto`): formulario validado con contador de caracteres, alertas de error y errores por campo.
@@ -26,7 +26,7 @@ El diseño se apoya en un único CSS versionado (`src/main/resources/static/css/
 - **Paleta heroica**: rojo Marvel (`#e62429`), azul oscuro (`#1e3a5f`), azul brillante para enlaces (`#74a9ff`), dorado (`#ffd700`) y rojo luminoso para textos de acento (`#ff5c61`).
 - **Tipografía editorial**: `Anton` para titulares de impacto, `Oswald` para títulos y navegación, `Inter` para cuerpo y `JetBrains Mono` para código; interlineado y jerarquía reforzados.
 - **Logo Marvel y acabado metálico**: logo SVG local de Marvel (`/img/marvel-logo.svg`) enmarcado en cromo en cabecera y pie, titulares con cromo pulido, cifras y sellos en oro metálico, botones con relieve, tarjetas biseladas y superficies de acero cepillado.
-- **Retratos de personajes**: imágenes remotas de Fandom (`static.wikia.nocookie.net`) renderizadas con `<img>` reales, `loading="lazy"`, `decoding="async"`, texto alternativo descriptivo y degradados de respaldo por estilo de personaje.
+- **Retratos de personajes**: imágenes WebP locales en `/img/personajes/` renderizadas con `<img>` reales, `loading="lazy"`, `decoding="async"`, texto alternativo descriptivo y degradados de respaldo por estilo de personaje. Los logos de equipos son locales (`/img/teams/`) y muestran iniciales cuando no hay logo disponible.
 - **Tarjetas estilo ficha**: miniatura en formato retrato, insignia de rareza, universo, año de debut, rating, poderes y datos de afiliación.
 - **Ficha de detalle**: retrato enmarcado, poderes como chips, paneles `<details>` para arcos argumentales y panel lateral de estadísticas.
 - **Efectos**: animaciones de entrada escalonadas, *hover* con elevación y brillo, insignias flotantes y foco visible.
@@ -52,7 +52,7 @@ La entrega final suma **100 ejecuciones en verde**: **63** pruebas JUnit (unitar
 - JDK 21 o superior
 - Maven Wrapper incluido (`mvnw` / `mvnw.cmd`)
 - Chrome, Edge o Firefox para las pruebas E2E
-- Conexión a internet para las fuentes y los retratos remotos de los personajes
+- Conexión a internet para las fuentes tipográficas (los retratos y logos son locales)
 
 ## Cómo ejecutar la aplicación
 
@@ -116,7 +116,7 @@ Si cambias CSS o plantillas y ya tenías la aplicación abierta, recarga con `Ct
 | Rama | Estado y contenido |
 |---|---|
 | `version/01` … `version/16` | Las 16 ramas semanales publicadas; cada una es acumulativa y conserva las pruebas y la documentación anteriores. |
-| `main` | Entrega final integrada con el catálogo Marvel, retratos remotos, tema visual completo y las suites JUnit, E2E y TestNG en verde. |
+| `main` | Entrega final integrada con el catálogo Marvel, retratos locales, tema visual completo y las suites JUnit, E2E y TestNG en verde. |
 | `desarrollo` | Guía de integración en `docs/ramas/desarrollo.md`, rebasada sobre `main`. |
 | `entrega` | Guía de presentación en `docs/ramas/entrega.md`, rebasada sobre `main`. |
 | `interface` | Línea de diseño previa, conservada sin modificaciones. |

@@ -22,7 +22,7 @@
 			<div class="detalle-cabecera">
 				<div class="detalle-icono" th:classappend="|miniatura-${personaje.estilo} miniatura-${personaje.slug}|">
 					<span class="detalle-icono-inicial" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">S</span>
-					<img class="detalle-icono-img" th:src="${personaje.imagenUrl}"
+					<img class="detalle-icono-img" th:if="${!#strings.isEmpty(personaje.imagenUrl)}" th:src="${personaje.imagenUrl}"
 						th:alt="|Ilustración de ${personaje.alias} (${personaje.nombre})|"
 						width="400" height="560" decoding="async" fetchpriority="high"
 						onerror="this.hidden=true">
@@ -89,10 +89,10 @@
 					<p class="seccion-etiqueta">Equipos y afiliaciones</p>
 					<h2 id="titulo-equipos">Equipos principales</h2>
 					<div class="equipos-lista" role="list" aria-label="Equipos del personaje">
-						<span th:each="equipo : ${personaje.equipos}" class="equipo-item" role="listitem">
+						<span th:each="equipo : ${personaje.equipos}" th:with="logo=${personaje.logoEquipo(equipo)}" class="equipo-item" role="listitem">
 							<span class="equipo-logo" th:attr="title=${equipo}" role="img" th:aria-label="|Logo de ${equipo}|">
-								<img th:src="@{/img/teams/{slug}(slug=${#strings.toLowerCase(#strings.replace(equipo, ' ', '-'))} + '.png')}" th:alt="|Logo de ${equipo}|" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-								<span class="equipo-fallback" style="display:none;" th:text="${#strings.substring(equipo, 0, 3).toUpperCase()}">AVG</span>
+								<img th:if="${!#strings.isEmpty(logo)}" th:src="@{${logo}}" th:alt="|Logo de ${equipo}|" loading="lazy" onerror="this.hidden=true; this.nextElementSibling.style.display='inline';">
+								<span class="equipo-fallback" th:style="${#strings.isEmpty(logo)} ? 'display:inline;' : 'display:none;'" th:text="${#strings.substring(equipo, 0, 3).toUpperCase()}">AVG</span>
 							</span>
 							<span th:text="${equipo}">Equipo</span>
 						</span>

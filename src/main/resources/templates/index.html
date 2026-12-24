@@ -35,7 +35,7 @@
 				<span class="hero-tarjeta-badge" th:text="${destacado.rareza}">Legendario</span>
 				<div class="hero-miniatura" th:classappend="|miniatura-${destacado.estilo} miniatura-${destacado.slug}|">
 					<span class="hero-miniatura-inicial" aria-hidden="true" th:text="${#strings.substring(destacado.alias, 0, 1)}">S</span>
-					<img class="hero-miniatura-img" th:src="${destacado.imagenUrl}"
+					<img class="hero-miniatura-img" th:if="${!#strings.isEmpty(destacado.imagenUrl)}" th:src="${destacado.imagenUrl}"
 						th:alt="|Ilustración de ${destacado.alias} (${destacado.nombre})|"
 						width="400" height="560" decoding="async" fetchpriority="high"
 						onerror="this.hidden=true">
